@@ -1,0 +1,28 @@
+[18-Oct-2024 20:37:04 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/epeccomb/public_html/config/database.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/epeccomb/public_html/config/database.php on line 18
+[18-Dec-2024 22:26:50 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/epeccomb/public_html/config/database.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/epeccomb/public_html/config/database.php on line 18
+[20-Jan-2025 11:31:25 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/epeccomb/public_html/config/database.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/epeccomb/public_html/config/database.php on line 18
+[09-Apr-2025 04:33:46 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/epeccomb/public_html/config/app.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/epeccomb/public_html/config/app.php on line 18
+[23-Apr-2025 07:06:05 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/epeccomb/public_html/config/app.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/epeccomb/public_html/config/app.php on line 18
+[13-Sep-2025 03:06:52 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/epeccomb/public_html/config/database.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/epeccomb/public_html/config/database.php on line 18
+[13-Sep-2025 03:07:02 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/epeccomb/public_html/config/app.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/epeccomb/public_html/config/app.php on line 18
