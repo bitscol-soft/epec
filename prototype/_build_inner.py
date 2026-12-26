@@ -884,6 +884,8 @@ svc_trading_body = svc_page(
 
 
 # ---------- PAGES: News/Journal + Careers ----------
+NEWS_A_IMG = UPL + "638f3672ddefb.jpg"
+
 def news_card(img, date, title, excerpt):
     return f"""<article class="proj-card">
         <div class="proj-media"><span class="badge b-ongoing">{date}</span><img src="{img}" alt="{title}" loading="lazy"></div>
@@ -900,7 +902,7 @@ news_body = hero(
   <div class="proj-grid">
     {news_card("assets/slider-3.jpg", "December 2026", "Bangladesh Auto Industries reaches new erection milestone in Mirsharai EZ", "Frame-by-frame steel erection continues to programme on the 323,000 sqft Unit 01 building, keeping the client's plant launch on track.")}
     {news_card("assets/slider-2.jpg", "November 2026", "EPEC launches redesigned website with online quotation requests", "Clients can now send drawings and BOQs through our new Get a Quotation flow and receive itemised pricing from our engineers.")}
-    {news_card("{UPL}638f3672ddefb.jpg", "October 2026", "Avesta Aluminium building progressing in Narayanganj", "The 65,000 sqft pre-engineered building for Avesta Aluminium is advancing through fabrication and site erection phases.")}
+    {news_card(NEWS_A_IMG, "October 2026", "Avesta Aluminium building progressing in Narayanganj", "The 65,000 sqft pre-engineered building for Avesta Aluminium is advancing through fabrication and site erection phases.")}
   </div>
   <p style="font-size:12.5px;color:var(--muted)">News articles are managed in the CMS (Pages → News) and published here from the migrated database.</p>
 </div></div></section>
