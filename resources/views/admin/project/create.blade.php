@@ -279,6 +279,18 @@
                                 </div>
                             </div>
                             <div class="row">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <span>Project Brochure (PDF, optional)</span>
+                                        <input type="file" name="brochure" class="form-control" accept=".pdf">
+                                        <small class="text-muted">Saved as uploads/brochures/{project-slug}.pdf and shown as the brochure download on the public project page.</small>
+                                        @error('brochure')
+                                            <span class="text-danger">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <span class="text-bold ml-2">Project Slider Images<span class="text-danger">*</span> (JPG, PNG,WebP, Svg)(900px * 600px)</span>
 
                                 <div class="col-md-12 col-12">

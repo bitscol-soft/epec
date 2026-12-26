@@ -268,7 +268,7 @@
 })();
 
 /* ---------- prototype: visit / callback / interest forms (demo success) ---------- */
-document.querySelectorAll(".visit-form,.callback-form,.interest-form").forEach(function (f) {
+document.querySelectorAll(".visit-form,.callback-form,.interest-form,.apply-form").forEach(function (f) {
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var s = f.parentElement.querySelector(".mini-success");
@@ -513,4 +513,22 @@ document.querySelectorAll(".map-facade").forEach(function (fc) {
       document.getElementById("trackMeta").textContent = "Received \u00b7 now under review by our engineers. Demo lookup \u2014 in production this checks the live quotation inbox.";
     }
   });
+})();
+
+/* ---------- news search filter ---------- */
+(function () {
+  var inp = document.getElementById("newsSearch"); if (!inp) return;
+  inp.addEventListener("input", function () {
+    var q = inp.value.trim().toLowerCase();
+    document.querySelectorAll(".proj-card").forEach(function (c) { c.style.display = c.textContent.toLowerCase().indexOf(q) > -1 ? "" : "none"; });
+  });
+})();
+
+/* ---------- RFQ: open guided mode when ?mode=adv ---------- */
+(function () {
+  try {
+    if (new URLSearchParams(window.location.search).get("mode") === "adv") {
+      var b = document.getElementById("modeAdv"); if (b) b.click();
+    }
+  } catch (e) {}
 })();

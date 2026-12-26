@@ -56,6 +56,7 @@ class ProjectController extends Controller
             'type_id'             => 'required',
             'title'               => 'required | string | min:2 ',
             'banner'              => 'image | required | mimes:jpg,png,jpeg ,jfif,svg,webp,pjp',
+            'brochure'            => 'nullable | file | mimes:pdf | max:10240',
             'address'             => 'nullable | string | min:2 ',
             'duration'            => 'nullable | string | min:2 ',
             'start_time'          => 'nullable | string | min:2 ',
@@ -93,6 +94,11 @@ class ProjectController extends Controller
             
 
             $project->image()->create(['url' => $url]);
+            if ($request->hasFile('brochure')) {
+                $brochureDir = public_path('uploads/brochures');
+                if (!is_dir($brochureDir)) { mkdir($brochureDir, 0755, true); }
+                $request->file('brochure')->move($brochureDir, $project->slug . '.pdf');
+            }
             if ($request->hasFile('slider_item'))
             {
                 $sliderImages = $request->file('slider_item');
@@ -192,6 +198,7 @@ class ProjectController extends Controller
             'construction_status' => 'nullable | string | min:2 ',
             'location_map'        => 'nullable | string | min:2 ',
             'details'             => 'required | string | min:2 ',
+            'brochure'            => 'nullable | file | mimes:pdf | max:10240',
         ]);
         try {
 
@@ -210,6 +217,12 @@ class ProjectController extends Controller
                 'location_map'        => $request->location_map,
                 'details'             => $request->details,
             ]);
+
+            if ($request->hasFile('brochure')) {
+                $brochureDir = public_path('uploads/brochures');
+                if (!is_dir($brochureDir)) { mkdir($brochureDir, 0755, true); }
+                $request->file('brochure')->move($brochureDir, Project::findOrFail($projectId)->slug . '.pdf');
+            }
 
             return redirect()->route('admin.project.index')->withSuccess('Project Updated Successfully');
         }

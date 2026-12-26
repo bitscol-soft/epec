@@ -41,6 +41,8 @@ Route::post('/contact/store', [ContactController::class, 'store'])->name('contac
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/careers', [NewsController::class, 'careers'])->name('careers.index');
+Route::post('/careers/apply', [NewsController::class, 'applyJob'])->middleware('throttle:10,1')->name('careers.apply');
+Route::view('/tender-boq', 'frontend.tender')->name('tender.index');
 Route::post('/book-visit', [ContactController::class, 'bookVisit'])->middleware('throttle:10,1')->name('contact.visit');
 Route::post('/request-callback', [ContactController::class, 'callbackRequest'])->middleware('throttle:10,1')->name('contact.callback');
 Route::post('/register-interest', [ContactController::class, 'registerInterest'])->middleware('throttle:10,1')->name('project.register-interest');

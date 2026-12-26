@@ -37,6 +37,22 @@
                 </table>
                 <h2>How to apply</h2>
                 <p>Email your CV with the position title in the subject line to <a href="mailto:info@epec.com.bd" style="color:var(--steel);font-weight:700">info@epec.com.bd</a>. We review every application and contact shortlisted candidates.</p>
+                                <h2>Apply Online</h2>
+                @if(session('success'))<p style="font-weight:700;color:var(--good);margin-bottom:14px">✓ {{ session('success') }}</p>@endif
+                <form method="POST" action="{{ route('careers.apply') }}" enctype="multipart/form-data" style="margin-bottom:28px">
+                    @csrf
+                    <div class="form-grid">
+                        <div class="field"><label>Full name <span class="req">*</span></label><input name="name" required minlength="2" value="{{ old('name') }}" placeholder="Your full name">@error('name')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                        <div class="field"><label>Phone / WhatsApp <span class="req">*</span></label><input name="phone" required value="{{ old('phone') }}" placeholder="+880 …">@error('phone')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                        <div class="field"><label>Email <span class="req">*</span></label><input name="email" type="email" required value="{{ old('email') }}" placeholder="you@company.com">@error('email')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                        <div class="field"><label>Position <span class="req">*</span></label>
+                            <select name="position" required><option value="">Select a position…</option>@foreach(['Site Engineer', 'Fabrication Supervisor', 'Sales Engineer (Steel Buildings)', 'General Application'] as $pos)<option {{ old('position') === $pos ? 'selected' : '' }}>{{ $pos }}</option>@endforeach</select>@error('position')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                        <div class="field full"><label>Cover note <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea name="message" rows="3" placeholder="Experience, qualifications…">{{ old('message') }}</textarea></div>
+                        <div class="field full"><label>CV / résumé <span style="text-transform:none;letter-spacing:0">(PDF or DOC, max 5 MB)</span></label><input type="file" name="cv" accept=".pdf,.doc,.docx">@error('cv')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                    </div>
+                    <button class="btn btn-navy" type="submit" style="margin-top:16px">Submit Application →</button>
+                </form>
+
                 <h2>Life at EPEC</h2>
                 <ul>
                     <li>{!! $check !!}<span>Work on landmark industrial projects across Bangladesh</span></li>

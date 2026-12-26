@@ -26,7 +26,7 @@
                                 </ul>
                             </div>
                         @endif
-                        <form action="{{ route('admin.project.update', $project->id) }}" method="post">
+                        <form action="{{ route('admin.project.update', $project->id) }}" method="post" enctype="multipart/form-data">
                             @csrf
                             @method('PATCH')
                             <div class="row">
@@ -266,7 +266,15 @@
                                     'id' => 'add-team',
                                 ])
                             </div>
-                        </form>
+                                                    <div class="form-group">
+                                <span>Project Brochure (PDF, optional)</span>
+                                <input type="file" name="brochure" class="form-control" accept=".pdf">
+                                <small class="text-muted">Replaces uploads/brochures/{{ $project->slug }}.pdf shown on the public project page.</small>
+                                @error('brochure')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            </form>
                     </div>
 
                 </div>

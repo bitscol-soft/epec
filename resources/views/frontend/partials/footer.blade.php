@@ -54,6 +54,7 @@
                     <li><a href="{{ route('news.index') }}">News</a></li>
                     <li><a href="{{ route('careers.index') }}">Careers</a></li>
                     <li><a href="{{ route('track.index') }}">Track Your RFQ</a></li>
+                    <li><a href="{{ route('tender.index') }}">Tender &amp; BOQ</a></li>
                     <li><a href="{{ asset('downloads/epec-company-profile.pdf') }}" download>Company Profile (PDF)</a></li>
                     <li><a href="{{ route('quotation.index') }}">Get a Quotation</a></li>
                     <li><a href="{{ route('contact.index') }}">Contact</a></li>

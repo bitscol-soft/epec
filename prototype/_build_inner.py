@@ -995,6 +995,44 @@ svc_trading_body = svc_page(
      ("638f3984434f8.jpg", "Aramit Thai Aluminium")])
 
 
+tender_body = hero(
+    '<a href="index.html">Home</a><span class="sep">\u203a</span><span>Tender &amp; BOQ</span>',
+    'Tender &amp; <span class="hl">BOQ</span> Submissions',
+    'Contractors and consultants: submit your BOQ enquiry through our guided form \u2014 itemised pricing from our engineers within 1 working day.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <h2 style="margin-top:0">How tender pricing works</h2>
+    <div class="next-steps">
+      <div class="next-step"><span class="n">1</span><div><b>Submit your BOQ &amp; drawings</b><p>Use the guided quotation form \u2014 structure, quantities and specifications in one place.</p></div></div>
+      <div class="next-step"><span class="n">2</span><div><b>Itemised pricing</b><p>Our engineers study your documents and respond with itemised rates, usually within 1 working day.</p></div></div>
+      <div class="next-step"><span class="n">3</span><div><b>Clarification &amp; award</b><p>We clarify scope, attend pre-bid meetings where required, and support award through handover.</p></div></div>
+    </div>
+    <h2>Documents to include</h2>
+    <ul>
+      <li>{CHECK}<span>BOQ / bill of quantities with item descriptions and units</span></li>
+      <li>{CHECK}<span>Structural drawings (GA, sections) or concept sketch with dimensions</span></li>
+      <li>{CHECK}<span>Project location, site conditions and access constraints</span></li>
+      <li>{CHECK}<span>Required programme \u2014 tender deadline and construction start</span></li>
+      <li>{CHECK}<span>Any standards or specifications the pricing must follow (BNBC, ASTM, etc.)</span></li>
+    </ul>
+    <p>Files are kept confidential and used only to prepare your quotation. NDAs are available for competitive tenders \u2014 mention it in your submission.</p>
+  </div>
+  <div>
+    <div class="side-card" style="background:linear-gradient(150deg,#0E2E50,#143A5E);color:#D5E2F0">
+      <h3 style="color:#fff">Submit a tender enquiry</h3>
+      <p style="font-size:14.5px;color:#B9CCE2">The guided form collects everything our engineers need \u2014 building type, dimensions, cladding, crane loads and timeline \u2014 and compiles your brief automatically.</p>
+      <div class="side-actions"><a class="btn btn-cta" href="get-quotation.html?mode=adv">Open Guided Form \u2192</a></div>
+    </div>
+    <div class="side-card"><h3>Talk to tenders desk</h3>
+      <div class="side-actions">
+        <a class="btn btn-outline" href="tel:+8801713009928">\u260e +880 1713-009928</a>
+        <a class="btn btn-outline" href="mailto:info@epec.com.bd">\u2709 info@epec.com.bd</a>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+{CTA}"""
+
 track_body = hero(
     '<a href="index.html">Home</a><span class="sep">›</span><span>Track RFQ</span>',
     'Track Your <span class="hl">RFQ</span>',
@@ -1039,7 +1077,8 @@ news_body = hero(
     'News &amp; <span class="hl">Updates</span>',
     'Project milestones, company news and steel-building insights from EPEC.') + f"""
 <section class="section" style="padding-top:44px"><div class="wrap">
-  <div class="proj-grid">
+  <div class="field" style="max-width:440px;margin-bottom:24px"><label for="newsSearch">Search news</label><input id="newsSearch" type="search" placeholder="Search headlines\u2026"></div>
+    <div class="proj-grid">
     {news_card("assets/slider-3.jpg", "December 2026", "Bangladesh Auto Industries reaches new erection milestone in Mirsharai EZ", "Frame-by-frame steel erection continues to programme on the 323,000 sqft Unit 01 building, keeping the client's plant launch on track.")}
     {news_card("assets/slider-2.jpg", "November 2026", "EPEC launches redesigned website with online quotation requests", "Clients can now send drawings and BOQs through our new Get a Quotation flow and receive itemised pricing from our engineers.")}
     {news_card(NEWS_A_IMG, "October 2026", "Avesta Aluminium building progressing in Narayanganj", "The 65,000 sqft pre-engineered building for Avesta Aluminium is advancing through fabrication and site erection phases.")}
@@ -1091,6 +1130,20 @@ careers_body = hero(
     </table>
     <h2>How to apply</h2>
     <p>Email your CV with the position title in the subject line to <a href="mailto:info@epec.com.bd" style="color:var(--steel);font-weight:700">info@epec.com.bd</a>. We review every application and contact shortlisted candidates.</p>
+    <h2>Apply Online</h2>
+    <p style="margin-bottom:16px">Send your CV \u2014 we review every application and contact shortlisted candidates.</p>
+    <form class="apply-form" style="margin-bottom:28px">
+      <div class="form-grid">
+        <div class="field"><label>Full name <span class="req">*</span></label><input name="name" required minlength="2" placeholder="Your full name"></div>
+        <div class="field"><label>Phone / WhatsApp <span class="req">*</span></label><input name="phone" required placeholder="+880 \u2026"></div>
+        <div class="field"><label>Email <span class="req">*</span></label><input name="email" type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label>Position <span class="req">*</span></label><select name="position" required><option value="">Select a position\u2026</option><option>Site Engineer</option><option>Fabrication Supervisor</option><option>Sales Engineer (Steel Buildings)</option><option>General Application</option></select></div>
+        <div class="field full"><label>Cover note <span style="text-transform:none;letter-spacing:0">(optional)</span></label><textarea name="message" rows="3" placeholder="Experience, qualifications\u2026"></textarea></div>
+        <div class="field full"><label>CV / r\u00e9sum\u00e9 <span style="text-transform:none;letter-spacing:0">(PDF or DOC, max 5 MB)</span></label><input type="file" name="cv" accept=".pdf,.doc,.docx"></div>
+      </div>
+      <button class="btn btn-navy" type="submit" style="margin-top:16px">Submit Application \u2192</button>
+    </form>
+    <div class="mini-success" hidden><p><b>Application received (demo).</b> In production your CV goes straight to our HR inbox.</p></div>
     <h2>Life at EPEC</h2>
     <ul>
       <li>{CHECK}Work on landmark industrial projects across Bangladesh</li>
@@ -1126,6 +1179,7 @@ PAGES = {
  "sister-concern.html": ("Progati Steel", "Progati Steel — EPEC sister concern for steel supply and fabrication, Tangail.", sister_body),
  "contact.html": ("Contact Us", "Head office Uttara Dhaka and factories in Tangail — phones, emails, map and contact form.", contact_body),
  "get-quotation.html": ("Get a Quotation", "Request a quotation for your steel building project — attach drawings or BOQ, response within 1 working day.", rfq_body),
+ "tender-boq.html": ("Tender & BOQ Submissions", "Submit tender and BOQ enquiries for itemised steel-building pricing within 1 working day.", tender_body),
  "track-rfq.html": ("Track Your RFQ", "Track the status of your EPEC quotation request by reference number.", track_body),
  "news.html": ("News & Updates", "EPEC news — project milestones and company updates.", news_body),
  "news-article.html": ("Bangladesh Auto Industries Milestone", "Bangladesh Auto Industries steel erection reaches a new milestone in Mirsharai Economic Zone.", article_body),
@@ -1150,7 +1204,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=19">
 </head>
 <body>
 """
@@ -1159,7 +1213,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=18"></script>\n<script src="assets/inner.js?v=18"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=19"></script>\n<script src="assets/inner.js?v=19"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

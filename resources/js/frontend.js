@@ -783,19 +783,56 @@ document.querySelectorAll(".map-facade").forEach(function (fc) {
     "Send Message \u2192": "\u09ac\u09be\u09b0\u09cd\u09a4\u09be \u09aa\u09be\u09a0\u09be\u09a8 \u2192", "Request Visit \u2192": "\u09ad\u09bf\u099c\u09bf\u099f\u09c7\u09b0 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u2192", "Request Callback \u2192": "\u0995\u09b2\u09ac\u09cd\u09af\u09be\u0995\u09c7\u09b0 \u0985\u09a8\u09c1\u09b0\u09cb\u09a7 \u2192",
     "Step 1 of 3 \u2014 Your details": "\u09a7\u09be\u09aa \u09e7/\u09e9 \u2014 \u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09bf\u09ac\u09b0\u09a3", "Step 2 of 3 \u2014 Project details": "\u09a7\u09be\u09aa \u09e8/\u09e9 \u2014 \u09aa\u09cd\u09b0\u0995\u09b2\u09cd\u09aa\u09c7\u09b0 \u09ac\u09bf\u09ac\u09b0\u09a3", "Step 3 of 3 \u2014 Attachments & confirmation": "\u09a7\u09be\u09aa \u09e9/\u09e9 \u2014 \u09b8\u0982\u09af\u09c1\u0995\u09cd\u09a4\u09bf \u0993 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4\u0995\u09b0\u09a3",
     "Step 1 of 4 \u2014 Your details": "\u09a7\u09be\u09aa \u09e7/\u09ea \u2014 \u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09bf\u09ac\u09b0\u09a3", "Step 2 of 4 \u2014 Project basics": "\u09a7\u09be\u09aa \u09e8/\u09ea \u2014 \u09aa\u09cd\u09b0\u0995\u09b2\u09cd\u09aa\u09c7\u09b0 \u09ae\u09c2\u09b2\u09ad\u09c2\u09a4",
-    "Step 3 of 4 \u2014 Guided requirements": "\u09a7\u09be\u09aa \u09e9/\u09ea \u2014 \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09bf\u09a4 \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8", "Step 4 of 4 \u2014 Review & confirm": "\u09a7\u09be\u09aa \u09ea/\u09ea \u2014 \u09aa\u09b0\u09cd\u09af\u09be\u09b2\u09cb\u099a\u09a8\u09be \u0993 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4\u0995\u09b0\u09a3"
+    "Step 3 of 4 \u2014 Guided requirements": "\u09a7\u09be\u09aa \u09e9/\u09ea \u2014 \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09bf\u09a4 \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8", "Step 4 of 4 \u2014 Review & confirm": "\u09a7\u09be\u09aa \u09ea/\u09ea \u2014 \u09aa\u09b0\u09cd\u09af\u09be\u09b2\u09cb\u099a\u09a8\u09be \u0993 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4\u0995\u09b0\u09a3",
+    "There is no honest single rate — cost depends on span, height, cladding, crane loads, foundations and location. Send your drawing or BOQ through Get a Quotation and our engineers will respond with itemised pricing within 1 working day.": "একটি সং একক হার নেই — খরচ নির্ভর করে স্প্যান, উচ্ঘতা, ক্ল্যাডিং, ক্রেন লোড, ফাউন্ডেশন ও অবস্থানের উপর। আপনার ড্রয়িং বা BOQ Get a Quotation-এর মাধ্যমে পাঠান, আমাদের ইঞ্জিনিয়াররা ১ কর্মদিবসের মধ্যে আইটেমাইজড মূল্য জানাবেন।",
+    "Timelines depend on size, design complexity and site access. Because fabrication runs in parallel with civil works at our Tangail factories, overall programmes are typically much shorter than conventional construction — your agreed programme is fixed before fabrication begins.": "সময়সীমা আকার, ডিজাইনের জটিলতা ও সাইট অ্যাক্সেসের উপর নির্ভর করে। যেহেতু আমাদের টাঙ্গাইল কারখানায় সিভিল কাজের সমান্তরালে ফ্যাব্রিকেশন চলে, সামগ্রিক সময়সূচী সাধারণত প্রথাগত নির্মাণের চেয়ে অনেক কম হয় — ফ্যাব্রিকেশন শুরুর আগেই আপনার সম্মত সময়সূচী চূড়ান্ত হয়।",
+    "Pre-engineered steel wins on speed, clear spans, future expansion and factory-controlled quality. Conventional construction can suit small or highly customised structures. We review both honestly during your consultation and recommend what fits your project — not just ours.": "প্রি-ইঞ্জিনিয়ারড স্টিল গতি, ক্লিয়ার স্প্যান, ভবিষ্যৎ সম্প্রসারণ ও কারখানা-নিয়ন্ত্রিত মানের দিক থেকে এগিয়ে। ছোট বা অত্যন্ত কাস্টমাইজড কাঠামোর জন্য প্রথাগত নির্মাণ উপযুক্ত হতে পারে। আমরা পরামর্শের সময় দুটোই সততার সাথে পর্যালোচনা করে আপনার প্রকল্পের উপযোগী পরামর্শ দিই।",
+    "A plan or sketch with dimensions, the project location, intended use and your timeline is enough to start. Attach drawings or a BOQ on the quotation page — files are kept confidential and used only to prepare your price.": "মাত্রাসহ একটি প্ল্যান বা স্কেচ, প্রকল্পের অবস্থান, উদ্দেশ্যের ব্যবহার ও সময়সীমা শুরু করার জন্য যথেষ্ট। কোটেশন পেজে ড্রয়িং বা BOQ সংযুক্ত করুন — ফাইলগুলো গোপন রাখা হয় এবং শুধু মূল্য তৈরিতে ব্যবহৃত হয়।",
+    "Nationwide. Our head office is in Uttara, Dhaka, with two factories in Tangail handling fabrication and nationwide transportation and erection.": "সারাদেশব্যাপী। আমাদের প্রধান অফিস উত্তরা, ঢাকায়; টাঙ্গাইলের দুটি কারখানা থেকে সারাদেশে ফ্যাব্রিকেশন, পরিবহন ও স্থাপন করा হয়।",
+    "Yes. Every project closes with documented handover, and our maintenance support stays a phone call away — which is why most of our work comes from returning clients.": "হ্যাঁ। প্রতিটি প্রকল্প নথিভुক্ত হস্তান্তর দিয়ে শেষ হয়, আর আমাদের রক্ষণাবেক্ষণ সহায়তা এক ফোন কল দূরে — এজন্যই আমাদের অধিকাংশ কাজ ফেরত আসা ক্লায়েন্টদের থেকে।",
+    "Planning, fabrication, transportation and erection of pre-engineered steel buildings — executed in-house, on time, without compromising quality.": "প্রি-ইঞ্জিনিয়ারড স্টিল বিল্ডিংয়ের পরিকল্পনা, ফ্যাব্রিকেশন, পরিবহন ও স্থাপন — নিজস্ব দল দিয়ে, সময়মতো, মানের সাথে আপস না করে।",
+    "End-to-end project management — planning, documentation, implementation and handover handled by EPEC.": "শুরু থেকে শেষ পর্যন্ত প্রকল্প ব্যবস্থাপনা — পরিকল্পনা, নথি, বাস্তবায়ন ও হস্তান্তর সবই EPEC সামলায়।",
+    "Environmental Protection Engineering & Consultants Ltd — contracting and construction management since 2004, headquartered in Uttara, Dhaka.": "এনভায়রনমেন্টাল প্রোটেকশন ইঞ্জিনিয়ারিং অ্যান্ড কনসালটান্টস লিমিটেড — ২০০৪ সাল থেকে কন্ট্রাক্টিং ও নির্মাণ ব্যবস্থাপনা, প্রধান অফিস উত্তরা, ঢাকা।",
+    "Tell us about your requirement — attach drawings, BOQ or specs and our engineering team will respond with pricing.": "আপনার প্রয়োজন জানান — ড্রয়িং, BOQ বা স্পেসিফিকেশন সংযুক্ত করুন, আমাদের ইঞ্জিনিয়ারিং টিম মূল্য জানাবে।",
+    "Visit our head office in Uttara or either Tangail factory — or send a message and we will reply within one working day.": "উত্তরায় আমাদের প্রধান অফিস অথবা টাঙ্গাইলের যেকোনো কারখানা দেখুন — অথবা বার্তা পাঠান, এক কর্মদিবসের মধ্যে উত্তর দেব।",
+    "Engineers, fabrication specialists and site teams — build what is next with us.": "ইঞ্জিনিয়ার, ফ্যাব্রিকেশন বিশেষজ্ঞ ও সাইট টিম — আমাদের সাথে পরবর্তী কী নির্মাণ করুন।",
+    "Steel buildings and construction delivered across Bangladesh — filter by phase, category, type or location. Every project opens a full page with specifications, gallery and video.": "সারাদেশে সরবরাহ করা স্টিল বিল্ডিং ও নির্মাণ — ফেজ, ক্যাটাগরি, ধরন বা অবস্থান অনুযাযী ফিল্টার করুন। প্রতিটি প্রকল্পের পূর্ণ পেজে স্পেসিফিকেশন, গ্যালারি ও ভিডিও রয়েছে।",
+    "Project milestones, company news and steel-building insights from EPEC.": "EPEC-এর প্রকল্প মাইলফলক, কোম্পানির খবর ও স্টিল-বিল্ডিং অন্তরদৃষ্টি।",
+    "Enter the reference from your confirmation email to see where your quotation request stands.": "আপনার কনফার্মেশন ইমেইলের রেফারেন্স দিন, আপনার কোটেশন অনুরোধের অবস্থা দেখুন।",
+    "Photographs and videos from EPEC sites across Bangladesh — filter by project, click any image to view it full-screen.": "সারাদেশে EPEC সাইটের ছবি ও ভিডিও — প্রকল্প অনুযাযী ফিল্টার করুন, পূর্ণ পর্দায় দেখতে যেকোনো ছবিতে ক্লিক করুন।",
+    "The principles behind every EPEC steel building — safely delivered, on time, without compromise.": "প্রতিটি EPEC স্টিল বিল্ডিংয়ের পেছনের নীতি — নিরাপদে, সময়মতো, আপসহীনভাবে সরবরাহ।",
+    "Recognition of the quality and discipline behind every EPEC steel building.": "প্রতিটি EPEC স্টিল বিল্ডিংয়ের পেছনের মান ও শৃঙ্খলার স্বীকৃতি।",
+    "Executive involvement and genuine client satisfaction — a note from our Managing Director.": "নির্বাহী সম্পৃক্ততা ও প্রকৃত ক্লায়েন্ট সন্তুষ্টি — আমাদের ব্যবস্থাপনা পরিচালকের একটি বার্তা।",
+    "Acquisition, planning, construction and handover — one accountable partner for your development.": "অ্যাকুইজিশন, পরিকল্পনা, নির্মাণ ও হস্তান্তর — আপনার ডেভেলপমেন্টের জন্য একক দায়িত্বশীল অংশীদার।",
+    "Interior design, custom furniture and metalwork — designed and fabricated in-house.": "ইন্টেরিয়র ডিজাইন, কাস্টম আসবাব ও ধাতব কাজ — নিজস্বভাবে ডিজাইন ও তৈরি।",
+    "Durable, standard-quality products with easy transfer and safe delivery — via our Steel Bazar online store.": "টেকসই, মানসম্মত পণ্য, সহজ লেনদেন ও নিরাপদ ডেলিভারি — আমাদের Steel Bazar অনলাইন স্টোরের মাধ্যমে।",
+    "From the first structural drawing to the final bolt, EPEC Steel Building delivers complete pre-engineered buildings for factories, warehouses, power plants and commercial facilities across Bangladesh.": "প্রথম স্ট্রাকচারাল ড্রয়িং থেকে শেষ বোল্ট পর্যন্ত, EPEC Steel Building সারাদেশে কারখানা, গুদাম, বিদ্যুৎকেন্দ্র ও বাণিজ্যিক ভবনের সম্পূর্ণ প্রি-ইঞ্জিনিয়ারড বিল্ডিং সরবরাহ করে।",
+    "EPEC's construction management arm runs your project the way we run our own steel buildings: planned backwards from the handover date, documented at every stage, and supervised on site by our resident engineers.": "EPEC-এর নির্মাণ ব্যবস্থাপনা শাখা আপনার প্রকল্প পরিচালনা করে ঠিক আমাদের নিজস্ব স্টিল বিল্ডিংয়ের মতো: হস্তান্তরের তারিখ থেকে পেছনে পরিকল্পনা, প্রতিটি ধাপে নথিভुক্ত, সাইটে আবাসিক ইঞ্জিনিয়ারদের তত্ত্বাবধান।",
+    "EPEC Real Estate Ltd applies the group's engineering discipline to development projects: sound acquisition advice, rigorous planning and construction management, and clean documented handover.": "EPEC Real Estate Ltd গ্রুপের ইঞ্জিনিয়ারিং শৃঙ্খলা ডেভেলপমেন্ট প্রকল্পে প্রয়োগ করে: সঠিক অ্যাকুইজিশন পরামর্শ, কঠোর পরিকল্পনা ও নির্মাণ ব্যবস্থাপনা এবং পরিষ্কার নথিভुক্ত হস্তান্তর।",
+    "EPEC Design Studio brings the group's fabrication strength indoors: offices, homes, kitchens, commercial spaces and factories designed, visualised and fitted out by our own team.": "EPEC Design Studio গ্রুপের ফ্যাব্রিকেশন শক্তি ঘরের ভেতরে আনে: অফিস, বাসা, রান্নাঘর, বাণিজ্যিক স্থান ও কারখানা — আমাদের নিজস্ব দল দ্বারা ডিজাইন, ভিজ্যুয়ালাইজ ও ফিট-আউট করা।",
+    "EPEC Trading supplies durable, standard-quality products for construction and industry, with easy ordering through our Steel Bazar online store and safe nationwide delivery.": "EPEC Trading নির্মাণ ও শিল্পের জন্য টেকসই, মানসম্মত পণ্য সরবরাহ করে — আমাদের Steel Bazar অনলাইন স্টোরের মাধ্যমে সহজ অর্ডার ও সারাদেশে নিরাপদ ডেলিভারি।",
+    "To safely deliver any project, any time, in any environment for our customers, shareholders, employees, and the communities we serve. Our mission defines what we set out to do each day.": "আমাদের গ্রাহক, শেয়ারহোল্ডার, কর্মী ও সেবা প্রদানকারী সম্প্রদায়ের জন্য যেকোনো প্রকল্প, যেকোনো সময়, যেকোনো পরিবেশে নিরাপদে সরবরাহ করা। আমাদের মিশন প্রতিদিন আমরা কী করতে চাই তা নির্ধারণ করে।",
+    "Designs engineered for performance and presence — not just drawn, but proven.": "পারফরম্যান্স ও উপস্থিতির জন্য ইঞ্জিনিয়ার করা ডিজাইন — শুধু আঁকানো নয়, প্রমাণিত।",
+    "Quality, health, safety and environment — without exception, at every stage.": "মান, স্বাস্থ্য, নিরাপত্তা ও পরিবেশ — প্রতিটি ধাপে, ব্যতিক্রম ছাড়া।",
+    "Specified, tested steel and materials from trusted supply partners.": "বিশ্বস্ত সরবরাহ অংশীদারদের থেকে নির্দিষ্ট ও পরীক্ষিত স্টিল ও উপকরণ।",
+    "Repeat clients keep coming back because handover dates are kept.": "হস্তান্তরের তারিখ রাখা হয় বলেই বারবার ক্লায়েন্ট ফিরে আসেন।",
+    "A very large factory building in Mirsharai Economic Zone had to be designed, fabricated and erected to a fixed industrial schedule — with no room for material or programme slippage.": "মীরসরাই অর্থনৈতিক অঞ্চলের একটি বিশাল কারখানা ভবন নকশা, ফ্যাব্রিকেশন ও স্থাপন করতে হয়েছিল নির্দিষ্ট শিল্প সময়সূচী অনুযায়ী — উপকরণ বা সময়সূচী বিলম্বের কোনো সুজোগ ছিল না।",
+    "EPEC handled design, Tangail fabrication and on-site erection in-house. Large-span frames were engineered around the client's equipment loads and future expansion bays.": "EPEC ডিজাইন, টাঙ্গাইল ফ্যাব্রিকেশন ও সাইটে স্থাপন নিজস্বভাবে সামলেছে। বড়-স্প্যান ফ্রেমগুলো ক্লায়েন্টের সরঞ্জামের লোড ও ভবিষ্যৎ সম্প্রসারণ বে অনুযাযী ইঞ্জিনিয়ার করা হয়েছিল।",
+    "Steel erection is progressing frame-by-frame to programme, keeping the client's plant launch on track — the same disciplined delivery behind our repeat-client record.": "স্টিল স্থাপন সময়সূচী অনুযাযী ফ্রেম ধরে ধরে এগিয়ে চলেছে, ক্লায়েন্টের প্লান্ট লঞ্চ সঠিক পথে রেখেছে — একই শৃঙ্খলাবদ্ধ সরবরাহ আমাদের বারবার ক্লায়েন্টদের রেকর্ডের পেছনে।",
+    "From power plants to pen factories — AK Khan Group and Bangladesh's leading manufacturers trust EPEC for buildings that perform.": "বিদ্যুৎকেন্দ্র থেকে কলম কারখানা পর্যন্ত — AK Khan Group ও বাংলাদেশের শীর্ষস্থানীয় প্রস্তুতকারকরা পারফর্ম্যান্স দেওয়া ভবনের জন্য EPEC-কে বিশ্বাস করেন।",
+    "300,000 sq ft aluminium industry in Gazipur, 232,000 sq ft in Mirsharai Economic Zone — see what is rising right now.": "গাজীপুরে ৩,০০,০০০ বর্গফুট অ্যালুমিনিয়াম শিল্প, মীরসরাই অর্থনৈতিক অঞ্চলে ২,৩২,০০০ বর্গফুট — এখন কী উঠছে দেখুন।"
   };
   var BN_PH = {
     "Search projects, services, pages\u2026": "\u09aa\u09cd\u09b0\u0995\u09b2\u09cd\u09aa, \u09b8\u09c7\u09ac\u09be, \u09aa\u09c7\u099c \u0996\u09c1\u0981\u099c\u09c1\u09a8\u2026",
     "Project name, location\u2026": "\u09aa\u09cd\u09b0\u0995\u09b2\u09cd\u09aa\u09c7\u09b0 \u09a8\u09be\u09ae, \u0985\u09ac\u09b8\u09cd\u09a5\u09be\u09a8\u2026"
   };
-  var SEL = "h1,h2,h3,h4,.lead,.eyebrow,.btn,.chip,.nav-link,.phase-tab,.tab-btn,label,.side-card h3,.form-card h3,.form-note,.m-sub-link,.stat-lbl,.slide-fact,.slide-in p,#themeLbl,.res-count,.crumbs span,.footer h4,.foot-links a";
+  var SEL = "h1,h2,h3,h4,.lead,.eyebrow,.btn,.chip,.nav-link,.phase-tab,.tab-btn,label,.side-card h3,.form-card h3,.form-note,.m-sub-link,.stat-lbl,.slide-fact,.slide-in p,#themeLbl,.res-count,.crumbs span,.footer h4,.foot-links a,.faq-a p,.page-hero p,.doc-body>p,.spotlight p,.why-item p,.tab-pane p,.why-sec p,.why-grid p,.svc-card p";
   function norm(t) { return (t || "").replace(/\s+/g, " ").trim(); }
   function applyAuto(lang) {
     document.querySelectorAll(SEL).forEach(function (el) {
       if (el.closest("[data-i18n]")) return;
       if (el.querySelector("svg") || el.querySelector("img")) return;
-      if (el.querySelector("a") && el.tagName !== "A" && !el.classList.contains("btn")) return;
+      if (el.querySelector("a") && el.tagName !== "A" && !el.classList.contains("btn") && !el.closest(".faq-a")) return;
       if (el.dataset.bnOrig === undefined) el.dataset.bnOrig = el.innerHTML;
       var t = norm(el.textContent);
       var star = /\*$/.test(t);
@@ -853,4 +890,13 @@ document.querySelectorAll(".map-facade").forEach(function (fc) {
       applyLang(cur === "bn" ? "en" : "bn");
     });
   }
+})();
+
+/* ---------- RFQ: open guided mode when ?mode=adv ---------- */
+(function () {
+  try {
+    if (new URLSearchParams(window.location.search).get("mode") === "adv") {
+      var b = document.getElementById("modeAdv"); if (b) b.click();
+    }
+  } catch (e) {}
 })();

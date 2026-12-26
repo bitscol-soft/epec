@@ -5,7 +5,7 @@
         'title' => $project->title . ' | EPEC Projects',
         'description' => \Illuminate\Support\Str::limit(strip_tags($project->details ?: $project->address), 155),
         'url' => route('frontend.project.showBySlug', $project),
-        'image' => $project->banner,
+        'image' => optional($project->banner)->url ?: 'uploads/slider/slider-1.jpg',
     ])
 @endpush
 

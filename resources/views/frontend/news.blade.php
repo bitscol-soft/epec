@@ -19,6 +19,10 @@
 
 <section class="section" style="padding-top:44px">
     <div class="wrap">
+        <form method="GET" action="{{ route('news.index') }}" style="display:flex;gap:10px;max-width:520px;margin-bottom:26px" role="search">
+            <input type="search" name="q" value="{{ request('q') }}" placeholder="Search headlines…" aria-label="Search news" style="flex:1">
+            <button class="btn btn-navy" type="submit">Search</button>
+        </form>
         <div class="proj-grid">
             @forelse($articles as $article)
                 <article class="proj-card">
