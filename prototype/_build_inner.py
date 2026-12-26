@@ -868,7 +868,7 @@ svc_trading_body = svc_page(
     "service-trading.html", "Trading &amp; E-Commerce",
     'Trading &amp; <span class="hl">E-Commerce</span>',
     'Durable, standard-quality products with easy transfer and safe delivery — via our Steel Bazar online store.',
-    f"{UPL}638f3672ddefb.jpg", "Steel products supplied by EPEC Trading",
+    fUPL + "638f3672ddefb.jpg", "Steel products supplied by EPEC Trading",
     "EPEC Trading supplies durable, standard-quality products for construction and industry, with easy ordering through our Steel Bazar online store and safe nationwide delivery.",
     ["Durable products — standard quality, sourced and checked by EPEC",
      "Easy transfer — simple ordering and payment through Steel Bazar",
