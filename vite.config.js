@@ -7,6 +7,9 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
+                // Public EPEC frontend (Gate 2/3 design system)
+                'resources/css/frontend.css',
+                'resources/js/frontend.js',
             ],
             refresh: true,
         }),

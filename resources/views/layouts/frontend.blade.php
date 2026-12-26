@@ -1,82 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8">
-    <title>EPEC | Leading Steel Biulding and Construction Company in Dhaka, Bangladesh</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        /* Theme init (pre-paint, no flash): stored choice → OS preference → light */
+        (function(){try{var t=localStorage.getItem("epec-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+    </script>
     @stack('seo')
-
-    <!-- Favicon -->
-    <link href="{{ asset($favicon->value) }}" rel="icon">
-
-    <!-- Google Web Fonts -->
+    @php
+        $faviconRow = \App\Models\Setting::where('option', 'favicon')->first()
+            ?? \App\Models\Setting::where('option', 'header-logo')->first();
+        $faviconPath = optional($faviconRow)->value ?: 'assets/frontend/img/favicon.ico';
+        $waRow = \App\Models\Setting::whereIn('option', ['whatsapp', 'whatsapp-number'])->first();
+        $waNumber = $waRow ? preg_replace('/\D/', '', $waRow->value) : '';
+        $phoneRow = \App\Models\Setting::where('option', 'phone-1')->first();
+        $callNumber = optional($phoneRow)->value ?: '';
+    @endphp
+    <link rel="icon" href="{{ asset($faviconPath) }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@400;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="{{ asset('assets/frontend') }}/lib/animate/animate.min.css" rel="stylesheet">
-    <link href="{{ asset('assets/frontend') }}/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="{{ asset('assets/frontend') }}/lib/range-slider/jquery.range.css" rel="stylesheet">
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="{{ asset('assets/frontend') }}/css/bootstrap.min.css" rel="stylesheet">
-    <link href="{{ asset('assets/frontend') }}//lib/modal/jquery.modal.min.css" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @vite(['resources/css/frontend.css', 'resources/js/frontend.js'])
     @stack('css')
-
-    <!-- Template Stylesheet -->
-    <link href="{{ asset('assets/frontend') }}/css/style.css" rel="stylesheet">
 </head>
-
 <body>
-    <div class="container-xxl bg-white p-0" style="overflow:hidden;">
-        <!-- Spinner Start -->
-        <div id="spinner"
-            class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-                <span class="sr-only">Loading...</span>
-            </div>
-        </div>
-        <!-- Spinner End -->
+    <a class="skip" href="#main">Skip to content</a>
 
-        @include('frontend.partials.header')
+    @include('frontend.partials.header')
 
-
+    <main id="main">
         @yield('content')
+    </main>
 
-    </div>
-    @includeIf('frontend.partials.footer')
+    @include('frontend.partials.footer')
 
+    {{-- Mobile sticky action bar (≤820px, CSS-driven) --}}
+    <nav class="mobile-bar" aria-label="Quick actions">
+        <a href="tel:{{ $callNumber }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call Now
+        </a>
+        <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 10-16.6 4.9L3 21l4.2-1.3A9 9 0 0021 12z"/></svg>WhatsApp
+        </a>
+        <a class="mb-cta" href="{{ route('quotation.index') }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 3h14v12H9l-5 4V3z"/></svg>Get Quotation
+        </a>
+    </nav>
 
-        <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-back-top btn-lg-square back-to-top">
-        <i class="bi bi-arrow-up"></i>
-    </a>
-    
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script src="{{ asset('assets/frontend') }}/lib/wow/wow.min.js"></script>
-    <script src="{{ asset('assets/frontend') }}/lib/easing/easing.min.js"></script>
-    <script src="{{ asset('assets/frontend') }}/lib/waypoints/waypoints.min.js"></script>
-    <script src="{{ asset('assets/frontend') }}/lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="{{ asset('assets/frontend') }}/lib/range-slider/jquery.range.js"></script>
-    <script src="{{ asset('assets/frontend') }}/lib/modal/jquery.modal.min.js"></script>
+    <script>
+        /* Theme toggle — single binding, dataset-guarded against double-fire */
+        (function () {
+            var btn = document.getElementById("themeToggle");
+            if (!btn || btn.dataset.themeBound) return;
+            btn.dataset.themeBound = "1";
+            var lbl = document.getElementById("themeLbl");
+            function sync() {
+                var dark = document.documentElement.getAttribute("data-theme") === "dark";
+                btn.setAttribute("aria-pressed", String(dark));
+                btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+                if (lbl) lbl.textContent = dark ? "Light" : "Dark";
+            }
+            btn.addEventListener("click", function () {
+                var root = document.documentElement;
+                var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                root.classList.add("theming");
+                root.setAttribute("data-theme", next);
+                try { localStorage.setItem("epec-theme", next); } catch (e) {}
+                sync();
+                setTimeout(function () { root.classList.remove("theming"); }, 400);
+            });
+            sync();
+        })();
+    </script>
     @stack('js')
-    <!-- Template Javascript -->
-    <script src="{{ asset('assets/frontend') }}/js/main.js"></script>
-
-
 </body>
-
 </html>

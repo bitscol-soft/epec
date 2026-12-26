@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AboutSectionController;
+use App\Http\Controllers\Admin\QuotationController as AdminQuotationController;
 use App\Http\Controllers\Admin\AwardController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClientController;
@@ -226,7 +227,16 @@ Route::middleware(['auth', 'verified'])->group(function ()
         Route::put('/admin/section/update/{id}', 'update')->name('admin.section.update');
     });
     
-    Route::controller(MessageController::class)->group(function ()
+    Route::controller(AdminQuotationController::class)->group(function ()
+{
+    Route::get('/admin/quotations', 'index')->name('admin.quotation.index');
+    Route::get('/admin/quotation/show/{id}', 'show')->name('admin.quotation.show');
+    Route::get('/admin/quotation/read-complete/{id}', 'readComplete')->name('admin.quotation.read-complete');
+    Route::get('/admin/quotation/mark-important/{id}', 'markImportant')->name('admin.quotation.mark-important');
+    Route::get('/admin/quotation/download/{id}', 'download')->name('admin.quotation.download');
+    Route::delete('/admin/quotation/destroy/{id}', 'destroy')->name('admin.quotation.destroy');
+});
+Route::controller(MessageController::class)->group(function ()
     {
         Route::get('/admin/messages', 'index')->name('admin.message.index');
         Route::get('/admin/message/read-complete/{id}','readComplete')->name('admin.message.read-complete');

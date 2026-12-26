@@ -12,7 +12,29 @@ class Project extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['location_id', 'phase_id', 'type_id', 'category_id', 'title', 'banner', 'address', 'duration', 'start_time', 'complete_time', 'building_size', 'construction_status', 'location_map', 'details'];
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+
+    protected static function booted()
+    {
+        $makeSlug = function (Project $project) {
+            if (empty($project->slug) && !empty($project->title)) {
+                $base = \Illuminate\Support\Str::slug($project->title);
+                $slug = $base;
+                $i = 2;
+                while (static::where('slug', $slug)->where('id', '!=', $project->id)->exists()) {
+                    $slug = $base . '-' . $i++;
+                }
+                $project->slug = $slug;
+            }
+        };
+        static::creating($makeSlug);
+        static::updating($makeSlug);
+    }
+
+    protected $fillable = ['location_id', 'phase_id', 'type_id', 'category_id', 'title', 'slug', 'banner', 'address', 'duration', 'start_time', 'complete_time', 'building_size', 'construction_status', 'location_map', 'details'];
 
     public function galleries(): HasMany
     {

@@ -1,200 +1,195 @@
-<!-- Topbar Start -->
-<div class="container-fluid d-flex justify-content-between top-bar">
-    @php
-        
-        $address = $settings->where('option', '=', 'office-address')->first();
-        $phone1 = $settings->where('option', '=', 'phone-1')->first();
-        $phone2 = $settings->where('option', '=', 'phone-2')->first();
-        $email = $settings->where('option', '=', 'email')->first();
-        $email2 = $settings->where('option', '=', 'email2')->first();
-        $facebook = $settings->where('option', '=', 'facebook')->first();
-        $whatsapp = $settings->where('option', '=', 'whatsapp')->first();
-        $twitter = $settings->where('option', '=', 'twitter')->first();
-        $instagram = $settings->where('option', '=', 'instagram')->first();
-        $linedin = $settings->where('option', '=', 'linkedin')->first();
-        $logo = $settings->where('option', '=', 'header-logo')->first();
-    @endphp
-    <div class="topbar-left">
-        <a href="tel:{{ $phone1->value }}" class="btn" aria-hidden="true">
-            <span class="text-primary"><i class="fa fa-phone-alt me-2"></i></span>{{ $phone1->value }}
-        </a>
-        <!--@if($phone2->value)-->
-        <!--<a href="tel:{{ $phone2->value }}" class="btn" aria-hidden="true">-->
-        <!--    <span class="text-primary"><i class="fa fa-phone-alt me-2"></i></span>{{ $phone2->value }}-->
-        <!--</a>-->
-        <!--@endif-->
-        <a href="mailto:{{ $email->value }}" class="btn" aria-hidden="true">
-            <span class="text-primary"><i class="fa fa-envelope-open me-2"></i></span>{{ $email->value }}
-        </a>
-        <a href="mailto:{{ $email2->value }}" class="btn" aria-hidden="true">
-            <span class="text-primary"><i class="fa fa-envelope-open me-2"></i></span>{{ $email2->value }}
-        </a>
-    </div>
-    <div class="topbar-right">
-        <a href="{{ $facebook->value }}" target="_blank" class="btn" aria-hidden="true">
-            <span class="text-primary"><i class="fab fa-facebook-f me-2"></i></span>
-        </a>
-        <a href="mailto:{{ $email->value }}" target="_blank"  class="btn" aria-hidden="true">
-            <span class="text-primary"><i class="fa fa-regular fa-envelope me-2"></i></span>
-        </a>
-        <a href="https://wa.me/{{ $whatsapp->value }}"  target="_blank" class="btn" aria-hidden="true">
-            <span class="text-primary"><i class="fab fa-whatsapp me-2"></i></span></a>
+@php
+    $set = collect($settings ?? [])->keyBy('option');
+    $phone1 = optional($set->get('phone-1'))->value ?? '';
+    $email = optional($set->get('email'))->value ?? '';
+    $facebook = optional($set->get('facebook'))->value ?? '#';
+    $linkedin = optional($set->get('linkedin'))->value ?? optional($set->get('linedin'))->value ?? '#';
+    $whatsappRaw = optional($set->get('whatsapp-number'))->value ?? optional($set->get('whatsapp'))->value ?? '';
+    $whatsapp = preg_replace('/\D/', '', (string) ($whatsappRaw ?: ''));
+    $ecomUrl = optional($set->get('ecommerce-url'))->value ?? 'https://steel-bazar.com/';
+    $logoPath = optional($set->get('header-logo'))->value ?: 'assets/frontend/img/logo.png';
+    $featuredProject = \App\Models\Project::with(['phase', 'location'])
+        ->whereHas('phase', function ($q) { $q->where('name', 'like', '%complete%'); })
+        ->latest()->first()
+        ?? \App\Models\Project::with(['phase', 'location'])->latest()->first();
+@endphp
 
-        <a href="{{ $linedin->value }}" class="btn" target="_blank"  aria-hidden="true">
-            <span class="text-primary"><i class="fab fa-linkedin me-2"></i></span>
-        </a>
-        <!--<a href="{{ $instagram->value }}" class="btn" aria-hidden="true">-->
-        <!--    <span class="text-primary"><i class="fa fa-solid fa-truck me-2"></i></span>-->
-        <!--</a>-->
-        <a href="{{ $instagram->value }}"  target="_blank" class="button-animation yellow">Visit Ecommerce</a>
+{{-- Topbar --}}
+<div class="topbar">
+    <div class="wrap">
+        <div class="topbar-left">
+            @if($phone1)<a href="tel:{{ preg_replace('/\s+/', '', $phone1) }}">☎ {{ $phone1 }}</a>@endif
+            @if($email)<a class="tb-mail" href="mailto:{{ $email }}">✉ {{ $email }}</a>@endif
+            <span class="loc">Uttara, Dhaka — Bangladesh</span>
+        </div>
+        <div class="topbar-right">
+            <a class="soc-txt" href="{{ $facebook }}" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+            <a class="soc-txt" href="{{ $linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+            @if($whatsapp)<a class="soc-txt" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>@endif
+            <a class="ecom-btn" href="{{ $ecomUrl }}" target="_blank" rel="noopener">Visit Ecommerce ↗</a>
+        </div>
     </div>
 </div>
-<!-- Topbar End -->
 
-
-<!-- Navbar Start -->
-<div class="container-fluid nav-bar bg-white">
-
-    <nav class="navbar navbar-expand-lg navbar-light py-0 px-4">
-        <a href="index.html" class="navbar-brand d-flex align-items-center text-center">
-
-            <a class="navbar-brand" href="{{ route('home') }}"><img src="{{ asset($logo->value) }}" style="height:45px;margin-top: 10px;"
-                    alt="logo"></a>
+{{-- Header --}}
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-in">
+        <a class="logo" href="{{ route('home') }}" aria-label="EPEC home">
+            @if(optional($set->get('header-logo'))->value)
+                <img src="{{ asset($logoPath) }}" alt="EPEC logo" style="height:46px;width:auto">
+            @else
+                <span class="logo-mark">E</span>
+                <span><span class="logo-name">EPEC</span><span class="logo-sub" style="display:block">We Deliver · Since 2004</span></span>
+            @endif
         </a>
-        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto">
-                <a href="{{ route('home') }}"
-                    class="nav-item nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">About</a>
-                    <div class="dropdown-menu rounded-0 m-0">
-                        @forelse($abouts as $about)
-                            <a href="{{ route('page.show', $about->slug) }}"
-                                class="dropdown-item">{{ $about->title }}</a>
+        <nav class="main-nav" aria-label="Primary">
+            <ul>
+                <li><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
+                <li class="has-menu">
+                    <a class="nav-link" href="{{ route('home') }}#about">About <span class="chev">▾</span></a>
+                    <div class="dropdown">
+                        @forelse($abouts ?? [] as $about)
+                            <a href="{{ route('page.show', $about->slug) }}">{{ $about->title }}</a>
                         @empty
+                            <a href="{{ route('home') }}#about">Company Profile</a>
                         @endforelse
-
                     </div>
-                </div>
-                @forelse($pages as $page)
-                    <a href="{{ route('page.show', $page->slug) }}" class="nav-item nav-link">{{ $page->title }}</a>
-                @empty
-                @endforelse
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
-                    <div class="dropdown-menu rounded-0 m-0">
-                        @forelse($services as $service)
-                            <a href="{{ route('page.show', $service->slug) }}"
-                                class="dropdown-item">{{ $service->title }}</a>
+                </li>
+                <li class="has-menu">
+                    <a class="nav-link" href="{{ route('home') }}#services">Services <span class="chev">▾</span></a>
+                    <div class="dropdown">
+                        @forelse($services ?? [] as $svcPage)
+                            <a href="{{ route('page.show', $svcPage->slug) }}">{{ $svcPage->title }}</a>
                         @empty
+                            <a href="{{ route('home') }}#services">All Services</a>
                         @endforelse
-
                     </div>
-                </div>
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Factory</a>
-                    <div class="dropdown-menu rounded-0 m-0">
-                        @forelse($factories as $factory)
-                            <a href="{{ route('page.show', $factory->slug) }}"
-                                class="dropdown-item">{{ $factory->title }}</a>
-                        @empty
-                        @endforelse
-
-                    </div>
-                </div>
-
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">projects</a>
-                    <div class="dropdown-menu rounded-0 m-0 property-submenu">
-                        <div class="row">
-                            <div class="col-md-3 col-12">
-                                <h6>Phases</h6>
-                                @foreach ($phases as $phase)
-                                    <a href="{{ route('frontend.project.phase', $phase->id) }}" class="submenu-item">
-                                        <span class="text-primary me-2">
-                                            <i class="fas fa-caret-right"></i>
-                                        </span>{{ $phase->name }}
-                                    </a>
-                                @endforeach
-
-                            </div>
-                            <div class="col-md-3 col-12">
-                                <h6>Categories</h6>
-                                @foreach ($categories as $category)
-                                    <a href="{{ route('frontend.project.category', $category->id) }}"
-                                        class="submenu-item">
-                                        <span class="text-primary me-2">
-                                            <i class="fas fa-caret-right"></i>
-                                        </span>{{ $category->name }}
-                                    </a>
-                                @endforeach
-
-                            </div>
-                            <div class="col-md-3 col-12">
-                                <h6>Location</h6>
-                                @foreach ($locations as $location)
-                                    <a href="{{ route('frontend.project.location', $location->id) }}"
-                                        class="submenu-item">
-                                        <span class="text-primary me-2">
-                                            <i class="fas fa-caret-right"></i>
-                                        </span>{{ $location->name }}
-                                    </a>
-                                @endforeach
-
-
-                            </div>
-                            <div class="col-md-3 col-12">
-                                <h6>Types</h6>
-                                @foreach ($types as $type)
-                                    <a href="{{ route('frontend.project.type', $type->id) }}" class="submenu-item">
-                                        <span class="text-primary me-2">
-                                            <i class="fas fa-caret-right"></i>
-                                        </span>{{ $type->name }}
-                                    </a>
-                                @endforeach
-
-
+                </li>
+                <li class="has-menu has-mega">
+                    <a class="nav-link {{ request()->routeIs('frontend.projects', 'frontend.project.*') ? 'active' : '' }}" href="{{ route('frontend.projects') }}">Projects <span class="chev">▾</span></a>
+                    <div class="dropdown mega">
+                        <div class="mega-main">
+                            @if($featuredProject)
+                                <a class="mega-feature" href="{{ route('frontend.project.showBySlug', $featuredProject) }}" aria-label="Featured project: {{ $featuredProject->title }}">
+                                    <img src="{{ asset($featuredProject->banner) }}" alt="{{ $featuredProject->title }}" loading="lazy">
+                                    <span class="mega-feature-txt">
+                                        <span class="mf-kicker">Featured Project</span>
+                                        <span class="mf-title">{{ $featuredProject->title }}</span>
+                                        <span class="mf-loc">{{ optional($featuredProject->location)->name }} · {{ $featuredProject->building_size }} sqft</span>
+                                        <span class="mf-cta">View Project →</span>
+                                    </span>
+                                </a>
+                            @endif
+                            <div class="mega-grid">
+                                <div><h5>By Phase</h5>
+                                    @foreach($phases ?? [] as $phase)<a href="{{ route('frontend.projects', ['phase' => $phase->id]) }}">{{ $phase->name }}</a>@endforeach
+                                </div>
+                                <div><h5>By Category</h5>
+                                    @foreach($categories ?? [] as $category)<a href="{{ route('frontend.projects', ['category' => $category->id]) }}">{{ $category->name }}</a>@endforeach
+                                </div>
+                                <div><h5>By Location</h5>
+                                    @foreach($locations ?? [] as $location)<a href="{{ route('frontend.projects', ['location' => $location->id]) }}">{{ $location->name }}</a>@endforeach
+                                </div>
+                                <div><h5>By Type</h5>
+                                    @foreach($types ?? [] as $type)<a href="{{ route('frontend.projects', ['type' => $type->id]) }}">{{ $type->name }}</a>@endforeach
+                                </div>
                             </div>
                         </div>
+                        <div class="mega-foot">
+                            <span>Can't find your project type? Tell us what you're planning.</span>
+                            <span>
+                                @if($phone1)<a href="tel:{{ preg_replace('/\s+/', '', $phone1) }}">☎ {{ $phone1 }}</a>@endif
+                                <a class="mega-foot-cta" href="{{ route('quotation.index') }}">Get a Quotation →</a>
+                            </span>
+                        </div>
                     </div>
-                </div>
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"
-                        target="_blank">Sister Concern</a>
-                    <div class="dropdown-menu rounded-0 m-0">
-                        @forelse($sisterItems as $sisterItem)
-                            <a href="{{ route('concern.show', $sisterItem->slug) }}"
-                                class="dropdown-item">{{ $sisterItem->title }}</a>
+                </li>
+                <li class="has-menu">
+                    <a class="nav-link" href="{{ route('home') }}#units">Sister Concerns <span class="chev">▾</span></a>
+                    <div class="dropdown">
+                        @forelse($sisterItems ?? [] as $sisterItem)
+                            <a href="{{ route('concern.show', $sisterItem->slug) }}">{{ $sisterItem->title }}</a>
                         @empty
-                            <a href="" class="dropdown-item">No Page Available</a>
+                            <a href="{{ route('home') }}#units">Our Business Units</a>
                         @endforelse
                     </div>
-                </div>
+                </li>
+                <li><a class="nav-link {{ request()->routeIs('gallery.index') ? 'active' : '' }}" href="{{ route('gallery.index') }}">Gallery</a></li>
+                <li><a class="nav-link {{ request()->routeIs('contact.index') ? 'active' : '' }}" href="{{ route('contact.index') }}">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Toggle dark / light theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 119.5 3.5a7 7 0 0011 11z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <span class="theme-toggle-lbl" id="themeLbl">Dark</span>
+        </button>
+        <a class="btn btn-cta btn-sm header-cta" href="{{ route('quotation.index') }}">Get a Quotation</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
 
-                <a href="{{ route('gallery.index') }}" class="nav-item nav-link">Gallery</a>
-                <a href="{{ route('contact.index') }}" class="nav-item nav-link">Get In Touch</a>
-                {{-- @if (Auth::check())
-                    <a href="{{ route('admin.dashboard') }}" class="nav-link text-white bg-success rounded">
-                        <i class="fas fa-tachometer-alt"> </i> Dashboard
-                    </a>
-
-                    <a href="{{ route('logout') }}"
-                        onclick="event.preventDefault();document.getElementById('logout-form').submit();"
-                        class="nav-link text-white bg-primary rounded"><i class="fas fa-power-off"></i> Log Out</a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                        @csrf
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" class="nav-link text-white bg-primary rounded">
-                        <i class="fas fa-sign-in-alt"></i> Login
-                    </a>
-                @endif --}}
-
-            </div>
+{{-- Mobile drawer (≤1150px) --}}
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="m-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="m-drawer-head">
+        <a class="logo" href="{{ route('home') }}" aria-label="EPEC home">
+            @if(optional($set->get('header-logo'))->value)
+                <img src="{{ asset($logoPath) }}" alt="EPEC logo" style="height:40px;width:auto">
+            @else
+                <span class="logo-mark">E</span>
+                <span><span class="logo-name">EPEC</span><span class="logo-sub" style="display:block">We Deliver · Since 2004</span></span>
+            @endif
+        </a>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="m-nav" aria-label="Mobile">
+        <a class="m-link" href="{{ route('home') }}">Home</a>
+        <div class="m-acc">
+            <button class="m-acc-head" type="button" aria-expanded="false">About <span class="m-chev">▾</span></button>
+            <div class="m-acc-body"><div class="m-acc-inner">
+                @forelse($abouts ?? [] as $about)<a class="m-sub-link" href="{{ route('page.show', $about->slug) }}">{{ $about->title }}</a>@empty<a class="m-sub-link" href="{{ route('home') }}#about">Company Profile</a>@endforelse
+            </div></div>
         </div>
+        <div class="m-acc">
+            <button class="m-acc-head" type="button" aria-expanded="false">Services <span class="m-chev">▾</span></button>
+            <div class="m-acc-body"><div class="m-acc-inner">
+                @forelse($services ?? [] as $svcPage)<a class="m-sub-link" href="{{ route('page.show', $svcPage->slug) }}">{{ $svcPage->title }}</a>@empty<a class="m-sub-link" href="{{ route('home') }}#services">All Services</a>@endforelse
+            </div></div>
+        </div>
+        <div class="m-acc">
+            <button class="m-acc-head" type="button" aria-expanded="false">Projects <span class="m-chev">▾</span></button>
+            <div class="m-acc-body"><div class="m-acc-inner">
+                <p class="m-group">By Phase</p>
+                <div class="m-chips seg">@foreach($phases ?? [] as $phase)<a href="{{ route('frontend.projects', ['phase' => $phase->id]) }}">{{ $phase->name }}</a>@endforeach</div>
+                <p class="m-group">By Category</p>
+                <div class="m-chips">@foreach($categories ?? [] as $category)<a href="{{ route('frontend.projects', ['category' => $category->id]) }}">{{ $category->name }}</a>@endforeach</div>
+                <p class="m-group">By Location</p>
+                <div class="m-chips">@foreach($locations ?? [] as $location)<a href="{{ route('frontend.projects', ['location' => $location->id]) }}">{{ $location->name }}</a>@endforeach</div>
+                <p class="m-group">By Type</p>
+                <div class="m-chips">@foreach($types ?? [] as $type)<a href="{{ route('frontend.projects', ['type' => $type->id]) }}">{{ $type->name }}</a>@endforeach</div>
+                <a class="m-proj-all" href="{{ route('frontend.projects') }}">See All Projects →</a>
+            </div></div>
+        </div>
+        <div class="m-acc">
+            <button class="m-acc-head" type="button" aria-expanded="false">Sister Concerns <span class="m-chev">▾</span></button>
+            <div class="m-acc-body"><div class="m-acc-inner">
+                @forelse($sisterItems ?? [] as $sisterItem)<a class="m-sub-link" href="{{ route('concern.show', $sisterItem->slug) }}">{{ $sisterItem->title }}</a>@empty<a class="m-sub-link" href="{{ route('home') }}#units">Our Business Units</a>@endforelse
+            </div></div>
+        </div>
+        <a class="m-link" href="{{ route('gallery.index') }}">Gallery</a>
+        <a class="m-link" href="{{ route('contact.index') }}">Contact</a>
     </nav>
-</div>
-<!-- Navbar End -->
+    <div class="m-drawer-foot">
+        <a class="btn btn-cta" href="{{ route('quotation.index') }}">Get a Quotation →</a>
+        <div class="m-foot-row">
+            @if($phone1)<a class="btn btn-outline btn-sm" href="tel:{{ preg_replace('/\s+/', '', $phone1) }}">☎ Call Office</a>@endif
+            @if($whatsapp)<a class="btn btn-outline btn-sm" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>@endif
+        </div>
+        <a class="m-ecom" href="{{ $ecomUrl }}" target="_blank" rel="noopener">Visit Ecommerce — Steel Bazar ↗</a>
+        @if($email)<p class="m-foot-note">{{ $email }} · Uttara, Dhaka</p>@endif
+    </div>
+</aside>

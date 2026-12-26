@@ -27,7 +27,7 @@
     @endforeach
     @foreach($projects as $project)
         <url>
-            <loc>{{ route('frontend.project.show',$project) }}</loc>
+            <loc>{{ route('frontend.project.showBySlug',$project) }}</loc>
         </url>
     @endforeach
 

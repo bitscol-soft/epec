@@ -14,7 +14,7 @@ class SeoController extends Controller
     {
         $pages=Page::latest()->pluck('slug');
         $concerns=SisterConcern::latest()->pluck('slug');
-        $projects=Project::latest()->pluck('id');
+        $projects=Project::latest()->pluck('slug');
         return response()->view('frontend.sitemap',compact('pages','concerns','projects'))->header('Content-Type', 'text/xml; charset=utf-8');
     }
 }

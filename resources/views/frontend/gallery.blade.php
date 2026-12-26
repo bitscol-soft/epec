@@ -1,95 +1,78 @@
 @extends('layouts.frontend')
+
 @push('seo')
-    @include('components.seo.seo',['title'=>$title,'description'=>$description,'url'=>route('gallery.index')])
+    @include('components.seo.seo', [
+        'title' => 'Gallery | EPEC — Steel Building Projects',
+        'description' => 'Photographs and videos from EPEC steel building and construction sites across Bangladesh.',
+        'url' => route('gallery.index'),
+    ])
 @endpush
-@push('css')
-    <link href="{{ asset('assets/frontend') }}/lib/lightbox/lightbox.min.css" rel="stylesheet">
-@endpush
+
 @section('content')
-    <!-- Property Gallery Start  -->
-    <div class="container-fluid wow fadeIn text-center bg-light p-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 mb-3">
-                    <h1>Photo Gallery</h1>
-                </div>
-                <div class="col-12">
-                    <div class="row g-4 image-gallery">
+<section class="page-hero">
+    <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span class="sep">›</span><span>Gallery</span></nav>
+        <h1>Project <span class="hl">Gallery</span></h1>
+        <p>Photographs and videos from EPEC sites across Bangladesh — click any image to view it full-screen.</p>
+    </div>
+</section>
 
-                        @forelse ($galleries as $gallery)
-                            @if($gallery->image->url)
-                            <div class="col-md-3">
-                                <a href="{{ asset($gallery->image->url) }}" data-lightbox="{{ $gallery->id }}"
-                                    data-title="{{ $gallery->name }}" class=" mx-1">
-                                    <img src="{{ asset($gallery->image->url) }}" alt="">
-                                </a>
-                            </div>
-                            
-                            @endif
-                        @empty
-                            <div class="col-md-3">
-                                No Gallery Found
-                            </div>
-                        @endforelse
-                        @if ($images)
-                            @foreach ($images as $image)
-                                @if($image->url)
-                                <div class="col-md-3">
-                                    <a href="{{ asset($image?->url) }}" data-lightbox="{{ $image->id }}"
-                                        data-title="{{ $image?->name }}" class=" mx-1">
-                                        <img src="{{ asset($image?->url) }}" alt="">
-                                    </a>
-                                </div>
-                                @endif
-                            @endforeach
-                            <nav aria-label="Page navigation">
-                                <ul class="pagination justify-content-center">
-                                    {{ $images->links() }}
-                                </ul>
-                            </nav>
-                        @endif
-
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12">
-                    <h1>Video Gallery</h1>
-                </div>
-                <div class="col-12">
-                    <div class="row g-4">
-
-                        @forelse ($videos as $video)
-                            <div class="col-md-4 col-sm-6">
-                                <iframe class="video-gallery-item" src="{{ $video?->url }}"></iframe>
-
-                            </div>
-                        @empty
-                            <div class="col-md-3">
-                                No Video Gallery Found
-                            </div>
-                        @endforelse
-                        <nav aria-label="Page navigation example">
-                            <ul class="pagination justify-content-center">
-                                {{ $videos->links() }}
-                            </ul>
-                        </nav>
-
-                    </div>
-                </div>
+<section class="section" style="padding-top:44px">
+    <div class="wrap" id="galleryWrap">
+        <div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:22px">
+            <div class="g-tabs" role="tablist" aria-label="Gallery type">
+                <button class="g-tab" role="tab" aria-selected="true" data-gtab="photos">📷 Photos</button>
+                <button class="g-tab" role="tab" aria-selected="false" data-gtab="videos">▶ Videos</button>
             </div>
         </div>
-    </div>
-    <!-- Property Gallery End  -->
-@endsection
-@push('js')
-    <script src="{{ asset('assets/frontend') }}/lib/lightbox/lightbox.min.js"></script>
 
-    <script src="{{ asset('assets/backend/plugins/masonry/masonry.pkgd.min.js') }}"></script>
-    <script>
-        
-        // $('.image-gallery').masonry();
-        
-        
-    </script>
-@endpush
+        <div id="gPhotos" class="g-grid">
+            @forelse($images ?? [] as $image)
+                <button type="button" class="g-item {{ $loop->iteration <= 2 ? 'wide' : '' }}"
+                        data-project="{{ optional($image->project)->title }}"
+                        data-caption="{{ optional($image->project)->title }}"
+                        data-full="{{ asset($image->url) }}">
+                    <img src="{{ asset($image->url) }}" alt="{{ optional($image->project)->title }}" loading="lazy">
+                    <span class="g-cap">{{ optional($image->project)->title }}</span>
+                </button>
+            @empty
+                @foreach($galleries ?? [] as $gallery)
+                    <button type="button" class="g-item {{ $loop->iteration <= 2 ? 'wide' : '' }}"
+                            data-project="{{ $gallery->name }}" data-caption="{{ $gallery->name }}"
+                            data-full="{{ asset(optional($gallery->image)->url) }}">
+                        <img src="{{ asset(optional($gallery->image)->url) }}" alt="{{ $gallery->name }}" loading="lazy">
+                        <span class="g-cap">{{ $gallery->name }}</span>
+                    </button>
+                @endforeach
+            @endforelse
+        </div>
+
+        <div id="gVideos" class="g-grid" style="display:none">
+            @forelse($videos ?? [] as $video)
+                <a class="v-card" href="{{ str_starts_with($video->url, 'http') ? $video->url : asset($video->url) }}" target="_blank" rel="noopener">
+                    <img src="{{ asset(optional($video->project)->banner) }}" alt="{{ optional($video->project)->title }} video" loading="lazy">
+                    <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+                    <span class="v-meta"><b>{{ optional($video->project)->title ?? 'Project Video' }}</b><span>Watch video</span></span>
+                </a>
+            @empty
+                <p>Videos coming soon.</p>
+            @endforelse
+        </div>
+
+        @if(($images ?? null) && method_exists($images, 'links'))
+            <div class="pagination" style="border:0;background:none">{{ $images->links() }}</div>
+        @endif
+    </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+    <button class="lb-btn" id="lbClose" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="lb-btn" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="lb-box">
+        <img id="lbImg" src="" alt="Gallery image">
+        <p class="lb-cap" id="lbCaption"></p>
+        <p class="lb-count" id="lbCount"></p>
+    </div>
+    <button class="lb-btn" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+@endsection

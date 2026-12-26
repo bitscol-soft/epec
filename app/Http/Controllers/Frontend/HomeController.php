@@ -35,7 +35,7 @@ class HomeController extends Controller
             $phaseBaseProject[$phase->name.'-'.$phase->id]=Project::with('category', 'phase', 'type', 'location')->where('phase_id','=',$phase->id)->latest()->take(4)->get();
         }
         
-        $aboutSection    = AboutSection::findOrfail(1);
+        $aboutSection    = AboutSection::first();
         $serviceSection  = $sections->where('section_name', '=', 'service')->first();
         $strengthSection = $sections->where('section_name', '=', 'strength')->first();
         $messageSection  = $sections->where('section_name', '=', 'message-from-md')->first();

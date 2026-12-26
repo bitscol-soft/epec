@@ -1,3 +1,16 @@
+## EPEC Website Redesign (in progress)
+
+Redesign of **epec.com.bd** (old site: epec.appvaley.com), based on the design concepts of
+[Al Muraqib](https://bitscol-soft.github.io/al_muraqib_web/en/) and [STI Builders](https://stibuilders.com/),
+keeping this Laravel codebase, database and AdminLTE panel.
+
+- 📋 [SRS & Website Features List](docs/01-SRS-epec-website-redesign.md) — requirements, sitemap, content inventory, open decisions (OQ-1…OQ-10)
+- 🗺️ [Detailed Development Plan](docs/02-DEVELOPMENT-PLAN-epec-website-redesign.md) — phases, UI-design plan, tasks, estimates, launch & rollback
+
+**Next step after approval of the above:** frontend/UI design (design system + homepage prototype), then build. The plan's Phase 0 (export DB + uploads from the old server) is the critical-path item — this repo contains code and placeholder seeders only, no live content.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

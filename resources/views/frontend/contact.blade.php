@@ -1,176 +1,82 @@
 @extends('layouts.frontend')
+
 @push('seo')
-    @include('components.seo.seo',['title'=>$title,'description'=>$description,'url'=>route('contact.index')])
+    @include('components.seo.seo', [
+        'title' => 'Contact Us | EPEC — Uttara Dhaka & Tangail Factories',
+        'description' => 'EPEC head office in Uttara, Dhaka and factories in Tangail. Phones, emails, map and contact form.',
+        'url' => route('contact.index'),
+    ])
 @endpush
-@push('css')
-    <link rel="stylesheet" href="{{ asset('assets/backend/plugins/toastr/toastr.min.css') }}">
-@endpush
+
 @section('content')
-    <!-- Header Start -->
-    <div class="container-fluid bg-white p-0 page" style="background-image: url({{asset('assets/frontend/img/contact-bg.jpg')}}); background-size:cover; background-position: center;">
-        <div class="row g-0 align-items-center justify-content-center" style="padding: 300px 0 0;">
-            <div class="col-md-12 p-5 mt-lg-5 text-center">
-                <h1 class="page-title animated fadeIn mb-4 text-shadow">Contact Us</h1>
-                {{-- <nav aria-label="breadcrumb animated fadeIn">
-                    <ol class="breadcrumb text-uppercase justify-content-center">
-                        <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-                        <li class="breadcrumb-item text-body"><a href="{{ route('contact.index') }}">Contact</a></li>
-                    </ol>
-                </nav> --}}
-            </div>
-            <!--<div class="col-md-6 animated fadeIn mt-5">-->
-            <!--    <img class="img-fluid" src="{{ asset('assets/frontend/img/copntact.jpg') }}" alt="">-->
-            <!--</div>-->
-        </div>
+@php
+    $icoH = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-5h6v5"/></svg>';
+    $icoF = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V10l5 3V10l5 3V6h4v15M8 17h.01M12 17h.01M16 17h.01"/></svg>';
+@endphp
+
+<section class="page-hero">
+    <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span class="sep">›</span><span>Contact</span></nav>
+        <h1>Get in <span class="hl">Touch</span></h1>
+        <p>Visit our head office in Uttara or either Tangail factory — or send a message and we will reply within one working day.</p>
     </div>
-    <!-- Header End -->
-    <!-- Contact Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                <h1 class="mb-3 heading-after">Contact Us</h1>
-                <p class="mt-5">
-                    @if (session()->has('message'))
-                        <div class="alert alert-success">
-                            {{ session()->get('message') }}
-                        </div>
-                    @endif
-                </p>
-            </div>
-            <div class="row g-4">
-                @forelse ($contacts as $contact)
-                    <div class="col-md-4 col-sm-12">
-                        <div class="row justify-content-center align-items-center border border-info rounded mx-2 py-2 contact-item">
-                            <div class="col-12 text-center">
-                                @if($loop->first)<img class="img-fluid" src="{{asset('assets/frontend/img/head-office.png')}}" />@else<img class="img-fluid" src="{{asset('assets/frontend/img/factory.png')}}" />@endif<h5>{{ $contact->contact_of }}</h5>
-                            </div>
-                            <div class="col-12">
-                                <p class="mb-2"><i class="fa fa-address-card address-icon"></i><span>:</span><span
-                                class="text">{{ $contact->address }}</span>
-                                </p>
-                                <p class="mb-2"><a href="mailto::{{$contact->email}}"><i class="fa fa-envelope address-icon"></i><span>:</span><span
-                                        class="text">{{ $contact->email }}</span></a>
-                                </p>
-                                <p class="mb-2"><a href="tel:{{$contact->phone_number}}"><i class="fa fa-phone address-icon"></i><span>:</span><span
-                                        class="text">{{ $contact->phone_number }}</a></span>
-                                </p>
-                            </div>
-                        </div>
+</section>
+
+<section class="section" style="padding-top:44px">
+    <div class="wrap">
+        <div class="service-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:36px">
+            @forelse($contacts ?? [] as $contact)
+                <article class="office-card">
+                    <span class="svc-icon">{!! $loop->first ? $icoH : $icoF !!}</span>
+                    <h3>{{ $contact->contact_of }}</h3>
+                    <p><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>{{ $contact->address }}</span></p>
+                    @if($contact->email)<p><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:{{ $contact->email }}">{{ $contact->email }}</a></p>@endif
+                    @if($contact->phone_number)<p><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><a href="tel:{{ preg_replace('/\s+/', '', $contact->phone_number) }}">{{ $contact->phone_number }}</a></p>@endif
+                    @if($contact->qr_code)<img src="{{ asset($contact->qr_code) }}" alt="QR code for {{ $contact->contact_of }}" style="width:92px;height:92px;object-fit:contain;margin-top:10px;border-radius:8px" loading="lazy">@endif
+                </article>
+            @empty
+                <p>No office contacts published yet.</p>
+            @endforelse
+        </div>
+
+        <div class="form-layout">
+            @if(optional($locationMap)->value)
+                <div class="map-frame"><iframe title="EPEC head office map" loading="lazy" src="{{ $locationMap->value }}"></iframe></div>
+            @else
+                <div class="map-frame"><iframe title="EPEC head office map — Uttara, Dhaka" loading="lazy" src="https://www.google.com/maps?q=Uttara%20Sector%204%2C%20Dhaka%2C%20Bangladesh&output=embed"></iframe></div>
+            @endif
+
+            <div class="form-card">
+                <h3 style="font-family:var(--font-display);color:var(--navy);text-transform:uppercase;font-size:19px;margin-bottom:6px">Send us a message</h3>
+                <p style="font-size:14px;margin-bottom:20px">We reply within 1 working day.</p>
+
+                @if(session('success'))
+                    <div class="success-panel" style="display:block;text-align:left;padding:0 0 14px">
+                        <p style="font-weight:700;color:var(--good)">✓ {{ session('success') }}</p>
                     </div>
-                @empty
-                    No Contact Number Available
-                @endforelse
-                   
-                <div class="col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <iframe class="position-relative rounded w-100 h-100"
-                        src="{{$locationMap->value}}"
-                        frameborder="0" style="min-height: 400px; border:0;" allowfullscreen="" aria-hidden="false"
-                        tabindex="0"></iframe>
-                </div>
-                <div class="col-md-6">
-                    <div class="wow fadeInUp" data-wow-delay="0.5s">
+                @endif
 
-                        <form action="{{ route('contact.store') }}" method="POST">
-                            @csrf
-                            @method('POST')
-                            <div class="row g-3">
-                                <div class="col-md-12">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control border-info" id="name" placeholder="Your Name"
-                                            name="name">
-                                        <label for="name">Your Name</label>
-                                    </div>
-                                    @error('name')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-floating">
-                                        <input type="email" class="form-control border-info" id="email" placeholder="Your Email"
-                                            name="email">
-                                        <label for="email">Your Email</label>
-                                    </div>
-                                    @error('email')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-12">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control border-info" id="phone" placeholder="Your Phone"
-                                            name="phone">
-                                        <label for="phone">Your Phone Number</label>
-                                    </div>
-                                    @error('phone')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
-                                </div>
-
-
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <textarea class="form-control border-info" placeholder="Leave a message here" id="message" style="height: 150px" name="message"></textarea>
-                                        <label for="message">Message</label>
-                                    </div>
-                                    @error('message')
-                                        <span class="text-danger">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3" type="submit">Send Message</button>
-                                </div>
-                            </div>
-                        </form>
+                <form id="contactForm" method="POST" action="{{ route('contact.store') }}">
+                    @csrf
+                    <div class="form-grid">
+                        <div class="field"><label for="cName">Your name <span class="req">*</span></label>
+                            <input id="cName" name="name" required minlength="2" value="{{ old('name') }}" placeholder="Full name">
+                            @error('name')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                        <div class="field"><label for="cPhone">Phone <span class="req">*</span></label>
+                            <input id="cPhone" name="phone" required value="{{ old('phone') }}" placeholder="+880 …">
+                            @error('phone')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                        <div class="field full"><label for="cEmail">Email <span class="req">*</span></label>
+                            <input id="cEmail" name="email" type="email" required value="{{ old('email') }}" placeholder="you@company.com">
+                            @error('email')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                        <div class="field full"><label for="cMsg">Message <span class="req">*</span></label>
+                            <textarea id="cMsg" name="message" rows="4" required placeholder="How can we help?">{{ old('message') }}</textarea>
+                            @error('message')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
                     </div>
-                </div>
+                    <button class="btn btn-cta" type="submit" style="width:100%;justify-content:center;margin-top:20px">Send Message →</button>
+                    <p class="form-note">Prefer a quotation with drawings? Use <a href="{{ route('quotation.index') }}" style="color:var(--steel);font-weight:700">Get a Quotation</a>.</p>
+                </form>
             </div>
         </div>
     </div>
-    <!-- Contact End -->
-     <!--<div class="row gy-4">-->
-     <!--                   <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">-->
-     <!--                       <div class="bg-light rounded p-3">-->
-     <!--                           <div class="d-flex align-items-center bg-white rounded p-3"-->
-     <!--                               style="border: 1px dashed rgba(0, 185, 142, .3)">-->
-     <!--                               <div class="icon me-3" style="width: 45px; height: 45px;">-->
-     <!--                                   <i class="fa fa-map-marker-alt text-primary"></i>-->
-     <!--                               </div>-->
-     <!--                               <span>{{ $address?->value }}</span>-->
-     <!--                           </div>-->
-     <!--                       </div>-->
-     <!--                   </div>-->
-     <!--                   <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">-->
-     <!--                       <div class="bg-light rounded p-3">-->
-     <!--                           <div class="d-flex align-items-center bg-white rounded p-3"-->
-     <!--                               style="border: 1px dashed rgba(0, 185, 142, .3)">-->
-     <!--                               <div class="icon me-3" style="width: 45px; height: 45px;">-->
-     <!--                                   <i class="fa fa-envelope-open text-primary"></i>-->
-     <!--                               </div>-->
-     <!--                               <span>{{ $email?->value }}</span>-->
-     <!--                           </div>-->
-     <!--                       </div>-->
-     <!--                   </div>-->
-     <!--                   <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">-->
-     <!--                       <div class="bg-light rounded p-3">-->
-     <!--                           <div class="d-flex align-items-center bg-white rounded p-3"-->
-     <!--                               style="border: 1px dashed rgba(0, 185, 142, .3)">-->
-     <!--                               <div class="icon me-3" style="width: 45px; height: 45px;">-->
-     <!--                                   <i class="fa fa-phone-alt text-primary"></i>-->
-     <!--                               </div>-->
-     <!--                               <span>{{ $phone1?->value }}</span>-->
-     <!--                           </div>-->
-     <!--                       </div>-->
-     <!--                   </div>-->
-     <!--               </div>-->
-     <!--           </div>-->
+</section>
 @endsection
-@push('js')
-    <script src="{{ asset('assets/backend/plugins/toastr/toastr.min.js') }}"></script>
-    <script>
-        @if(session()->has('success'))
-            alert("{{ session('success') }}")
-        @endif 
-    </script>
-    @include('components.toast.success')
-    @include('components.toast.error')
-@endpush

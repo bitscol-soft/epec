@@ -1,89 +1,73 @@
-<!-- Footer Start -->
 @php
-    $address = $settings->where('option', '=', 'office-address')->first();
-    $phone1 = $settings->where('option', '=', 'phone-1')->first();
-    $phone2 = $settings->where('option', '=', 'phone-2')->first();
-    $email = $settings->where('option', '=', 'email')->first();
-    $email2 = $settings->where('option', '=', 'email2')->first();
-    $facebook = $settings->where('option', '=', 'facebook')->first();
-    $whatsapp = $settings->where('option', '=', 'whatsapp')->first();
-    $twitter = $settings->where('option', '=', 'twitter')->first();
-    $instagram = $settings->where('option', '=', 'instagram')->first();
-    $linkedin = $settings->where('option', '=', 'linkedin')->first();
-    $logo = $settings->where('option', '=', 'footer-logo')->first();
-    $copyRight = $settings->where('option', '=', 'copy-right-text')->first();
-    $locationMap = $settings->where('option', '=', 'google-location')->first();
+    $set = collect($settings ?? [])->keyBy('option');
+    $fAddress = optional($set->get('office-address'))->value ?? '';
+    $fPhone1 = optional($set->get('phone-1'))->value ?? '';
+    $fPhone2 = optional($set->get('phone-2'))->value ?? '';
+    $fEmail = optional($set->get('email'))->value ?? '';
+    $fEmail2 = optional($set->get('email2'))->value ?? '';
+    $fFacebook = optional($set->get('facebook'))->value ?? '#';
+    $fLinkedin = optional($set->get('linkedin'))->value ?? optional($set->get('linedin'))->value ?? '#';
+    $fWhatsappRaw = optional($set->get('whatsapp-number'))->value ?? optional($set->get('whatsapp'))->value ?? '';
+    $fWhatsapp = preg_replace('/\D/', '', (string) ($fWhatsappRaw ?: ''));
+    $fLogo = optional($set->get('footer-logo'))->value ?: optional($set->get('header-logo'))->value;
+    $fCopyright = optional($set->get('copy-right-text'))->value;
+    $fMap = optional($set->get('google-location'))->value;
 @endphp
-<div class="container-fluid bg-dark text-white-50 footer pt-1 wow fadeIn" data-wow-delay="0.1s">
-    <div class="container py-4">
-        <div class="row">
-            <div class="col-lg-3 col-md-6">
-                <img src="{{ asset($logo->value) }}" style="width:150px; margin-bottom: 10px;"
-                    alt="logo">
-                <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>{{ $address->value }}</p>
-                <p class="mb-2"><a href="tel:{{ $phone1->value }}" class="text-white-50"><i class="fa fa-phone-alt me-3"></i>{{ $phone1->value }}</a></p>
-                @if($phone2->value)<p class="mb-2"><a href="tel:{{ $phone2->value }}" class="text-white-50"><i class="fa fa-phone-alt me-3"></i>{{ $phone2->value }}</a></p>@endif
-                <p class="mb-2"><a href="mailto:{{ $email->value }}" class="text-white-50"><i class="fa fa-envelope me-3"></i>{{ $email->value }}</a></p>
-                <p class="mb-2"><a href="mailto:{{ $email2->value }}" class="text-white-50"><i class="fa fa-envelope me-3"></i>{{ $email2->value }}</a></p>
-                
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <h5 class="text-white mb-4">Head Office Location</h5>
-                
-                <iframe src="{{$locationMap->value}}" frameborder="0" style="width:100%;height:170px;"></iframe>
-            </div>
-            <div class="col-lg-3 col-md-6 footer-service">
-                <h5 class="text-white mb-4">Services</h5>
-                @forelse($services as $service)
-                    <a href="{{ route('page.show', $service->slug) }}" class="btn text-white-50 btn-link">{{ $service->title }}</a>
-                @empty
-                @endforelse
-
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <h5 class="text-white mb-4">Quick Links</h5>
-                @forelse ($items as $page)
-                    <a class="btn btn-link text-white-50"
-                        href="{{ route('page.show', $page->slug) }}">{{ $page->title }}</a>
-                @empty
-
-                    <a class="btn btn-link text-white-50" href="">No Page Found</a>
-                @endforelse
-                <a class="btn btn-link text-white-50" href="/gallery">Gallery</a>
-                <a class="btn btn-link text-white-50" href="/contact">Get In Touch</a>
-                <div class="d-flex pt-2">
-                    <a class="btn btn-outline-light btn-social" target="_blank" href="{{ $facebook->value }}">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    {{-- <a class="btn btn-outline-light btn-social" href="{{ $twitter->value }}">
-                        <i class="fab fa-twitter"></i>
-                    </a> --}}
-                    <a class="btn btn-outline-light btn-social" target="_blank" href="https://wa.me/{{ $whatsapp->value }}">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                    {{-- <a class="btn btn-outline-light btn-social" href="{{ $instagram->value }}">
-                        <i class="fab fa-youtube"></i>
-                    </a>  --}}
-                    <a class="btn btn-outline-light btn-social" target="_blank" href="{{ $linkedin->value }}">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
+<footer class="footer">
+    <div class="wrap">
+        <div class="footer-main">
+            <div>
+                <a class="logo" href="{{ route('home') }}" aria-label="EPEC home">
+                    @if($fLogo)
+                        <img src="{{ asset($fLogo) }}" alt="EPEC logo" style="height:46px;width:auto">
+                    @else
+                        <span class="logo-mark">E</span>
+                        <span><span class="logo-name">EPEC</span><span class="logo-sub" style="display:block;color:#7E97B5">We Deliver · Since 2004</span></span>
+                    @endif
+                </a>
+                <p class="about">Environmental Protection Engineering &amp; Consultants Ltd — steel buildings, construction management, real estate and design, delivered across Bangladesh.</p>
+                <div class="socials">
+                    <a href="{{ $fFacebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 21v-7h3l1-4h-4V8.2c0-.7.2-1.2 1.3-1.2H16V3.6C15.7 3.6 14.7 3.5 13.7 3.5c-2.4 0-3.7 1.4-3.7 4V10H7v4h3v7h3z"/></svg></a>
+                    <a href="{{ $fLinkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.5 8.8H3.2V21h3.3V8.8zM4.8 3a2 2 0 100 4 2 2 0 000-4zM21 13.4c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.8H10l.1 12.2h3.4v-6.6c0-1.7.8-2.7 2.2-2.7 1.3 0 2 0.9 2 2.7V21H21v-7.6z"/></svg></a>
+                    @if($fWhatsapp)<a href="https://wa.me/{{ $fWhatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.2c-.2.6-1.3 1.1-1.8 1.2-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>@endif
                 </div>
             </div>
-            
-        </div>
-    </div>
-    <div class="container">
-        <div class="copyright">
-            <div class="row">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    {!! $copyRight->value !!}
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    Developed & Maintain By
-                    <a class="border-bottom" href="https://bitscol.com">BITSCOL</a>
-                </div>
+            <nav aria-label="Services"><h4>Services</h4>
+                <ul>
+                    @forelse($services ?? [] as $svcPage)
+                        <li><a href="{{ route('page.show', $svcPage->slug) }}">{{ $svcPage->title }}</a></li>
+                    @empty
+                        <li><a href="{{ route('home') }}#services">Steel Building</a></li>
+                        <li><a href="{{ route('home') }}#services">Construction Management</a></li>
+                        <li><a href="{{ route('home') }}#services">Design Studio</a></li>
+                    @endforelse
+                </ul>
+            </nav>
+            <nav aria-label="Quick links"><h4>Quick Links</h4>
+                <ul>
+                    @foreach($items ?? [] as $pageItem)
+                        <li><a href="{{ route('page.show', $pageItem->slug) }}">{{ $pageItem->title }}</a></li>
+                    @endforeach
+                    <li><a href="{{ route('frontend.projects') }}">Projects</a></li>
+                    <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
+                    <li><a href="{{ route('quotation.index') }}">Get a Quotation</a></li>
+                    <li><a href="{{ route('contact.index') }}">Contact</a></li>
+                </ul>
+            </nav>
+            <div><h4>Head Office</h4>
+                <ul class="foot-contact">
+                    @if($fAddress)<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>{{ $fAddress }}</span></li>@endif
+                    @if($fPhone1)<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span><a href="tel:{{ preg_replace('/\s+/', '', $fPhone1) }}">{{ $fPhone1 }}</a>@if($fPhone2)<br><a href="tel:{{ preg_replace('/\s+/', '', $fPhone2) }}">{{ $fPhone2 }}</a>@endif</span></li>@endif
+                    @if($fEmail)<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><a href="mailto:{{ $fEmail }}">{{ $fEmail }}</a>@if($fEmail2)<br><a href="mailto:{{ $fEmail2 }}">{{ $fEmail2 }}</a>@endif</span></li>@endif
+                </ul>
+                @if($fMap)
+                    <div class="map-frame" style="min-height:150px;margin-top:16px"><iframe title="Head office location" loading="lazy" src="{{ $fMap }}" style="min-height:150px"></iframe></div>
+                @endif
             </div>
         </div>
+        <div class="footer-bottom">
+            <span>{!! $fCopyright ?: '© ' . date('Y') . ' EPEC — Environmental Protection Engineering & Consultants Ltd. All rights reserved.' !!}</span>
+            <span>Developed &amp; Maintained by <a href="https://bitscol.com" target="_blank" rel="noopener">BITSCOL</a></span>
+        </div>
     </div>
-</div>
-<!-- Footer End -->
+</footer>

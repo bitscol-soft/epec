@@ -237,6 +237,16 @@
                     </a>
                 </li>
 
+                <li class="nav-item {{ request()->routeIs('admin.quotation.index') ? 'menu-open' : '' }}">
+                    <a href="{{ route('admin.quotation.index') }}"
+                        class="nav-link {{ request()->routeIs('admin.quotation.index') ? 'active' : '' }}">
+                        <i class="nav-icon fas fa-file-invoice-dollar"></i>
+                        <p>
+                            Quotation Requests
+                        </p>
+                    </a>
+                </li>
+
                 <li class="nav-item {{ request()->routeIs('admin.gallery.index') ? 'menu-open' : '' }}">
                     <a href="{{ route('admin.gallery.index') }}"
                         class="nav-link {{ request()->routeIs('admin.gallery.index') ? 'active' : '' }}">

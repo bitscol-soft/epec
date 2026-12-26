@@ -6,6 +6,7 @@ use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\GalleryController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\ProjectController;
+use App\Http\Controllers\Frontend\QuotationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,16 +19,7 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
  */
-Route::get('/clear/cache',function(){
-    Artisan::call('view:clear');
-    Artisan::call('route:clear');
-    Artisan::call('cache:clear');
-    Artisan::call('config:clear');
-});
-
-Route::get('migration',function(){
-    Artisan::call('migrate');
-});
+// NOTE: /clear/cache and /migration web routes removed in redesign (security) — use artisan/SSH.
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/page/{slug}', [PageController::class, 'show'])->name('page.show');
 Route::get('/sister-concern/{slug}', [SisterConcernController::class, 'show'])->name('concern.show');
@@ -35,6 +27,10 @@ Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact/store', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/projects', [ProjectController::class, 'index'])->name('frontend.projects');
+Route::get('/projects/{project:slug}', [ProjectController::class, 'showBySlug'])->name('frontend.project.showBySlug');
+Route::get('/project-phase/{id}', [ProjectController::class, 'showByPhase'])->name('frontend.project.phase.correct');
+Route::get('/get-quotation', [QuotationController::class, 'index'])->name('quotation.index');
+Route::post('/get-quotation', [QuotationController::class, 'store'])->middleware('throttle:10,1')->name('quotation.store');
 Route::post('/project/search', [ProjectController::class, 'search'])->name('frontend.search');
 Route::get('/category/{id}', [ProjectController::class, 'showByCategory'])->name('frontend.project.category');
 Route::get('/location/{id}', [ProjectController::class, 'showByLocation'])->name('frontend.project.location');
