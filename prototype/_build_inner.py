@@ -776,7 +776,7 @@ md_body = hero(
 <section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
   <div class="doc-body">
     <div class="md-feature">
-      <img src="https://epecinc.com/wp-content/uploads/2026/04/IMG_0508-768x512-1.jpg" alt="Engr. S. M. Shahjaman Shameem, Managing Director" loading="lazy">
+      <img src="https://epecinc.com/wp-content/uploads/2026/04/IMG_0508-2048x1365-1-768x512.jpg" alt="Engr. S. M. Shahjaman Shameem, Managing Director" loading="lazy">
       <div class="md-feature-info">
         <span class="md-role">Managing Director</span>
         <h2>Engr. S. M. Shahjaman Shameem</h2>
@@ -813,15 +813,15 @@ md_body = hero(
 
 TEAM = [
     ("Mrs. Mahmuda Khatun Tamanna", "Chairman", "assets/team/chairman-mahmuda.jpg"),
-    ("Engr. S. M. Shahjaman Shameem", "Managing Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0508-768x512-1.jpg"),
-    ("Md Solaiman Akhter", "Director, Business Development &amp; Operations", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0530-768x512-1.jpg"),
+    ("Engr. S. M. Shahjaman Shameem", "Managing Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0508-2048x1365-1-768x512.jpg"),
+    ("Md Solaiman Akhter", "Director, Business Development &amp; Operations", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0530-2048x1365-1-768x512.jpg"),
     ("Engr. Md. Mahmudul Alam", "Director", "65f524754ec57.jpg"),
     ("Engr. Tahazzibul Munir", "Director (Marketing)", "663098bf96e85.png"),
-    ("Engr. Atiqur Rahman", "Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0576-768x512-1.jpg"),
-    ("Engr. Kamal Hossain", "Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0581-768x512-1.jpg"),
-    ("Engr. Md. Abdul Malek", "Advisor", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0597-768x512-1.jpg"),
-    ("Md. Mosharof Hossen", "GM, Finance &amp; Accounts", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0549-768x512-1.jpg"),
-    ("Md. Sahinur Jaman (Babu)", "Manager, Finance &amp; Accounts", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0550-768x512-1.jpg"),
+    ("Engr. Atiqur Rahman", "Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0576-2048x1365-1-768x512.jpg"),
+    ("Engr. Kamal Hossain", "Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0581-2048x1365-1-768x512.jpg"),
+    ("Engr. Md. Abdul Malek", "Advisor", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0597-2048x1365-1-768x512.jpg"),
+    ("Md. Mosharof Hossen", "GM, Finance &amp; Accounts", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0549-2048x1365-1-768x512.jpg"),
+    ("Md. Sahinur Jaman (Babu)", "Manager, Finance &amp; Accounts", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0550-2048x1365-1-768x512.jpg"),
 ]
 
 def timg(img):
@@ -1278,7 +1278,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=24">
+<link rel="stylesheet" href="assets/style.css?v=25">
 </head>
 <body>
 """
@@ -1307,7 +1307,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + GMODAL + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=24"></script>\n<script src="assets/inner.js?v=24"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=25"></script>\n<script src="assets/inner.js?v=25"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")
