@@ -43,10 +43,12 @@
                     {!! $aboutSection->value !!}
                 @else
                     <ul class="values-list">
-                        <li>{!! $check !!}<span>Uncompromising commitment to Quality, Health, Safety &amp; Environment</span></li>
-                        <li>{!! $check !!}<span>Transparency, accountability and discipline in our business</span></li>
-                        <li>{!! $check !!}<span>Best-in-class risk awareness, integrity in all we do</span></li>
-                        <li>{!! $check !!}<span>Financial responsibility to our stakeholders</span></li>
+                        <li>{!! $check !!}<span><b>Quality, Safety &amp; Environment</b> — the highest standards in every project, with safety, sustainability and environmental responsibility first.</span></li>
+                        <li>{!! $check !!}<span><b>People &amp; Relationships</b> — an open, collaborative workplace built on mutual trust, respect and shared success.</span></li>
+                        <li>{!! $check !!}<span><b>Transparency &amp; Accountability</b> — honesty, discipline and clear communication in all our business.</span></li>
+                        <li>{!! $check !!}<span><b>Risk Awareness</b> — proactive, best-in-class risk management for project reliability and safety.</span></li>
+                        <li>{!! $check !!}<span><b>Integrity</b> — strong ethical values, doing the right thing in every situation.</span></li>
+                        <li>{!! $check !!}<span><b>Financial Responsibility</b> — managing resources efficiently for sustainable stakeholder value.</span></li>
                     </ul>
                 @endif
                 <p>These values are operational, not decorative: they shape how we plan, fabricate, erect and hand over every building — and they are why most of our work comes from returning clients.</p>

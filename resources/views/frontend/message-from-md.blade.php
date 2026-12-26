@@ -12,7 +12,7 @@
 @php
     $mdName = optional($messageSection)->title ?: 'Engr. S. M. Shahjaman Shameem';
     $mdRole = optional($messageSection)->sub_title ?: 'Managing Director';
-    $mdImg = optional($messageSection)->image ?: 'uploads/team/653f3941a59b6.jpg';
+    $mdImg = optional($messageSection)->image ?: 'uploads/team/md-shahjaman.jpg';
 @endphp
 <section class="page-hero">
     <div class="wrap">

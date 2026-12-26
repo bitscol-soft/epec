@@ -435,6 +435,11 @@ contact_body = hero(
     {office(ICO_F, "Factory 1", "Maderjani, Karatia, Tangail-1903", "info@epec.com.bd", "+880 1713-009928", "Karatia+Tangail")}
     {office(ICO_F, "Factory 2", "Rabna Bypass, Shibpur, Tangail Sadar, Tangail-1900", "info@progatisteel.com", "+880 1958-123589", "Shibpur+Tangail")}
   </div>
+  <h2 style="margin:0 0 16px">Global Offices</h2>
+  <div class="service-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:36px">
+    {office(ICO_H, "EPEC Inc — New York, USA", "225 West 34th Street, Floor 9, Office 1023, New York, NY 10122, USA", "info@epecinc.com", "+1 (212) 518-6455", "New+York+NY")}
+    {office(ICO_H, "Malaysia Office — Kuala Lumpur", "A 15-02, Wangsa 9 Residency, Jalan Wangsa Perdana 1, Wangsa Maju, 53300 Kuala Lumpur, Malaysia", "info.epecbd@gmail.com", "+60 11-3615 4758", "Wangsa+Maju+Kuala+Lumpur")}
+  </div>
   <div class="form-layout">
     <div class="map-frame"><div class="map-facade" data-map-src="https://www.google.com/maps?q=Uttara%20Sector%204%2C%20Dhaka%2C%20Bangladesh&output=embed"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Head Office — Uttara, Dhaka</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
     <div class="form-card">
@@ -747,10 +752,12 @@ mission_body = hero(
     <p>To be the country's Contractor and Employer of Choice by safely and consistently delivering successful and innovative projects and services anywhere in the country. To that end, EPEC Ltd's motto is simply: <b>“We Deliver.”</b></p>
     <h2>Our Values</h2>
     <ul class="values-list">
-      <li>{CHECK}Uncompromising commitment to Quality, Health, Safety &amp; Environment</li>
-      <li>{CHECK}Transparency, accountability and discipline in our business</li>
-      <li>{CHECK}Best-in-class risk awareness, integrity in all we do</li>
-      <li>{CHECK}Financial responsibility to our stakeholders</li>
+      <li>{CHECK}<b>Quality, Safety &amp; Environment</b> — the highest standards in every project, with safety, sustainability and environmental responsibility first.</li>
+      <li>{CHECK}<b>People &amp; Relationships</b> — an open, collaborative workplace built on mutual trust, respect and shared success.</li>
+      <li>{CHECK}<b>Transparency &amp; Accountability</b> — honesty, discipline and clear communication in all our business.</li>
+      <li>{CHECK}<b>Risk Awareness</b> — proactive, best-in-class risk management for project reliability and safety.</li>
+      <li>{CHECK}<b>Integrity</b> — strong ethical values, doing the right thing in every situation.</li>
+      <li>{CHECK}<b>Financial Responsibility</b> — managing resources efficiently for sustainable stakeholder value.</li>
     </ul>
     <p>These values are operational, not decorative: they shape how we plan, fabricate, erect and hand over every building — and they are why most of our work comes from returning clients.</p>
   </div>
@@ -768,7 +775,7 @@ md_body = hero(
 <section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
   <div class="doc-body">
     <div class="md-feature">
-      <img src="{TEAMU}653f3941a59b6.jpg" alt="Engr. S. M. Shahjaman Shameem, Managing Director" loading="lazy">
+      <img src="https://epecinc.com/wp-content/uploads/2026/04/IMG_0508-2048x1365-1.jpg" alt="Engr. S. M. Shahjaman Shameem, Managing Director" loading="lazy">
       <div class="md-feature-info">
         <span class="md-role">Managing Director</span>
         <h2>Engr. S. M. Shahjaman Shameem</h2>
@@ -805,18 +812,26 @@ md_body = hero(
 
 TEAM = [
     ("Mrs. Mahmuda Khatun Tamanna", "Chairman", "653f36552c10c.jpg"),
-    ("Engr. S. M. Shahjaman Shameem", "Managing Director", "653f3941a59b6.jpg"),
+    ("Engr. S. M. Shahjaman Shameem", "Managing Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0508-2048x1365-1.jpg"),
+    ("Md Solaiman Akhter", "Director, Business Development &amp; Operations", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0530-2048x1365-1.jpg"),
     ("Engr. Md. Mahmudul Alam", "Director", "65f524754ec57.jpg"),
     ("Engr. Tahazzibul Munir", "Director (Marketing)", "663098bf96e85.png"),
-    ("Engr. Kamal Hossain", "Resident Engineer", "663098dd76e78.jpg"),
+    ("Engr. Atiqur Rahman", "Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0576-2048x1365-1.jpg"),
+    ("Engr. Kamal Hossain", "Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0581-2048x1365-1.jpg"),
+    ("Engr. Md. Abdul Malek", "Advisor", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0597-2048x1365-1.jpg"),
+    ("Md. Mosharof Hossen", "GM, Finance &amp; Accounts", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0549-2048x1365-1.jpg"),
+    ("Md. Sahinur Jaman (Babu)", "Manager, Finance &amp; Accounts", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0550-2048x1365-1.jpg"),
 ]
 
+def timg(img):
+    return img if img.startswith("http") else TEAMU + img
+
 def person(name, role, img):
-    return f'<article class="person"><img src="{TEAMU}{img}" alt="{name}, {role}" loading="lazy"><div class="person-body"><b>{name}</b><span>{role}</span></div></article>'
+    return f'<article class="person"><img src="{timg(img)}" alt="{name}, {role}" loading="lazy"><div class="person-body"><b>{name}</b><span>{role}</span></div></article>'
 
 def md_person(name, role, img):
     if role == "Managing Director":
-        return (f'<article class="person featured"><img src="{TEAMU}{img}" alt="{name}, {role}" loading="lazy">'
+        return (f'<article class="person featured"><img src="{timg(img)}" alt="{name}, {role}" loading="lazy">'
                 f'<div class="person-body"><b>{name}</b><span>{role}</span>'
                 f'<p>Executive sponsor for every project — read his message to clients and partners.</p>'
                 f'<a class="md-link" href="message-from-md.html">Message from the MD →</a></div></article>')
@@ -1234,7 +1249,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=21">
+<link rel="stylesheet" href="assets/style.css?v=22">
 </head>
 <body>
 """
@@ -1263,7 +1278,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + GMODAL + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=21"></script>\n<script src="assets/inner.js?v=21"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=22"></script>\n<script src="assets/inner.js?v=22"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

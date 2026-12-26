@@ -290,7 +290,7 @@
                 @else
                     <p class="md-quote"><span class="qm">“</span>Our commitment is executive involvement and genuine client satisfaction. When we promise a date, we build backwards from it — safely, transparently, and without compromise.<span>”</span></p>
                 @endif
-                @php $mdImg = optional($messageSection)->image ?: 'uploads/team/653f3941a59b6.jpg'; $mdName = optional($messageSection)->title ?: 'Engr. S. M. Shahjaman Shameem'; @endphp
+                @php $mdImg = optional($messageSection)->image ?: 'uploads/team/md-shahjaman.jpg'; $mdName = optional($messageSection)->title ?: 'Engr. S. M. Shahjaman Shameem'; @endphp
                 <div class="md-feature">
                     <img src="{{ asset($mdImg) }}" alt="{{ $mdName }}, Managing Director" loading="lazy">
                     <div class="md-feature-info">
