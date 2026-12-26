@@ -88,7 +88,7 @@
 <section class="section" id="about">
     <div class="wrap about-grid">
         <div class="about-media reveal">
-            <img class="main" src="{{ asset(optional($aboutSection)->image ?? 'assets/frontend/img/about.jpg') }}" alt="EPEC steel building work" loading="lazy">
+            <img class="main" src="{{ asset(optional($aboutSection)->image ?? 'uploads/section/about-epec.jpg') }}" alt="EPEC engineers reviewing fabrication drawings at a steel building erection site" loading="lazy">
             <div class="exp-badge"><b>20+</b><span>Years of<br>Experience</span></div>
         </div>
         <div class="reveal d1">
