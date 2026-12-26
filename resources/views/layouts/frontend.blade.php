@@ -12,7 +12,7 @@
         (function(){try{var t=localStorage.getItem("epec-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
     </script>
     @stack('seo')
-    <meta name="analytics-id" content="{{ optional(\\App\\Models\\Setting::where('option', 'google-analytics-id')->first())->value ?: env('GA_MEASUREMENT_ID', '') }}">
+    <meta name="analytics-id" content="{{ optional(\App\Models\Setting::where('option', 'google-analytics-id')->first())->value ?: env('GA_MEASUREMENT_ID', '') }}">
     @stack('schema')
     @php
         $faviconRow = \App\Models\Setting::where('option', 'favicon')->first()
