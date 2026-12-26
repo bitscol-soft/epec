@@ -48,6 +48,11 @@
         </div>
 
         <div id="gVideos" class="g-grid" style="display:none">
+            <button type="button" class="v-card" data-video="DGSd37-FK5E" data-caption="EPEC Company Video" data-full="{{ asset('uploads/team/team-group.jpg') }}">
+                <img src="{{ asset('uploads/team/team-group.jpg') }}" alt="EPEC team — company video" loading="lazy">
+                <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+                <span class="v-meta"><b>EPEC Company Video</b><span>Watch our company film · tap to play</span></span>
+            </button>
             @forelse($videos ?? [] as $video)
                 @php
                     $vid = null;
@@ -68,7 +73,7 @@
                     </a>
                 @endif
             @empty
-                <p>Videos coming soon.</p>
+                {{-- Project videos added in admin appear below the company video. --}}
             @endforelse
         </div>
 

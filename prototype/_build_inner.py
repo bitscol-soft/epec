@@ -291,7 +291,14 @@ PHOTOS = [
 photo_items = "".join(
     f'<button type="button" class="g-item {w}" data-project="{pr}" data-caption="{cap}" data-full="{UPL}{img}"><img src="{UPL}{img}" alt="{cap}" loading="lazy"><span class="g-cap">{cap}</span></button>'
     for img, pr, cap, w in PHOTOS)
-video_items = "".join(
+featured_video = (
+    '<button type="button" class="v-card" data-full="assets/team/team-group.jpg" '
+    'data-caption="EPEC Company Video" data-video="DGSd37-FK5E">'
+    '<img src="assets/team/team-group.jpg" alt="EPEC team \u2014 company video" loading="lazy">'
+    '<span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>'
+    '<span class="v-meta"><b>EPEC Company Video</b><span>Watch our company film \u00b7 tap to play</span></span></button>'
+)
+video_items = featured_video + "".join(
     f'<button type="button" class="v-card" data-full="{UPL}{img}" data-caption="{cap}" data-video="DGSd37-FK5E"><img src="{UPL}{img}" alt="{cap} video" loading="lazy"><span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-meta"><b>{cap}</b><span>Project video · tap to play</span></span></button>'
     for img, cap in [("638f06af38c21.jpg","AK Khan Power Plant"),("638f3672ddefb.jpg","Avesta Aluminium erection"),("638f0e217b6d9.jpg","Bangladesh Auto Industries")])
 LIGHTBOX = """
