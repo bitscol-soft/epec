@@ -928,3 +928,24 @@ html[data-theme="dark"] .adv-summary{background:rgba(255,255,255,.04)}
 .slide .wrap{flex:1 1 auto;width:100%;margin-left:0;margin-right:auto}
 .slide-in{margin-left:0;margin-right:auto}
 .hero-controls .wrap{margin-left:0;margin-right:auto}
+
+/* ---- v6: hero fits fully in the viewport (zoomed out) ---- */
+.hero{height:calc(100vh - 111px);height:calc(100svh - 111px);max-height:780px;min-height:470px}
+.hero-track{height:100%}
+.slide{height:100%;min-height:0}
+.slide-in{padding:28px 34px 30px!important}
+.slide-in .eyebrow{margin-bottom:14px}
+.slide h1{font-size:clamp(32px,4.4vw,54px)}
+.slide p{font-size:16.5px;margin-top:14px}
+.hero-ctas{margin-top:24px}
+.trust-chips{margin-top:20px}
+.slide-fact{margin-top:14px}
+@media(max-width:820px){
+  .hero{height:auto;max-height:none;min-height:0}
+  .hero-track{height:auto}
+  .slide{height:auto;min-height:520px}
+}
+@media(max-width:640px){
+  .slide-in{padding:22px 20px 24px!important}
+  .slide h1{font-size:clamp(28px,8.4vw,38px)}
+}
