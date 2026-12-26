@@ -1101,7 +1101,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body>
 """
@@ -1110,7 +1110,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=11"></script>\n<script src="assets/inner.js?v=11"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=12"></script>\n<script src="assets/inner.js?v=12"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")
