@@ -290,12 +290,17 @@
                 @else
                     <p class="md-quote"><span class="qm">“</span>Our commitment is executive involvement and genuine client satisfaction. When we promise a date, we build backwards from it — safely, transparently, and without compromise.<span>”</span></p>
                 @endif
-                @if(optional($messageSection)->image)
-                    <div class="md-person">
-                        <img src="{{ asset($messageSection->image) }}" alt="{{ optional($messageSection)->sub_title }}" loading="lazy">
-                        <div><b>{{ optional($messageSection)->title ?? 'Managing Director' }}</b><span>{{ optional($messageSection)->sub_title ?? '' }}</span></div>
+                @php $mdImg = optional($messageSection)->image ?: 'uploads/team/653f3941a59b6.jpg'; $mdName = optional($messageSection)->title ?: 'Engr. S. M. Shahjaman Shameem'; @endphp
+                <div class="md-feature">
+                    <img src="{{ asset($mdImg) }}" alt="{{ $mdName }}, Managing Director" loading="lazy">
+                    <div class="md-feature-info">
+                        <span class="md-role">Managing Director</span>
+                        <b>{{ $mdName }}</b>
+                        <p>Executive involvement and genuine client satisfaction on every project.</p>
+                        <div class="md-chips"><span class="md-chip">Head Office · Uttara, Dhaka</span><span class="md-chip">Est. 2004</span></div>
+                        <a class="md-link" href="{{ route('about.md') }}">Read the MD's message →</a>
                     </div>
-                @endif
+                </div>
             </div>
             <div class="team-grid">
                 @forelse(collect($teams ?? [])->take(4) as $member)

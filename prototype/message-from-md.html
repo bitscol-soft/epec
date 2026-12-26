@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20">
+<link rel="stylesheet" href="assets/style.css?v=21">
 </head>
 <body>
 <div class="topbar">
@@ -201,17 +201,37 @@
     </div></section>
 <section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
   <div class="doc-body">
-    <p class="md-quote"><span class="qm">“</span>Our commitment is executive involvement and genuine client satisfaction. When we promise a date, we build backwards from it — safely, transparently, and without compromise.<span>”</span></p>
-    <div class="md-person">
+    <div class="md-feature">
       <img src="https://epec.appvaley.com/uploads/team/653f3941a59b6.jpg" alt="Engr. S. M. Shahjaman Shameem, Managing Director" loading="lazy">
-      <div><b>Engr. S. M. Shahjaman Shameem</b><span>Managing Director</span></div>
+      <div class="md-feature-info">
+        <span class="md-role">Managing Director</span>
+        <h2>Engr. S. M. Shahjaman Shameem</h2>
+        <p>Executive sponsor for every EPEC project — from the first drawing to final handover.</p>
+        <div class="md-chips">
+          <span class="md-chip">Head Office · Uttara, Dhaka</span>
+          <span class="md-chip">Factories · Tangail</span>
+          <span class="md-chip">Est. 2004</span>
+        </div>
+      </div>
     </div>
+    <p class="md-quote"><span class="qm">“</span>Our commitment is executive involvement and genuine client satisfaction. When we promise a date, we build backwards from it — safely, transparently, and without compromise.<span>”</span></p>
     <p style="margin-top:26px">Every EPEC project carries executive attention from first drawing to final handover. Our clients return to us — project after project — because we keep our dates, protect their budgets and never hide a problem behind paperwork.</p>
     <p>With two factories in Tangail and an established head office in Uttara, we control quality where it matters most: in design, fabrication and erection. That is how we continue to deliver steel buildings our clients can trust for decades.</p>
-    <p style="font-size:12.5px;color:var(--muted)"><i>Message from the Managing Director — final wording to be confirmed by EPEC (SRS §9.4). Managed in the CMS (Sections → Message from MD).</i></p>
+    <div class="md-sign">
+      <span class="md-sign-name">Engr. S. M. Shahjaman Shameem</span>
+      <span>Managing Director, EPEC</span>
+    </div>
   </div>
   <div>
     <div class="side-card"><h3>About EPEC</h3><a class="doc-side-link" href="company-profile.html">Company Profile <span>→</span></a><a class="doc-side-link" href="mission-vision-values.html">Mission, Vision &amp; Values <span>→</span></a><a class="doc-side-link on" href="message-from-md.html">Message from the MD <span>→</span></a><a class="doc-side-link" href="leadership-team.html">Leadership &amp; Team <span>→</span></a><a class="doc-side-link" href="awards-certifications.html">Awards &amp; Certifications <span>→</span></a></div>
+    <div class="side-card md-office">
+      <h3>Office of the MD</h3>
+      <p>Questions for leadership, partnership or project matters — reach the MD's office directly.</p>
+      <div class="side-actions">
+        <a class="btn btn-navy" href="get-quotation.html">Get a Quotation</a>
+        <a class="btn btn-outline" href="leadership-team.html">Meet the Leadership Team</a>
+      </div>
+    </div>
     
     <div class="side-card" style="background:linear-gradient(150deg,#0E2E50,#143A5E);color:#D5E2F0">
       <h3 style="color:#fff">Discuss your project</h3>
@@ -255,6 +275,7 @@
         <li><a href="index.html#about">About Us</a></li><li><a href="projects.html">Projects</a></li>
         <li><a href="index.html#why">Why EPEC</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="news.html">News</a></li><li><a href="careers.html">Careers</a></li>
                     <li><a href="track-rfq.html">Track Your RFQ</a></li>
+                    <li><button type="button" class="foot-link" data-open-global>Global Offices</button></li>
                     <li><a href="tender-boq.html">Tender &amp; BOQ</a></li>
                     <li><a href="assets/epec-company-profile.pdf" download>Company Profile (PDF)</a></li><li><a href="get-quotation.html">Get a Quotation</a></li>
       </ul></nav>
@@ -289,6 +310,24 @@
   <a class="mb-wa" href="https://wa.me/8801713009928"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a9 9 0 10-16.6 4.9L3 21l4.2-1.3A9 9 0 0021 12z"/></svg>WhatsApp</a>
   <a class="mb-cta" href="get-quotation.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 3h14v12H9l-5 4V3z"/></svg>Get Quotation</a>
 </nav>
+
+<div class="gmodal-backdrop" id="gmodal" hidden>
+  <div class="gmodal" role="dialog" aria-modal="true" aria-labelledby="gmodalTitle">
+    <button class="gmodal-x" id="gmodalClose" type="button" aria-label="Close global offices"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="gmodal-kicker">Welcome to EPEC</p>
+    <h2 class="gmodal-title" id="gmodalTitle">Our Global Presence</h2>
+    <p class="gmodal-sub">From Bangladesh to the world — choose a location to visit that office's website.</p>
+    <div class="gmap-wrap">
+      <img class="gmap-img" src="assets/world-dots.png" alt="" aria-hidden="true">
+      <div id="gmapPins"></div>
+    </div>
+    <div class="gbranch-list" id="gbranchList"></div>
+    <div class="gmodal-foot">
+      <button class="btn btn-navy" id="gmodalStay" type="button">Continue to Bangladesh Site</button>
+      <span class="gmodal-note">Reopen anytime: Footer → Global Offices</span>
+    </div>
+  </div>
+</div>
 <script>
 /* Theme toggle — wired inline, single binding (dataset-guarded against double-fire) */
 (function () {
@@ -314,7 +353,7 @@
   sync();
 })();
 </script>
-<script src="assets/app.js?v=20"></script>
-<script src="assets/inner.js?v=20"></script>
+<script src="assets/app.js?v=21"></script>
+<script src="assets/inner.js?v=21"></script>
 </body>
 </html>

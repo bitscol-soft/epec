@@ -474,3 +474,53 @@ window.trackEvent = window.trackEvent || function (name, params) {
   var btn = document.getElementById("langToggle");
   if (btn) btn.addEventListener("click", function () { applyAuto(document.documentElement.lang === "bn" ? "bn" : "en"); });
 })();
+
+/* ---------- global presence welcome modal (prototype: data + render + open/close) ---------- */
+(function () {
+  function initGlobal() {
+  var modal = document.getElementById("gmodal"); if (!modal) return;
+  /* Branch list — edit here to add/update offices (pin position from lat/lon). */
+  var BRANCHES = [
+    { country: "Bangladesh", city: "Dhaka", label: "Head Office — Uttara, Dhaka", url: "https://epec.com.bd", lat: 23.81, lon: 90.41, hq: true },
+    { country: "Malaysia", city: "Kuala Lumpur", label: "Wangsa Maju, Kuala Lumpur", url: "https://epecinc.com/contact/", lat: 3.15, lon: 101.71 },
+    { country: "United States", city: "New York", label: "EPEC Inc — New York, NY", url: "https://epecinc.com", lat: 40.75, lon: -74.0 }
+  ];
+  var pins = document.getElementById("gmapPins"), list = document.getElementById("gbranchList");
+  function pinHTML(b) {
+    var x = ((b.lon + 180) / 360 * 100).toFixed(2), y = ((75 - b.lat) / 135 * 100).toFixed(2);
+    return '<a class="gpin" style="left:' + x + '%;top:' + y + '%" href="' + b.url + '" target="_blank" rel="noopener" aria-label="Visit EPEC ' + b.country + ' website (' + b.city + ')"><span class="gpin-dot"></span><span class="gpin-tip">' + b.city + ", " + b.country + "</span></a>";
+  }
+  function listHTML(b) {
+    return '<a class="gbranch' + (b.hq ? " hq" : "") + '" href="' + b.url + '" target="_blank" rel="noopener"><b>' + b.country + "</b><span>" + b.label + "</span></a>";
+  }
+  if (pins && !pins.children.length) pins.innerHTML = BRANCHES.map(pinHTML).join("");
+  if (list && !list.children.length) list.innerHTML = BRANCHES.map(listHTML).join("");
+  wireGlobalModal(modal);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGlobal); else initGlobal();
+})();
+
+function wireGlobalModal(modal) {
+  var lastFocus = null;
+  function seen() { try { return !!localStorage.getItem("epec-global-seen"); } catch (e) { return true; } }
+  function markSeen() { try { localStorage.setItem("epec-global-seen", "1"); } catch (e) {} }
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("gmodal-open");
+    var c = document.getElementById("gmodalClose"); if (c) c.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("gmodal-open");
+    markSeen();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-open-global]").forEach(function (b) { b.addEventListener("click", openModal); });
+  var xc = document.getElementById("gmodalClose"); if (xc) xc.addEventListener("click", closeModal);
+  var stay = document.getElementById("gmodalStay"); if (stay) stay.addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+  modal.querySelectorAll("a.gpin, a.gbranch").forEach(function (a) { a.addEventListener("click", markSeen); });
+  if (!seen()) setTimeout(openModal, 700);
+}

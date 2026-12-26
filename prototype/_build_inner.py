@@ -767,17 +767,37 @@ md_body = hero(
     'Executive involvement and genuine client satisfaction — a note from our Managing Director.') + f"""
 <section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
   <div class="doc-body">
-    <p class="md-quote"><span class="qm">“</span>Our commitment is executive involvement and genuine client satisfaction. When we promise a date, we build backwards from it — safely, transparently, and without compromise.<span>”</span></p>
-    <div class="md-person">
+    <div class="md-feature">
       <img src="{TEAMU}653f3941a59b6.jpg" alt="Engr. S. M. Shahjaman Shameem, Managing Director" loading="lazy">
-      <div><b>Engr. S. M. Shahjaman Shameem</b><span>Managing Director</span></div>
+      <div class="md-feature-info">
+        <span class="md-role">Managing Director</span>
+        <h2>Engr. S. M. Shahjaman Shameem</h2>
+        <p>Executive sponsor for every EPEC project — from the first drawing to final handover.</p>
+        <div class="md-chips">
+          <span class="md-chip">Head Office · Uttara, Dhaka</span>
+          <span class="md-chip">Factories · Tangail</span>
+          <span class="md-chip">Est. 2004</span>
+        </div>
+      </div>
     </div>
+    <p class="md-quote"><span class="qm">“</span>Our commitment is executive involvement and genuine client satisfaction. When we promise a date, we build backwards from it — safely, transparently, and without compromise.<span>”</span></p>
     <p style="margin-top:26px">Every EPEC project carries executive attention from first drawing to final handover. Our clients return to us — project after project — because we keep our dates, protect their budgets and never hide a problem behind paperwork.</p>
     <p>With two factories in Tangail and an established head office in Uttara, we control quality where it matters most: in design, fabrication and erection. That is how we continue to deliver steel buildings our clients can trust for decades.</p>
-    <p style="font-size:12.5px;color:var(--muted)"><i>Message from the Managing Director — final wording to be confirmed by EPEC (SRS §9.4). Managed in the CMS (Sections → Message from MD).</i></p>
+    <div class="md-sign">
+      <span class="md-sign-name">Engr. S. M. Shahjaman Shameem</span>
+      <span>Managing Director, EPEC</span>
+    </div>
   </div>
   <div>
     {about_side("message-from-md.html")}
+    <div class="side-card md-office">
+      <h3>Office of the MD</h3>
+      <p>Questions for leadership, partnership or project matters — reach the MD's office directly.</p>
+      <div class="side-actions">
+        <a class="btn btn-navy" href="get-quotation.html">Get a Quotation</a>
+        <a class="btn btn-outline" href="leadership-team.html">Meet the Leadership Team</a>
+      </div>
+    </div>
     {ABOUT_CTA}
   </div>
 </div></div></section>
@@ -794,13 +814,21 @@ TEAM = [
 def person(name, role, img):
     return f'<article class="person"><img src="{TEAMU}{img}" alt="{name}, {role}" loading="lazy"><div class="person-body"><b>{name}</b><span>{role}</span></div></article>'
 
+def md_person(name, role, img):
+    if role == "Managing Director":
+        return (f'<article class="person featured"><img src="{TEAMU}{img}" alt="{name}, {role}" loading="lazy">'
+                f'<div class="person-body"><b>{name}</b><span>{role}</span>'
+                f'<p>Executive sponsor for every project — read his message to clients and partners.</p>'
+                f'<a class="md-link" href="message-from-md.html">Message from the MD →</a></div></article>')
+    return person(name, role, img)
+
 leadership_body = hero(
     about_crumbs("Leadership &amp; Team"),
     'Leadership <span class="hl">&amp; Team</span>',
     'The people behind EPEC’s delivery — executive leadership, directors and resident engineers on site.') + f"""
 <section class="section" style="padding-top:44px"><div class="wrap">
   <div class="team-grid">
-    {"".join(person(n, r, i) for n, r, i in TEAM)}
+    {"".join(md_person(n, r, i) for n, r, i in TEAM)}
   </div>
   <div class="doc-layout" style="margin-top:44px">
     <div class="doc-body">
@@ -1206,16 +1234,36 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20">
+<link rel="stylesheet" href="assets/style.css?v=21">
 </head>
 <body>
 """
 
+
+GMODAL = """
+<div class="gmodal-backdrop" id="gmodal" hidden>
+  <div class="gmodal" role="dialog" aria-modal="true" aria-labelledby="gmodalTitle">
+    <button class="gmodal-x" id="gmodalClose" type="button" aria-label="Close global offices"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="gmodal-kicker">Welcome to EPEC</p>
+    <h2 class="gmodal-title" id="gmodalTitle">Our Global Presence</h2>
+    <p class="gmodal-sub">From Bangladesh to the world — choose a location to visit that office's website.</p>
+    <div class="gmap-wrap">
+      <img class="gmap-img" src="assets/world-dots.png" alt="" aria-hidden="true">
+      <div id="gmapPins"></div>
+    </div>
+    <div class="gbranch-list" id="gbranchList"></div>
+    <div class="gmodal-foot">
+      <button class="btn btn-navy" id="gmodalStay" type="button">Continue to Bangladesh Site</button>
+      <span class="gmodal-note">Reopen anytime: Footer → Global Offices</span>
+    </div>
+  </div>
+</div>"""
+
 for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
-            + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=20"></script>\n<script src="assets/inner.js?v=20"></script>\n</body>\n</html>\n')
+            + footer + "\n" + GMODAL + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
+            + '\n<script src="assets/app.js?v=21"></script>\n<script src="assets/inner.js?v=21"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

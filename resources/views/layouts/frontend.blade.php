@@ -43,6 +43,7 @@
     </main>
 
     @include('frontend.partials.footer')
+    @include('frontend.partials.global-modal')
 
     {{-- Mobile sticky action bar (≤820px, CSS-driven) --}}
     <nav class="mobile-bar" aria-label="Quick actions">

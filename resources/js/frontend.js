@@ -944,3 +944,33 @@ document.querySelectorAll(".map-facade").forEach(function (fc) {
     else if (e.key === "ArrowRight" && nx) nx.click();
   });
 })();
+
+/* ---------- global presence welcome modal: open/close (pins/list rendered server-side) ---------- */
+(function () {
+  function initGlobal() {
+  var modal = document.getElementById("gmodal"); if (!modal) return;
+  var lastFocus = null;
+  function seen() { try { return !!localStorage.getItem("epec-global-seen"); } catch (e) { return true; } }
+  function markSeen() { try { localStorage.setItem("epec-global-seen", "1"); } catch (e) {} }
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("gmodal-open");
+    var c = document.getElementById("gmodalClose"); if (c) c.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("gmodal-open");
+    markSeen();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-open-global]").forEach(function (b) { b.addEventListener("click", openModal); });
+  var xc = document.getElementById("gmodalClose"); if (xc) xc.addEventListener("click", closeModal);
+  var stay = document.getElementById("gmodalStay"); if (stay) stay.addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+  modal.querySelectorAll("a.gpin, a.gbranch").forEach(function (a) { a.addEventListener("click", markSeen); });
+  if (!seen()) setTimeout(openModal, 700);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGlobal); else initGlobal();
+})();

@@ -24,11 +24,11 @@
     <div class="wrap">
         <div class="team-grid">
             @forelse($teams ?? [] as $member)
-                <article class="person">
+                <article class="person {{ str_contains($member->designation ?? '', 'Managing Director') ? 'featured' : '' }}">
                     @if(optional($member->image)->url)
                         <img src="{{ asset($member->image->url) }}" alt="{{ $member->name }}" loading="lazy">
                     @endif
-                    <div class="person-body"><b>{{ $member->name }}</b><span>{{ $member->designation }}</span></div>
+                    <div class="person-body"><b>{{ $member->name }}</b><span>{{ $member->designation }}</span>@if(str_contains($member->designation ?? '', 'Managing Director'))<p>Executive sponsor for every project — read his message to clients and partners.</p><a class="md-link" href="{{ route('about.md') }}">Message from the MD →</a>@endif</div>
                 </article>
             @empty
                 <p>Leadership profiles coming soon.</p>
