@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\SisterConcernController;
 use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\GalleryController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\ProjectController;
 use App\Http\Controllers\Frontend\QuotationController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,11 @@ use Illuminate\Support\Facades\Route;
  */
 // NOTE: /clear/cache and /migration web routes removed in redesign (security) — use artisan/SSH.
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/company-profile', [AboutController::class, 'profile'])->name('about.profile');
+Route::get('/mission-vision-values', [AboutController::class, 'mission'])->name('about.mission');
+Route::get('/message-from-md', [AboutController::class, 'md'])->name('about.md');
+Route::get('/leadership-team', [AboutController::class, 'leadership'])->name('about.leadership');
+Route::get('/awards-certifications', [AboutController::class, 'awards'])->name('about.awards');
 Route::get('/page/{slug}', [PageController::class, 'show'])->name('page.show');
 Route::get('/sister-concern/{slug}', [SisterConcernController::class, 'show'])->name('concern.show');
 Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');

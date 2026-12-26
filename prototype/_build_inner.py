@@ -475,7 +475,188 @@ nf_body = f"""
   </div>
 </div></section>"""
 
+# ---------- PAGES: About sub-menus (separate pages) ----------
+TEAMU = "https://epec.appvaley.com/uploads/team/"
+AWARDU = "https://epec.appvaley.com/uploads/award/"
+ABOUT_LINKS = [
+    ("company-profile.html", "Company Profile"),
+    ("mission-vision-values.html", "Mission, Vision &amp; Values"),
+    ("message-from-md.html", "Message from the MD"),
+    ("leadership-team.html", "Leadership &amp; Team"),
+    ("awards-certifications.html", "Awards &amp; Certifications"),
+]
+
+def about_side(active):
+    links = "".join(
+        f'<a class="doc-side-link{" on" if href == active else ""}" href="{href}">{label} <span>→</span></a>'
+        for href, label in ABOUT_LINKS)
+    return f'<div class="side-card"><h3>About EPEC</h3>{links}</div>'
+
+ABOUT_CTA = """
+    <div class="side-card" style="background:linear-gradient(150deg,#0E2E50,#143A5E);color:#D5E2F0">
+      <h3 style="color:#fff">Discuss your project</h3>
+      <p style="font-size:14.5px;color:#B9CCE2">Send drawings or a BOQ — our engineers respond with pricing within 1 working day.</p>
+      <div class="side-actions"><a class="btn btn-cta" href="get-quotation.html">Get a Quotation →</a></div>
+    </div>"""
+
+def about_crumbs(page):
+    return f'<a href="index.html">Home</a><span class="sep">›</span><span>About</span><span class="sep">›</span><span>{page}</span>'
+
+company_body = hero(
+    about_crumbs("Company Profile"),
+    'Company <span class="hl">Profile</span>',
+    'Environmental Protection Engineering &amp; Consultants Ltd — contracting and construction management since 2004, headquartered in Uttara, Dhaka.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <div class="d-main-img" style="margin-bottom:28px"><img src="assets/about-epec.jpg" alt="EPEC engineers reviewing fabrication drawings at a steel building erection site" loading="lazy"></div>
+    <p>Environmental Protection Engineering &amp; Consultants Ltd (EPEC) is a contracting and construction management firm, founded in 2004 and located at Uttara, Dhaka. We offer personalised, professional service in a cost-effective and timely approach — without sacrificing quality. In today's competitive market, repeat customers make up 90% of our clientele, returning to us for everything from renovations to full buildings.</p>
+    <h2>What we do</h2>
+    <ul>
+      <li>{CHECK}<b>EPEC Steel Building</b> — planning &amp; design, fabrication, transportation &amp; erection, delivery &amp; maintenance</li>
+      <li>{CHECK}<b>Construction Management</b> — planning, drawings &amp; documentation, implementation, handover &amp; maintenance</li>
+      <li>{CHECK}<b>EPEC Real Estate Ltd</b> — acquisition, planning &amp; design, construction and handover</li>
+      <li>{CHECK}<b>EPEC Design Studio</b> — interior design, wooden &amp; MS furniture, stairs, railings, grills and main gates</li>
+      <li>{CHECK}<b>Trading &amp; E-Commerce</b> — durable, standard-quality products with safe delivery via Steel Bazar</li>
+    </ul>
+    <h2>How we deliver</h2>
+    <p>Our engineers plan every stage before steel is cut: drawings and documentation first, fabrication at our Tangail factories under QA inspection, then transportation and on-site erection by EPEC crews — closing with documented handover and maintenance support.</p>
+    <p style="font-size:12.5px;color:var(--muted)">*Repeat-clientele figure per company profile — to be re-verified before launch (SRS OQ-7). Final copy and imagery are managed in the CMS and migrated from the current database in the build phase.</p>
+  </div>
+  <div>
+    {about_side("company-profile.html")}
+    <div class="side-card"><h3>EPEC at a glance</h3>
+      <table class="spec-table" style="border:0;box-shadow:none;background:none">
+        <tr><th>Founded</th><td>2004</td></tr>
+        <tr><th>Head office</th><td>Uttara, Dhaka</td></tr>
+        <tr><th>Factories</th><td>Tangail (2)</td></tr>
+        <tr><th>Motto</th><td>“We Deliver”</td></tr>
+      </table>
+    </div>
+    {ABOUT_CTA}
+  </div>
+</div></div></section>
+{CTA}"""
+
+mission_body = hero(
+    about_crumbs("Mission, Vision &amp; Values"),
+    'Mission, Vision <span class="hl">&amp; Values</span>',
+    'The principles behind every EPEC steel building — safely delivered, on time, without compromise.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <h2 style="margin-top:0">Our Mission</h2>
+    <p>To safely deliver any project, any time, in any environment for our customers, shareholders, employees, and the communities we serve. Our mission defines what we set out to do each day.</p>
+    <h2>Our Vision</h2>
+    <p>To be the country's Contractor and Employer of Choice by safely and consistently delivering successful and innovative projects and services anywhere in the country. To that end, EPEC Ltd's motto is simply: <b>“We Deliver.”</b></p>
+    <h2>Our Values</h2>
+    <ul class="values-list">
+      <li>{CHECK}Uncompromising commitment to Quality, Health, Safety &amp; Environment</li>
+      <li>{CHECK}Transparency, accountability and discipline in our business</li>
+      <li>{CHECK}Best-in-class risk awareness, integrity in all we do</li>
+      <li>{CHECK}Financial responsibility to our stakeholders</li>
+    </ul>
+    <p>These values are operational, not decorative: they shape how we plan, fabricate, erect and hand over every building — and they are why most of our work comes from returning clients.</p>
+  </div>
+  <div>
+    {about_side("mission-vision-values.html")}
+    {ABOUT_CTA}
+  </div>
+</div></div></section>
+{CTA}"""
+
+md_body = hero(
+    about_crumbs("Message from the MD"),
+    'Message from <span class="hl">the MD</span>',
+    'Executive involvement and genuine client satisfaction — a note from our Managing Director.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <p class="md-quote"><span class="qm">“</span>Our commitment is executive involvement and genuine client satisfaction. When we promise a date, we build backwards from it — safely, transparently, and without compromise.<span>”</span></p>
+    <div class="md-person">
+      <img src="{TEAMU}653f3941a59b6.jpg" alt="Engr. S. M. Shahjaman Shameem, Managing Director" loading="lazy">
+      <div><b>Engr. S. M. Shahjaman Shameem</b><span>Managing Director</span></div>
+    </div>
+    <p style="margin-top:26px">Every EPEC project carries executive attention from first drawing to final handover. Our clients return to us — project after project — because we keep our dates, protect their budgets and never hide a problem behind paperwork.</p>
+    <p>With two factories in Tangail and an established head office in Uttara, we control quality where it matters most: in design, fabrication and erection. That is how we continue to deliver steel buildings our clients can trust for decades.</p>
+    <p style="font-size:12.5px;color:var(--muted)"><i>Message from the Managing Director — final wording to be confirmed by EPEC (SRS §9.4). Managed in the CMS (Sections → Message from MD).</i></p>
+  </div>
+  <div>
+    {about_side("message-from-md.html")}
+    {ABOUT_CTA}
+  </div>
+</div></div></section>
+{CTA}"""
+
+TEAM = [
+    ("Mrs. Mahmuda Khatun Tamanna", "Chairman", "653f36552c10c.jpg"),
+    ("Engr. S. M. Shahjaman Shameem", "Managing Director", "653f3941a59b6.jpg"),
+    ("Engr. Md. Mahmudul Alam", "Director", "65f524754ec57.jpg"),
+    ("Engr. Tahazzibul Munir", "Director (Marketing)", "663098bf96e85.png"),
+    ("Engr. Kamal Hossain", "Resident Engineer", "663098dd76e78.jpg"),
+]
+
+def person(name, role, img):
+    return f'<article class="person"><img src="{TEAMU}{img}" alt="{name}, {role}" loading="lazy"><div class="person-body"><b>{name}</b><span>{role}</span></div></article>'
+
+leadership_body = hero(
+    about_crumbs("Leadership &amp; Team"),
+    'Leadership <span class="hl">&amp; Team</span>',
+    'The people behind EPEC’s delivery — executive leadership, directors and resident engineers on site.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap">
+  <div class="team-grid">
+    {"".join(person(n, r, i) for n, r, i in TEAM)}
+  </div>
+  <div class="doc-layout" style="margin-top:44px">
+    <div class="doc-body">
+      <h2 style="margin-top:0">Our wider engineering team</h2>
+      <p>Behind our leadership, EPEC's engineers and site teams deliver projects across Bangladesh:</p>
+      <ul>
+        <li>{CHECK}<b>Engr. Rakibul Islam</b> — Deputy Chief Engineer</li>
+        <li>{CHECK}<b>Engr. Atiqur Rahman</b> — Resident Engineer</li>
+        <li>{CHECK}<b>Engr. Md. Atiqur Rahman Parvez</b> — Resident Engineer</li>
+      </ul>
+      <p>Team profiles, photographs and designations are managed in the CMS (Team module) and published here from the migrated database.</p>
+    </div>
+    <div>
+      {about_side("leadership-team.html")}
+      {ABOUT_CTA}
+    </div>
+  </div>
+</div></div></section>
+{CTA}"""
+
+awards_body = hero(
+    about_crumbs("Awards &amp; Certifications"),
+    'Awards &amp; <span class="hl">Certifications</span>',
+    'Recognition of the quality and discipline behind every EPEC steel building.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <div class="award-logos" style="margin:0 0 30px">
+      <figure><img src="{AWARDU}iso-logo.png" alt="ISO certification" loading="lazy"></figure>
+      <figure><img src="{AWARDU}logo-2.png" alt="Award partner logo" loading="lazy"></figure>
+      <figure><img src="{AWARDU}63905fa70040e.png" alt="Certification" loading="lazy"></figure>
+      <figure><img src="https://epec.appvaley.com/uploads/award65388fca6fdcb.jpg" alt="Award" loading="lazy"></figure>
+    </div>
+    <p>EPEC's certifications and awards reflect a simple operating discipline: documented quality with health, safety and environment at every stage — from raw material selection and fabrication in Tangail to erection and handover on site.</p>
+    <h2>What this means for clients</h2>
+    <ul>
+      <li>{CHECK}Certified materials and fabrication processes, inspected before dispatch</li>
+      <li>{CHECK}QHSE commitment on every site — quality, health, safety and environment</li>
+      <li>{CHECK}Documented handover with maintenance support after completion</li>
+    </ul>
+    <p style="font-size:12.5px;color:var(--muted)">Final award list, certificate images and verification are managed in the CMS (Awards module) and confirmed with EPEC before launch.</p>
+  </div>
+  <div>
+    {about_side("awards-certifications.html")}
+    {ABOUT_CTA}
+  </div>
+</div></div></section>
+{CTA}"""
+
 PAGES = {
+ "company-profile.html": ("Company Profile", "About EPEC — Environmental Protection Engineering & Consultants Ltd, steel building and construction management since 2004, Uttara Dhaka.", company_body),
+ "mission-vision-values.html": ("Mission, Vision & Values", "EPEC mission, vision and company values — quality, health, safety, environment, transparency and integrity.", mission_body),
+ "message-from-md.html": ("Message from the MD", "Message from Engr. S. M. Shahjaman Shameem, Managing Director of EPEC.", md_body),
+ "leadership-team.html": ("Leadership & Team", "EPEC leadership and engineering team — chairman, managing director, directors and resident engineers.", leadership_body),
+ "awards-certifications.html": ("Awards & Certifications", "EPEC awards and certifications recognising quality, safety and disciplined steel building delivery.", awards_body),
  "projects.html": ("Our Projects", "EPEC steel building and construction projects across Bangladesh — completed, ongoing and upcoming.", projects_body),
  "project-detail.html": ("AK Khan Power Plant", "AK Khan Power Plant, Chittagong — 15,000 sqft pre-engineered steel building by EPEC.", detail_body),
  "gallery.html": ("Gallery", "Photographs and videos from EPEC construction sites across Bangladesh.", gallery_body),
@@ -498,7 +679,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 """
@@ -507,7 +688,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=6"></script>\n<script src="assets/inner.js?v=6"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=8"></script>\n<script src="assets/inner.js?v=8"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

@@ -47,12 +47,16 @@
             <ul>
                 <li><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
                 <li class="has-menu">
-                    <a class="nav-link" href="{{ route('home') }}#about">About <span class="chev">▾</span></a>
+                    <a class="nav-link" href="{{ route('about.profile') }}">About <span class="chev">▾</span></a>
                     <div class="dropdown">
                         @forelse($abouts ?? [] as $about)
                             <a href="{{ route('page.show', $about->slug) }}">{{ $about->title }}</a>
                         @empty
-                            <a href="{{ route('home') }}#about">Company Profile</a>
+                            <a href="{{ route('about.profile') }}">Company Profile</a>
+                            <a href="{{ route('about.mission') }}">Mission, Vision &amp; Values</a>
+                            <a href="{{ route('about.md') }}">Message from the MD</a>
+                            <a href="{{ route('about.leadership') }}">Leadership &amp; Team</a>
+                            <a href="{{ route('about.awards') }}">Awards &amp; Certifications</a>
                         @endforelse
                     </div>
                 </li>
@@ -152,7 +156,7 @@
         <div class="m-acc">
             <button class="m-acc-head" type="button" aria-expanded="false">About <span class="m-chev">▾</span></button>
             <div class="m-acc-body"><div class="m-acc-inner">
-                @forelse($abouts ?? [] as $about)<a class="m-sub-link" href="{{ route('page.show', $about->slug) }}">{{ $about->title }}</a>@empty<a class="m-sub-link" href="{{ route('home') }}#about">Company Profile</a>@endforelse
+                @forelse($abouts ?? [] as $about)<a class="m-sub-link" href="{{ route('page.show', $about->slug) }}">{{ $about->title }}</a>@empty<a class="m-sub-link" href="{{ route('about.profile') }}">Company Profile</a><a class="m-sub-link" href="{{ route('about.mission') }}">Mission, Vision &amp; Values</a><a class="m-sub-link" href="{{ route('about.md') }}">Message from the MD</a><a class="m-sub-link" href="{{ route('about.leadership') }}">Leadership &amp; Team</a><a class="m-sub-link" href="{{ route('about.awards') }}">Awards &amp; Certifications</a>@endforelse
             </div></div>
         </div>
         <div class="m-acc">
