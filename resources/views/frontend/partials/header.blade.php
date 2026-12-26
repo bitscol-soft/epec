@@ -63,11 +63,12 @@
                 <li class="has-menu">
                     <a class="nav-link" href="{{ route('home') }}#services">Services <span class="chev">▾</span></a>
                     <div class="dropdown">
-                        @forelse($services ?? [] as $svcPage)
-                            <a href="{{ route('page.show', $svcPage->slug) }}">{{ $svcPage->title }}</a>
-                        @empty
+                        <a href="{{ route('service.show', 'steel-building') }}">EPEC Steel Building</a>
+<a href="{{ route('service.show', 'construction-management') }}">Construction Management</a>
+<a href="{{ route('service.show', 'real-estate') }}">EPEC Real Estate Ltd</a>
+<a href="{{ route('service.show', 'design-studio') }}">EPEC Design Studio</a>
+<a href="{{ route('service.show', 'trading') }}">Trading & E-Commerce</a>
                             <a href="{{ route('home') }}#services">All Services</a>
-                        @endforelse
                     </div>
                 </li>
                 <li class="has-menu has-mega">
@@ -179,7 +180,7 @@
         <div class="m-acc">
             <button class="m-acc-head" type="button" aria-expanded="false">Services <span class="m-chev">▾</span></button>
             <div class="m-acc-body"><div class="m-acc-inner">
-                @forelse($services ?? [] as $svcPage)<a class="m-sub-link" href="{{ route('page.show', $svcPage->slug) }}">{{ $svcPage->title }}</a>@empty<a class="m-sub-link" href="{{ route('home') }}#services">All Services</a>@endforelse
+                <a class="m-sub-link" href="{{ route('service.show', 'steel-building') }}">EPEC Steel Building</a><a class="m-sub-link" href="{{ route('service.show', 'construction-management') }}">Construction Management</a><a class="m-sub-link" href="{{ route('service.show', 'real-estate') }}">EPEC Real Estate Ltd</a><a class="m-sub-link" href="{{ route('service.show', 'design-studio') }}">EPEC Design Studio</a><a class="m-sub-link" href="{{ route('service.show', 'trading') }}">Trading & E-Commerce</a>
             </div></div>
         </div>
         <div class="m-acc">

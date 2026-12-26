@@ -686,3 +686,16 @@ document.querySelectorAll(".map-facade").forEach(function (fc) {
     if (window.trackEvent) trackEvent("map_load", {});
   });
 });
+
+/* ---------- compact header on scroll + back-to-top ---------- */
+(function () {
+  var h = document.querySelector(".site-header"), t = document.getElementById("toTop");
+  function onS() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (h) h.classList.toggle("compact", y > 60);
+    if (t) t.classList.toggle("show", y > 600);
+  }
+  document.addEventListener("scroll", function () { window.requestAnimationFrame(onS); }, { passive: true });
+  onS();
+  if (t) t.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();

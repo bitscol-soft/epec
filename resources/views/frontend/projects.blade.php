@@ -118,6 +118,35 @@
                 @endforelse
             </div>
         </div>
+                <form method="GET" action="{{ route('frontend.projects') }}" class="filter-bar" role="search" aria-label="Filter projects" style="margin-bottom:26px">
+            <div class="filter-card">
+                <div class="filter-grid">
+                    <div class="field"><label for="pfKeyword">Keyword</label><input id="pfKeyword" name="keyword" type="search" value="{{ request('keyword') }}" placeholder="Project name, location…"></div>
+                    <div class="field"><label for="pfPhase">Phase</label>
+                        <select id="pfPhase" name="phase"><option value="">All phases</option>
+                        @foreach($phases as $phase)<option value="{{ $phase->id }}" {{ (string) request('phase') === (string) $phase->id ? 'selected' : '' }}>{{ $phase->name }}</option>@endforeach</select></div>
+                    <div class="field"><label for="pfCategory">Category</label>
+                        <select id="pfCategory" name="category"><option value="">All categories</option>
+                        @foreach($categories as $category)<option value="{{ $category->id }}" {{ (string) request('category') === (string) $category->id ? 'selected' : '' }}>{{ $category->name }}</option>@endforeach</select></div>
+                    <div class="field"><label for="pfType">Type</label>
+                        <select id="pfType" name="type"><option value="">All types</option>
+                        @foreach($types as $type)<option value="{{ $type->id }}" {{ (string) request('type') === (string) $type->id ? 'selected' : '' }}>{{ $type->name }}</option>@endforeach</select></div>
+                    <div class="field"><label for="pfLocation">Location</label>
+                        <select id="pfLocation" name="location"><option value="">All locations</option>
+                        @foreach($locations as $location)<option value="{{ $location->id }}" {{ (string) request('location') === (string) $location->id ? 'selected' : '' }}>{{ $location->name }}</option>@endforeach</select></div>
+                    <div class="field"><label for="pfSort">Sort</label>
+                        <select id="pfSort" name="sort">
+                            <option value="" {{ !request('sort') ? 'selected' : '' }}>Newest first</option>
+                            <option value="size-desc" {{ request('sort') === 'size-desc' ? 'selected' : '' }}>Size: largest</option>
+                            <option value="size-asc" {{ request('sort') === 'size-asc' ? 'selected' : '' }}>Size: smallest</option>
+                        </select></div>
+                    <button class="btn btn-cta btn-sm" type="submit">Search Projects</button>
+                    <a class="btn btn-outline btn-sm" href="{{ route('frontend.projects') }}">Reset</a>
+                </div>
+                <p class="res-count" style="margin-top:12px">{{ $projects->total() }} project{{ $projects->total() === 1 ? '' : 's' }} found</p>
+            </div>
+        </form>
+
         <div class="proj-grid" id="projGrid">
             @forelse($projects as $project)
                 <article class="proj-card" data-phase="{{ $project->phase_id }}" data-category="{{ $project->category_id }}" data-type="{{ $project->type_id }}" data-location="{{ $project->location_id }}" data-size="{{ preg_replace('/[^0-9]/', '', $project->building_size) }}" data-search="{{ strtolower($project->title . ' ' . $project->address) }}">

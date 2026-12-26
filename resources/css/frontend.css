@@ -1011,3 +1011,21 @@ html[data-theme="dark"] .search-chip{background:rgba(255,255,255,.05)}
 .map-facade iframe{width:100%;height:100%;min-height:280px;border:0;border-radius:12px}
 .video-frame{width:min(960px,92vw)}
 .video-frame iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+
+/* ---- v10: compact header, back-to-top, print, image fade ---- */
+.header-in{transition:min-height .25s ease}
+.site-header.compact .header-in{min-height:56px}
+.site-header.compact .logo-img{height:38px}
+.to-top{position:fixed;right:18px;bottom:88px;z-index:116;width:48px;height:48px;border-radius:50%;border:1px solid var(--glass-edge);background:var(--glass-bg-strong);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(4,16,30,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top svg{width:20px;height:20px}
+@media(max-width:860px){.to-top{bottom:calc(142px + env(safe-area-inset-bottom))}}
+.proj-media img,.g-item img,.d-main-img img{animation:imgIn .6s ease both}
+@keyframes imgIn{from{opacity:.35}to{opacity:1}}
+@media print{
+  .site-header,.topbar,.footer,.mobile-bar,.wa-menu,.to-top,.hero-controls,.filter-bar,.list-toolbar,.side-card,.btn{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .section{padding:16px 0!important}
+  a{color:#000!important;text-decoration:none!important}
+  .proj-card,.g-item{break-inside:avoid}
+}

@@ -6,6 +6,8 @@ use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\GalleryController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\AboutController;
+use App\Http\Controllers\Frontend\ServiceController;
+use App\Http\Controllers\Frontend\TrackController;
 use App\Http\Controllers\Frontend\SearchController;
 use App\Http\Controllers\Frontend\NewsController;
 use App\Http\Controllers\Frontend\ProjectController;
@@ -29,6 +31,8 @@ Route::get('/mission-vision-values', [AboutController::class, 'mission'])->name(
 Route::get('/message-from-md', [AboutController::class, 'md'])->name('about.md');
 Route::get('/leadership-team', [AboutController::class, 'leadership'])->name('about.leadership');
 Route::get('/awards-certifications', [AboutController::class, 'awards'])->name('about.awards');
+Route::get('/services/{service}', [ServiceController::class, 'show'])->name('service.show');
+Route::get('/track-rfq', [TrackController::class, 'index'])->name('track.index');
 Route::get('/page/{slug}', [PageController::class, 'show'])->name('page.show');
 Route::get('/sister-concern/{slug}', [SisterConcernController::class, 'show'])->name('concern.show');
 Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');

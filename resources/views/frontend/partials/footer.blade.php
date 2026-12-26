@@ -53,6 +53,8 @@
                     <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                     <li><a href="{{ route('news.index') }}">News</a></li>
                     <li><a href="{{ route('careers.index') }}">Careers</a></li>
+                    <li><a href="{{ route('track.index') }}">Track Your RFQ</a></li>
+                    <li><a href="{{ asset('downloads/epec-company-profile.pdf') }}" download>Company Profile (PDF)</a></li>
                     <li><a href="{{ route('quotation.index') }}">Get a Quotation</a></li>
                     <li><a href="{{ route('contact.index') }}">Contact</a></li>
                 </ul>
@@ -75,6 +77,7 @@
     </div>
 </footer>
 
+<button type="button" class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="wa-menu" id="waMenu">
     <div class="wa-menu-panel" id="waMenuPanel" hidden>
         <h4>Chat with EPEC</h4>

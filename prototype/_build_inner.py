@@ -983,6 +983,34 @@ svc_trading_body = svc_page(
      ("638f3984434f8.jpg", "Aramit Thai Aluminium")])
 
 
+track_body = hero(
+    '<a href="index.html">Home</a><span class="sep">›</span><span>Track RFQ</span>',
+    'Track Your <span class="hl">RFQ</span>',
+    'Enter the reference from your confirmation email to see where your quotation request stands.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="form-layout">
+  <div class="form-card">
+    <h3 style="font-family:var(--font-display);color:var(--navy);text-transform:uppercase;font-size:19px;margin-bottom:8px">Request status</h3>
+    <form id="trackForm">
+      <div class="field"><label for="trackRef">Quotation reference <span class="req">*</span></label><input id="trackRef" required placeholder="EPEC-RFQ-2026-0000" style="text-transform:uppercase"></div>
+      <button class="btn btn-cta" type="submit" style="margin-top:16px">Track Request →</button>
+      <p class="form-note" id="trackErr" style="color:#d33;margin-top:10px" hidden>We could not find that reference in this demo. Try EPEC-RFQ-2026-0042.</p>
+    </form>
+    <div id="trackResult" hidden style="margin-top:26px">
+      <h3 style="font-family:var(--font-display);color:var(--navy);text-transform:uppercase;font-size:17px;margin-bottom:6px">Reference <span id="trackRefOut" style="color:var(--cta-dark)"></span></h3>
+      <p class="form-note" id="trackMeta" style="margin-bottom:16px"></p>
+      <div class="next-steps">
+        <div class="next-step"><span class="n">1</span><div><b>Received</b><p>Your request and attachments reached our engineering team.</p></div></div>
+        <div class="next-step"><span class="n" style="background:var(--cta)">2</span><div><b>Under review</b><p>Drawings and scope are being studied for pricing.</p></div></div>
+        <div class="next-step"><span class="n" style="opacity:.45">3</span><div><b>Quotation sent</b><p>Pricing will be emailed and confirmed by phone or WhatsApp.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="side-card"><h3>Need to add details?</h3><p style="font-size:14.5px">Reply to your confirmation email with your reference number, or call us and quote it.</p><div class="side-actions"><a class="btn btn-outline" href="tel:+8801713009928">☎ +880 1713-009928</a></div></div>
+  </div>
+</div></div></section>
+"""
+
 # ---------- PAGES: News/Journal + Careers ----------
 NEWS_A_IMG = UPL + "638f3672ddefb.jpg"
 
@@ -1086,6 +1114,7 @@ PAGES = {
  "sister-concern.html": ("Progati Steel", "Progati Steel — EPEC sister concern for steel supply and fabrication, Tangail.", sister_body),
  "contact.html": ("Contact Us", "Head office Uttara Dhaka and factories in Tangail — phones, emails, map and contact form.", contact_body),
  "get-quotation.html": ("Get a Quotation", "Request a quotation for your steel building project — attach drawings or BOQ, response within 1 working day.", rfq_body),
+ "track-rfq.html": ("Track Your RFQ", "Track the status of your EPEC quotation request by reference number.", track_body),
  "news.html": ("News & Updates", "EPEC news — project milestones and company updates.", news_body),
  "news-article.html": ("Bangladesh Auto Industries Milestone", "Bangladesh Auto Industries steel erection reaches a new milestone in Mirsharai Economic Zone.", article_body),
  "careers.html": ("Careers", "Work with EPEC — current openings for engineers and fabrication specialists.", careers_body),
@@ -1106,7 +1135,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=16">
+<link rel="stylesheet" href="assets/style.css?v=17">
 </head>
 <body>
 """
@@ -1115,7 +1144,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=16"></script>\n<script src="assets/inner.js?v=16"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=17"></script>\n<script src="assets/inner.js?v=17"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

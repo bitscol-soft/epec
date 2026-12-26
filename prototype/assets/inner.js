@@ -498,3 +498,19 @@ document.querySelectorAll(".map-facade").forEach(function (fc) {
     if (window.trackEvent) trackEvent("map_load", {});
   });
 });
+
+/* ---------- RFQ tracking (prototype demo lookup) ---------- */
+(function () {
+  var f = document.getElementById("trackForm"); if (!f) return;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ref = document.getElementById("trackRef").value.trim().toUpperCase();
+    var ok = /^EPEC-RFQ-\d{4}-\d{4}$/.test(ref);
+    document.getElementById("trackErr").hidden = ok;
+    var r = document.getElementById("trackResult"); r.hidden = !ok;
+    if (ok) {
+      document.getElementById("trackRefOut").textContent = ref;
+      document.getElementById("trackMeta").textContent = "Received \u00b7 now under review by our engineers. Demo lookup \u2014 in production this checks the live quotation inbox.";
+    }
+  });
+})();
