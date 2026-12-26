@@ -1105,3 +1105,13 @@ html[data-theme="dark"] .gmap-img{opacity:.85}
 .foot-link:hover{color:#F15A25}
 @media(max-width:640px){.gmodal{padding:24px 18px 20px}.gbranch{min-width:100%}}
 @media(prefers-reduced-motion:reduce){.gpin-dot::after{animation:none}}
+
+/* ===== v13: team cards — face-safe crops, horizontal featured, 3-col leadership grid ===== */
+.person img{object-position:center 18%;transition:transform .35s ease}
+.person:hover img{transform:scale(1.045)}
+.person.featured{display:flex;flex-direction:row;align-items:stretch}
+.person.featured img{width:40%;height:auto;min-height:250px;aspect-ratio:auto;object-position:center 18%}
+.person.featured .person-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 26px}
+@media(max-width:760px){.person.featured{flex-direction:column}.person.featured img{width:100%;min-height:0;aspect-ratio:4/3.1}.person.featured .person-body{padding:16px 18px}}
+@media(min-width:1100px){.team-grid.wide{grid-template-columns:repeat(3,1fr)}}
+.md-feature>img{object-position:center 18%}

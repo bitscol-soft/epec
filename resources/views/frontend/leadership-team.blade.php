@@ -22,7 +22,7 @@
 
 <section class="section" style="padding-top:44px">
     <div class="wrap">
-        <div class="team-grid">
+        <div class="team-grid wide">
             @forelse($teams ?? [] as $member)
                 <article class="person {{ str_contains($member->designation ?? '', 'Managing Director') ? 'featured' : '' }}">
                     @if(optional($member->image)->url)

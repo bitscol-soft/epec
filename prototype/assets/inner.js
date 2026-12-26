@@ -576,3 +576,19 @@ document.querySelectorAll(".map-facade").forEach(function (fc) {
     else if (e.key === "ArrowRight" && nx) nx.click();
   });
 })();
+
+/* ---------- team photo fallback: broken image -> monogram avatar ---------- */
+(function () {
+  function monogram(name) {
+    var clean = (name || "?").replace(/^(Engr\.|Mrs\.|Md\.?|Mr\.?|Ms\.?)\s+/i, "");
+    var parts = clean.split(/\s+/);
+    var ini = ((parts[0] || "")[0] || "") + ((parts[1] || "")[0] || "");
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="600" height="450" fill="#143A5E"/><text x="50%" y="55%" font-family="Arial,sans-serif" font-size="150" font-weight="bold" fill="#7FA8D0" text-anchor="middle">' + ini.toUpperCase() + "</text></svg>";
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+  document.querySelectorAll(".person img, .md-feature > img").forEach(function (img) {
+    function fail() { if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = monogram(img.alt || ""); } }
+    if (img.complete && img.naturalWidth === 0) fail();
+    img.addEventListener("error", fail);
+  });
+})();
