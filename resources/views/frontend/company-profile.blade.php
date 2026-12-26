@@ -24,7 +24,7 @@
     <div class="wrap">
         <div class="doc-layout">
             <div class="doc-body">
-                <div class="d-main-img" style="margin-bottom:28px"><img src="{{ asset(optional($aboutSection)->image ?: 'uploads/section/about-epec.jpg') }}" alt="EPEC engineers reviewing fabrication drawings at a steel building erection site" loading="lazy"></div>
+                <div class="d-main-img" style="margin-bottom:28px"><img src="{{ asset(optional($aboutSection)->image ?: 'uploads/team/team-group.jpg') }}" alt="EPEC leadership and team together at the head office" loading="lazy"></div>
                 @if(optional($aboutSection)->about)
                     {!! $aboutSection->about !!}
                 @else

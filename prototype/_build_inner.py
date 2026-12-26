@@ -705,7 +705,7 @@ company_body = hero(
     'Environmental Protection Engineering &amp; Consultants Ltd — contracting and construction management since 2004, headquartered in Uttara, Dhaka.') + f"""
 <section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
   <div class="doc-body">
-    <div class="d-main-img" style="margin-bottom:28px"><img src="assets/about-epec.jpg" alt="EPEC engineers reviewing fabrication drawings at a steel building erection site" loading="lazy"></div>
+    <div class="d-main-img" style="margin-bottom:28px"><img src="assets/team/team-group.jpg" alt="EPEC leadership and team together at the head office" loading="lazy" width="1600" height="1067"></div>
     <p>Environmental Protection Engineering &amp; Consultants Ltd (EPEC) is a contracting and construction management firm, founded in 2004 and located at Uttara, Dhaka. We offer personalised, professional service in a cost-effective and timely approach — without sacrificing quality. In today's competitive market, repeat customers make up 90% of our clientele, returning to us for everything from renovations to full buildings.</p>
     <h2>What we do</h2>
     <ul>
