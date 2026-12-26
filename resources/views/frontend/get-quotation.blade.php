@@ -37,6 +37,10 @@
                         </p>
                     </div>
                 @else
+                                        <div class="rfq-mode" role="tablist" aria-label="Choose quotation form">
+                        <button type="button" class="rfq-mode-btn on" id="modeQuick" role="tab" aria-selected="true">&#9889; Quick Request<span>3 short steps — best with drawings ready</span></button>
+                        <button type="button" class="rfq-mode-btn" id="modeAdv" role="tab" aria-selected="false">&#129517; Guided Requirements<span>Advanced — guided questions compile your brief</span></button>
+                    </div>
                     <form id="rfqForm" method="POST" action="{{ route('quotation.store') }}" enctype="multipart/form-data">
                         <div class="rfq-progress" id="rfqProgress"><span class="on"></span><span></span><span></span></div>
                         <p class="rfq-step-label" id="rfqStepLabel">Step 1 of 3 — Your details</p>
@@ -95,6 +99,105 @@
                         </div>
                         <p class="form-note" id="draftNote" style="text-align:center;margin-top:12px">Your draft is saved automatically on this device.</p>
                     </form>
+    <form id="rfqAdvForm" method="POST" action="{{ route('quotation.store') }}" enctype="multipart/form-data" hidden>
+      @csrf
+      <div class="rfq-progress" id="advProgress"><span class="on"></span><span></span><span></span><span></span></div>
+      <p class="rfq-step-label" id="advStepLabel">Step 1 of 4 — Your details</p>
+      <div class="form-grid adv-step" data-astep="1">
+        <div class="field"><label for="advName">Full name <span class="req">*</span></label><input id="advName" name="name" value="{{ old('name') }}" required minlength="2" placeholder="Your full name"></div>
+        <div class="field"><label for="advCompany">Company</label><input id="advCompany" name="company" value="{{ old('company') }}" placeholder="Company / organization"></div>
+        <div class="field"><label for="advEmail">Email <span class="req">*</span></label><input id="advEmail" name="email" value="{{ old('email') }}" type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label for="advPhone">Phone / WhatsApp <span class="req">*</span></label><input id="advPhone" name="phone" value="{{ old('phone') }}" required placeholder="+880 …"></div>
+      </div>
+      <div class="form-grid adv-step" data-astep="2" hidden>
+        <div class="field"><label for="advService">Service needed <span class="req">*</span></label>
+          <select id="advService" name="service" required><option value="">Select a service…</option>
+            @foreach($services ?? [] as $svc)
+              <option value="{{ $svc->name }}" {{ old('service', request('service')) === $svc->name ? 'selected' : '' }}>{{ $svc->name }}</option>
+            @endforeach
+            <option value="Other" {{ old('service', request('service')) === 'Other' ? 'selected' : '' }}>Other / Not sure</option>
+          </select></div>
+        <div class="field"><label for="advProject">Project / company name</label><input id="advProject" name="project" value="{{ old('project') }}" placeholder="e.g. New garment factory, Gazipur"></div>
+        <div class="field"><label for="advLoc">Project location</label><input id="advLoc" name="location" value="{{ old('location') }}" placeholder="District / area"></div>
+        <div class="field"><label for="advTimeline">When do you need it?</label>
+          <select id="advTimeline" name="adv_timeline"><option value="">Select…</option><option>As soon as possible</option><option>Within 1–3 months</option><option>In 3–6 months</option><option>Just exploring for now</option></select></div>
+        <div class="field"><label for="advStage">Project stage</label>
+          <select id="advStage" name="adv_stage"><option value="">Select…</option><option>Concept only — no drawings yet</option><option>Drawings ready</option><option>Tender / BOQ issued</option><option>Construction already started</option></select></div>
+      </div>
+      <div class="adv-step" data-astep="3" hidden>
+        <div class="adv-panel" data-panel="steel-building">
+          <p class="form-note" style="margin-bottom:14px">Building specs — answer what you know; “Not sure” is fine, our engineers will advise.</p>
+          <div class="form-grid">
+            <div class="field"><label for="advBType">Building type</label><select id="advBType" name="adv_btype"><option value="">Select…</option><option>PEB (pre-engineered)</option><option>Conventional steel</option><option>Hybrid (steel + RCC)</option><option>Not sure — advise me</option></select></div>
+            <div class="field"><label for="advHeight">Eave height (metres)</label><input id="advHeight" name="adv_height" type="number" min="1" step="any" placeholder="e.g. 8"></div>
+            <div class="field"><label for="advLen">Length (metres)</label><input id="advLen" name="adv_len" type="number" min="1" step="any" placeholder="e.g. 60"></div>
+            <div class="field"><label for="advWid">Width / clear span (metres)</label><input id="advWid" name="adv_wid" type="number" min="1" step="any" placeholder="e.g. 30"></div>
+            <div class="field full"><label>Approximate floor area</label><output id="advArea" class="adv-area">Enter length &amp; width to see the approximate floor area.</output><input type="hidden" name="size" id="advSize"></div>
+            <div class="field"><label for="advCladding">Wall cladding</label><select id="advCladding" name="adv_cladding"><option value="">Select…</option><option>Metal sheet</option><option>Sandwich panel</option><option>RCC / brick wall</option><option>Not sure</option></select></div>
+            <div class="field"><label for="advRoof">Roofing</label><select id="advRoof" name="adv_roof"><option value="">Select…</option><option>Standing seam metal</option><option>Corrugated sheet</option><option>With skylights / ventilation</option><option>Not sure</option></select></div>
+            <div class="field"><label for="advInsulation">Insulation</label><select id="advInsulation" name="adv_insulation"><option value="">Select…</option><option>None needed</option><option>Insulation blanket</option><option>Sandwich panel roof/wall</option><option>Not sure</option></select></div>
+            <div class="field"><label for="advMezz">Mezzanine / floors</label><select id="advMezz" name="adv_mezz"><option value="">Select…</option><option>No mezzanine</option><option>Office mezzanine</option><option>Storage mezzanine</option><option>Multi-storey</option></select></div>
+            <div class="field"><label for="advCrane">Overhead crane</label><select id="advCrane" name="adv_crane"><option value="">Select…</option><option>None</option><option>1–5 ton</option><option>5–20 ton</option><option>Over 20 ton</option></select></div>
+            <div class="field"><label for="advOpen">Openings (shutters / docks)</label><input id="advOpen" name="adv_open" placeholder="e.g. 4 roller shutters, 2 dock levelers"></div>
+            <div class="field"><label for="advLoad">Floor loading / use</label><input id="advLoad" name="adv_load" placeholder="e.g. garment factory, 500 kg/m²"></div>
+          </div>
+        </div>
+        <div class="adv-panel" data-panel="construction-management" hidden>
+          <p class="form-note" style="margin-bottom:14px">Construction scope — tick everything you want EPEC to handle.</p>
+          <div class="form-grid">
+            <div class="field full"><label class="consent"><input type="checkbox" name="adv_cm_scope" value="Civil & RCC works"><span>Civil &amp; RCC works</span></label>
+              <label class="consent"><input type="checkbox" name="adv_cm_scope" value="Steel structure erection"><span>Steel structure erection</span></label>
+              <label class="consent"><input type="checkbox" name="adv_cm_scope" value="Architectural & finishing"><span>Architectural &amp; finishing</span></label>
+              <label class="consent"><input type="checkbox" name="adv_cm_scope" value="MEP coordination"><span>MEP coordination</span></label></div>
+            <div class="field"><label for="advSite">Site condition</label><select id="advSite" name="adv_site"><option value="">Select…</option><option>New site (greenfield)</option><option>Existing building (brownfield / expansion)</option><option>Retrofit / repair</option></select></div>
+          </div>
+        </div>
+        <div class="adv-panel" data-panel="design-studio" hidden>
+          <p class="form-note" style="margin-bottom:14px">Design deliverables — tick what you need.</p>
+          <div class="form-grid">
+            <div class="field full"><label class="consent"><input type="checkbox" name="adv_ds_deliv" value="Architectural design"><span>Architectural design</span></label>
+              <label class="consent"><input type="checkbox" name="adv_ds_deliv" value="Structural design & calculations"><span>Structural design &amp; calculations</span></label>
+              <label class="consent"><input type="checkbox" name="adv_ds_deliv" value="Fabrication shop drawings"><span>Fabrication shop drawings</span></label>
+              <label class="consent"><input type="checkbox" name="adv_ds_deliv" value="3D modelling / BIM"><span>3D modelling / BIM</span></label>
+              <label class="consent"><input type="checkbox" name="adv_ds_deliv" value="Approval support"><span>Approval / authority submission support</span></label></div>
+          </div>
+        </div>
+        <div class="adv-panel" data-panel="real-estate" hidden>
+          <div class="form-grid">
+            <div class="field"><label for="advPlot">Plot size</label><input id="advPlot" name="adv_plot" placeholder="e.g. 10 katha / 7,200 sqft"></div>
+            <div class="field"><label for="advPurpose">Purpose</label><select id="advPurpose" name="adv_purpose"><option value="">Select…</option><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Mixed use</option></select></div>
+          </div>
+        </div>
+        <div class="adv-panel" data-panel="trading" hidden>
+          <div class="form-grid">
+            <div class="field full"><label for="advProducts">Products needed</label><textarea id="advProducts" name="adv_products" rows="3" placeholder="e.g. roofing sheets, purlins, fasteners…"></textarea></div>
+            <div class="field"><label for="advQty">Approx. quantity</label><input id="advQty" name="adv_qty" placeholder="e.g. 5,000 sqft of sheeting"></div>
+          </div>
+        </div>
+        <div class="adv-panel" data-panel="other" hidden>
+          <div class="form-grid">
+            <div class="field full"><label for="advGeneric">Tell us about your requirement</label><textarea id="advGeneric" name="adv_generic" rows="4" placeholder="Anything you know so far — size, location, timeline…"></textarea></div>
+          </div>
+        </div>
+      </div>
+      <div class="adv-step" data-astep="4" hidden>
+        <p class="form-note" style="margin-bottom:12px">Please review your brief — this is exactly what our engineers will receive.</p>
+        <div id="advSummary" class="adv-summary"></div>
+        <div class="field full" style="margin-top:14px"><label for="advMsg">Compiled brief</label><textarea id="advMsg" name="message" rows="6" readonly></textarea></div>
+        <div class="field full" style="margin-top:16px"><label>Drawings / documents <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <div class="dropzone" id="advDrop">Drag &amp; drop files here — or click to browse
+          <input id="advFile" name="attachment" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg,.zip" style="display:block;margin:12px auto 0"></div>
+          <div id="advFileList"></div></div>
+        <div class="field full"><label class="consent"><input type="checkbox" required id="advConsent"><span>I agree to be contacted about this enquiry by phone, email or WhatsApp. <span class="req">*</span></span></label></div>
+      </div>
+      <div class="rfq-nav">
+        <button type="button" class="btn btn-outline" id="advBack" hidden>← Back</button>
+        <button type="button" class="btn btn-cta" id="advNext">Continue →</button>
+        <button class="btn btn-cta" type="submit" id="advSubmit" hidden>Submit Guided Request →</button>
+        <a class="btn btn-outline" id="advWhatsapp" href="https://wa.me/8801713009928" target="_blank" rel="noopener">Send via WhatsApp</a>
+      </div>
+      <p class="form-note" id="advDraftNote" style="text-align:center;margin-top:12px">Your draft is saved automatically on this device.</p>
+    </form>
                 @endif
             </div>
 

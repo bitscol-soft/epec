@@ -414,3 +414,159 @@
   }
   show(1);
 })();
+
+/* ---------- RFQ: advanced guided requirements mode ---------- */
+(function () {
+  var adv = document.getElementById("rfqAdvForm");
+  if (!adv) return;
+  var quick = document.getElementById("rfqForm");
+  var bQ = document.getElementById("modeQuick"), bA = document.getElementById("modeAdv");
+  function copyFields(from, to) {
+    if (!from || !to) return;
+    ["name", "company", "email", "phone", "service", "project", "location"].forEach(function (n) {
+      var a = from.querySelector("[name='" + n + "']"), b = to.querySelector("[name='" + n + "']");
+      if (a && b && !b.value && a.value) b.value = a.value;
+    });
+  }
+  function setMode(toAdv) {
+    if (quick) quick.hidden = toAdv;
+    adv.hidden = !toAdv;
+    if (bQ) { bQ.classList.toggle("on", !toAdv); bQ.setAttribute("aria-selected", String(!toAdv)); }
+    if (bA) { bA.classList.toggle("on", toAdv); bA.setAttribute("aria-selected", String(toAdv)); }
+    if (toAdv) copyFields(quick, adv); else copyFields(adv, quick);
+  }
+  if (bQ) bQ.addEventListener("click", function () { setMode(false); });
+  if (bA) bA.addEventListener("click", function () { setMode(true); });
+
+  var steps = adv.querySelectorAll(".adv-step"),
+      bars = document.querySelectorAll("#advProgress span"),
+      label = document.getElementById("advStepLabel"),
+      back = document.getElementById("advBack"), next = document.getElementById("advNext"),
+      submit = document.getElementById("advSubmit"), wa = document.getElementById("advWhatsapp"),
+      svc = document.getElementById("advService");
+  var labels = { 1: "Step 1 of 4 — Your details", 2: "Step 2 of 4 — Project basics", 3: "Step 3 of 4 — Guided requirements", 4: "Step 4 of 4 — Review & confirm" };
+  var cur = 1;
+  function show(n) {
+    cur = n;
+    steps.forEach(function (s) { s.hidden = parseInt(s.getAttribute("data-astep"), 10) !== n; });
+    bars.forEach(function (b, i) { b.classList.toggle("on", i < n); });
+    if (label) label.textContent = labels[n];
+    if (back) back.hidden = n === 1;
+    if (next) next.hidden = n === 4;
+    if (submit) submit.hidden = n !== 4;
+    if (n === 4) compile();
+  }
+  function validStep(n) {
+    var f = steps[n - 1].querySelectorAll("input,select,textarea");
+    for (var i = 0; i < f.length; i++) {
+      var el = f[i];
+      if (el.type === "file" || el.type === "hidden") continue;
+      if (!el.checkValidity()) { el.reportValidity(); el.focus(); return false; }
+    }
+    return true;
+  }
+  if (next) next.addEventListener("click", function () { if (validStep(cur)) show(Math.min(4, cur + 1)); });
+  if (back) back.addEventListener("click", function () { show(Math.max(1, cur - 1)); });
+
+  /* service-conditional panels (value slug in prototype, label match in Laravel) */
+  var panels = adv.querySelectorAll(".adv-panel");
+  function svcText() { return svc && svc.selectedIndex > 0 ? svc.options[svc.selectedIndex].text.toLowerCase() : ""; }
+  function panelOn(k) {
+    var v = svc ? svc.value : "", t = svcText();
+    if (v === "") return k === "steel-building";
+    if (k === v) return true;
+    if (k === "steel-building" && t.indexOf("steel") > -1) return true;
+    if (k === "construction-management" && t.indexOf("construction") > -1) return true;
+    if (k === "design-studio" && t.indexOf("design") > -1) return true;
+    if (k === "real-estate" && t.indexOf("real estate") > -1) return true;
+    if (k === "trading" && t.indexOf("trading") > -1) return true;
+    if (k === "other" && t.indexOf("other") > -1) return true;
+    return false;
+  }
+  function syncPanels() { panels.forEach(function (p) { p.hidden = !panelOn(p.getAttribute("data-panel")); }); }
+  if (svc) svc.addEventListener("change", syncPanels);
+  syncPanels();
+
+  /* live floor-area estimate */
+  var lenEl = document.getElementById("advLen"), widEl = document.getElementById("advWid"),
+      areaEl = document.getElementById("advArea"), sizeEl = document.getElementById("advSize");
+  function calcArea() {
+    var l = parseFloat(lenEl && lenEl.value), w = parseFloat(widEl && widEl.value);
+    if (!areaEl) return;
+    if (l > 0 && w > 0) {
+      var m2 = Math.round(l * w), sf = Math.round(l * w * 10.7639);
+      areaEl.textContent = "\u2248 " + m2.toLocaleString("en-US") + " m\u00b2 \u00b7 " + sf.toLocaleString("en-US") + " sqft";
+      if (sizeEl) sizeEl.value = sf.toLocaleString("en-US") + " sqft (approx. " + l + "m \u00d7 " + w + "m)";
+    } else {
+      areaEl.textContent = "Enter length & width to see the approximate floor area.";
+      if (sizeEl) sizeEl.value = "";
+    }
+  }
+  if (lenEl) lenEl.addEventListener("input", calcArea);
+  if (widEl) widEl.addEventListener("input", calcArea);
+
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+  function selText(id) { var e = document.getElementById(id); return e && e.selectedIndex > 0 ? e.options[e.selectedIndex].text : ""; }
+  function checks(name) { var out = []; adv.querySelectorAll("input[name='" + name + "']:checked").forEach(function (c) { out.push(c.value); }); return out.join(", "); }
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function compile() {
+    var lines = ["Guided quotation request (advanced form)"], rows = [];
+    function add(lbl, v) { if (v) { lines.push(lbl + ": " + v); rows.push([lbl, v]); } }
+    add("Service", selText("advService") || val("advService"));
+    add("Project", val("advProject")); add("Location", val("advLoc"));
+    add("Timeline", selText("advTimeline")); add("Project stage", selText("advStage"));
+    if (panelOn("steel-building")) {
+      add("Building type", selText("advBType"));
+      add("Dimensions (L \u00d7 W)", val("advLen") && val("advWid") ? val("advLen") + "m \u00d7 " + val("advWid") + "m" : "");
+      add("Eave height", val("advHeight") ? val("advHeight") + "m" : "");
+      add("Approx. floor area", areaEl && areaEl.textContent.indexOf("\u2248") === 0 ? areaEl.textContent : "");
+      add("Wall cladding", selText("advCladding")); add("Roof", selText("advRoof"));
+      add("Insulation", selText("advInsulation")); add("Mezzanine", selText("advMezz"));
+      add("Crane", selText("advCrane")); add("Openings", val("advOpen")); add("Floor loading", val("advLoad"));
+    }
+    if (panelOn("construction-management")) { add("Scope", checks("adv_cm_scope")); add("Site condition", selText("advSite")); }
+    if (panelOn("design-studio")) add("Deliverables", checks("adv_ds_deliv"));
+    if (panelOn("real-estate")) { add("Plot size", val("advPlot")); add("Purpose", selText("advPurpose")); }
+    if (panelOn("trading")) { add("Products needed", val("advProducts")); add("Quantity", val("advQty")); }
+    if (panelOn("other")) add("Requirement", val("advGeneric"));
+    var msg = document.getElementById("advMsg");
+    if (msg) msg.value = lines.join("\n");
+    var sum = document.getElementById("advSummary");
+    if (sum) sum.innerHTML = rows.length ? rows.map(function (r) { return "<div class='sum-row'><span>" + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("") : "<p class='form-note'>No details filled yet \u2014 go back and add a few.</p>";
+    return lines.join("\n");
+  }
+  if (wa) wa.addEventListener("click", function () { wa.href = "https://wa.me/8801713009928?text=" + encodeURIComponent("Hello EPEC, guided quotation request:\n" + compile()); });
+  adv.addEventListener("submit", function () { compile(); });
+
+  /* drag & drop */
+  var drop = document.getElementById("advDrop"), file = document.getElementById("advFile"), flist = document.getElementById("advFileList");
+  if (drop && file) {
+    drop.addEventListener("click", function (e) { if (e.target !== file) file.click(); });
+    ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("drag"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("drag"); }); });
+    drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files) { file.files = e.dataTransfer.files; file.dispatchEvent(new Event("change", { bubbles: true })); } });
+  }
+  if (file && flist) file.addEventListener("change", function () { flist.innerHTML = Array.prototype.map.call(file.files, function (f) { return "<span class='ffile'>\ud83d\udcce " + f.name + "</span>"; }).join(""); });
+
+  /* draft autosave */
+  try {
+    var saved = JSON.parse(localStorage.getItem("epec-rfq-adv-draft") || "null");
+    if (saved) {
+      adv.querySelectorAll("[name]").forEach(function (el) { if (saved[el.name] !== undefined && el.type !== "file" && el.type !== "checkbox") el.value = saved[el.name]; });
+      var dn = document.getElementById("advDraftNote");
+      if (dn) dn.textContent = "Draft restored from this device.";
+      calcArea(); syncPanels();
+    }
+  } catch (e) {}
+  adv.addEventListener("input", function () {
+    var d = {};
+    adv.querySelectorAll("[name]").forEach(function (el) { if (el.type !== "file") d[el.name] = el.value; });
+    try { localStorage.setItem("epec-rfq-adv-draft", JSON.stringify(d)); } catch (e) {}
+    var dn = document.getElementById("advDraftNote");
+    if (dn) dn.textContent = "Draft saved on this device \u2713";
+    calcArea();
+  });
+
+  show(1);
+})();
+
