@@ -962,3 +962,24 @@ html[data-theme="dark"] .adv-summary{background:rgba(255,255,255,.04)}
 .proj-more-cta{text-align:center;margin-top:44px}
 .proj-more-cta p{color:var(--muted);margin-bottom:18px}
 .proj-more-cta .inline-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---- v8: search popover under the search button ---- */
+.site-search{position:absolute;top:calc(100% + 10px);right:16px;left:auto;width:min(460px,calc(100vw - 32px));z-index:130;background:transparent;border:0;padding:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.search-panel{background:var(--glass-bg-strong);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--glass-edge);border-radius:16px;box-shadow:0 24px 60px rgba(4,16,30,.28);padding:16px}
+.site-search:not([hidden]) .search-panel{animation:searchIn .18s ease both}
+@keyframes searchIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.search-box{position:relative;display:flex;align-items:center}
+.search-ico{position:absolute;left:12px;display:grid;place-items:center;color:var(--muted);pointer-events:none}
+.search-ico svg{width:18px;height:18px}
+.search-box input{flex:1;padding:12px 42px 12px 40px;border-radius:12px}
+.search-close{position:absolute;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;display:grid;place-items:center}
+.search-close:hover{background:rgba(25,102,178,.10);color:var(--navy)}
+.search-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.search-chip{border:1px solid var(--glass-edge);background:rgba(255,255,255,.35);color:var(--steel);font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 11px;cursor:pointer;text-decoration:none}
+html[data-theme="dark"] .search-chip{background:rgba(255,255,255,.05)}
+.search-chip:hover{border-color:var(--steel);background:rgba(25,102,178,.10)}
+.search-results{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:300px;overflow:auto}
+.search-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;text-decoration:none}
+.search-item:hover{background:rgba(25,102,178,.08);border-color:var(--glass-edge)}
+.search-hint{margin-top:10px;font-size:12px}
+@media(max-width:640px){.site-search{right:12px;left:12px;width:auto}}

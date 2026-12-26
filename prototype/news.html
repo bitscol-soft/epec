@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body>
 <div class="topbar">
@@ -100,6 +100,23 @@
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
+    <div class="site-search" id="siteSearch" hidden>
+      <div class="search-panel" role="search" aria-label="Site search">
+        <div class="search-box">
+          <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+          <input type="search" id="siteSearchInput" placeholder="Search projects, services, pages…" aria-label="Site search">
+          <button type="button" class="search-close" id="siteSearchClose" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-chips"><span>Popular:</span>
+          <button type="button" class="search-chip" data-q="Mirsharai">Mirsharai</button>
+          <button type="button" class="search-chip" data-q="steel building">Steel building</button>
+          <button type="button" class="search-chip" data-q="quotation">Quotation</button>
+          <button type="button" class="search-chip" data-q="AK Khan">AK Khan</button>
+        </div>
+        <div class="search-results" id="siteSearchResults"></div>
+        <p class="search-hint">Press Esc to close</p>
+      </div>
+    </div>
 </header>
 
 <!-- ══════════ MOBILE DRAWER (≤1150px) ══════════ -->
@@ -278,7 +295,7 @@
   sync();
 })();
 </script>
-<script src="assets/app.js?v=14"></script>
-<script src="assets/inner.js?v=14"></script>
+<script src="assets/app.js?v=15"></script>
+<script src="assets/inner.js?v=15"></script>
 </body>
 </html>

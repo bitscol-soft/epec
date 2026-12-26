@@ -570,3 +570,14 @@
   show(1);
 })();
 
+
+/* search popover toggle (Laravel) */
+(function () {
+  var sBtn = document.getElementById("searchBtn"), panel = document.getElementById("siteSearch"),
+      input = document.getElementById("siteSearchInput"), closeBtn = document.getElementById("siteSearchClose");
+  if (!sBtn || !panel) return;
+  sBtn.addEventListener("click", function () { panel.hidden = !panel.hidden; if (!panel.hidden && input) input.focus(); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { panel.hidden = true; sBtn.focus(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) panel.hidden = true; });
+  document.addEventListener("click", function (e) { if (panel.hidden) return; if (!panel.contains(e.target) && !sBtn.contains(e.target)) panel.hidden = true; });
+})();

@@ -257,3 +257,13 @@
     });
   }
 })();
+
+/* search: popular chips + outside click */
+(function () {
+  var panel = document.getElementById("siteSearch"), input = document.getElementById("siteSearchInput"), sBtn = document.getElementById("searchBtn");
+  if (!panel || !input) return;
+  document.querySelectorAll(".search-chip[data-q]").forEach(function (ch) {
+    ch.addEventListener("click", function () { input.value = ch.getAttribute("data-q"); input.dispatchEvent(new Event("input", { bubbles: true })); input.focus(); });
+  });
+  document.addEventListener("click", function (e) { if (panel.hidden) return; if (!panel.contains(e.target) && sBtn && !sBtn.contains(e.target)) panel.hidden = true; });
+})();

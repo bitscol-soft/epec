@@ -123,7 +123,7 @@
                 <li><a class="nav-link {{ request()->routeIs('contact.index') ? 'active' : '' }}" href="{{ route('contact.index') }}">Contact</a></li>
             </ul>
         </nav>
-        <a class="theme-toggle" href="{{ route('search') }}" aria-label="Search the site" title="Search">⌕</a>
+        <button class="theme-toggle" id="searchBtn" type="button" aria-label="Search the site" title="Search">⌕</button>
     <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Toggle dark / light theme">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 119.5 3.5a7 7 0 0011 11z"/></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -133,6 +133,22 @@
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
+    </div>
+    <div class="site-search" id="siteSearch" hidden>
+        <div class="search-panel" role="search" aria-label="Site search">
+            <form method="GET" action="{{ route('search') }}" class="search-box">
+                <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+                <input type="search" id="siteSearchInput" name="q" placeholder="Search projects, services, pages…" aria-label="Site search">
+                <button type="button" class="search-close" id="siteSearchClose" aria-label="Close search">✕</button>
+            </form>
+            <div class="search-chips"><span>Popular:</span>
+                <a class="search-chip" href="{{ route('search', ['q' => 'Mirsharai']) }}">Mirsharai</a>
+                <a class="search-chip" href="{{ route('search', ['q' => 'steel building']) }}">Steel building</a>
+                <a class="search-chip" href="{{ route('search', ['q' => 'quotation']) }}">Quotation</a>
+                <a class="search-chip" href="{{ route('search', ['q' => 'AK Khan']) }}">AK Khan</a>
+            </div>
+            <p class="search-hint">Press Enter to search the full index · Esc to close</p>
+        </div>
     </div>
 </header>
 
