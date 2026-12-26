@@ -214,12 +214,12 @@ detail_body = hero(
         <a class="g-item" href="{UPL}638f029539cfa.jpg" target="_blank" rel="noopener"><img src="{UPL}638f029539cfa.jpg" alt="Erection progress"><span class="g-cap">Erection progress</span></a>
       </div>
       <h2 class="title" style="font-size:28px;margin:30px 0 16px">Project <span class="hl">Video</span></h2>
-      <button type="button" class="v-card" data-full="{UPL}638f06af38c21.jpg" data-caption="AK Khan Power Plant — project video">
+      <button type="button" class="v-card" data-full="{UPL}638f06af38c21.jpg" data-caption="AK Khan Power Plant — project video" data-video="aqz-KE-bpKQ">
         <img src="{UPL}638f06af38c21.jpg" alt="Project video thumbnail"><span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
         <span class="v-meta"><b>Project Video</b><span>Embedded from project media in build</span></span>
       </button>
     </div>
-    <div class="map-frame" style="margin-top:34px;min-height:280px"><iframe title="Project location map — Chittagong" loading="lazy" src="https://www.google.com/maps?q=Chittagong%2C%20Bangladesh&output=embed"></iframe></div>
+    <div class="map-frame" style="margin-top:34px"><div class="map-facade" data-map-src="https://www.google.com/maps?q=Chittagong%2C%20Bangladesh&output=embed"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Project location — Chittagong</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
     <div class="prevnext">
       <a class="btn btn-outline btn-sm" href="projects.html">← All Projects</a>
       <a class="btn btn-outline btn-sm" href="project-detail.html">Next Project →</a>
@@ -287,7 +287,7 @@ photo_items = "".join(
     f'<button type="button" class="g-item {w}" data-project="{pr}" data-caption="{cap}" data-full="{UPL}{img}"><img src="{UPL}{img}" alt="{cap}" loading="lazy"><span class="g-cap">{cap}</span></button>'
     for img, pr, cap, w in PHOTOS)
 video_items = "".join(
-    f'<button type="button" class="v-card" data-full="{UPL}{img}" data-caption="{cap}"><img src="{UPL}{img}" alt="{cap} video" loading="lazy"><span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-meta"><b>{cap}</b><span>Project video · embed in build</span></span></button>'
+    f'<button type="button" class="v-card" data-full="{UPL}{img}" data-caption="{cap}" data-video="aqz-KE-bpKQ"><img src="{UPL}{img}" alt="{cap} video" loading="lazy"><span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-meta"><b>{cap}</b><span>Project video · tap to play</span></span></button>'
     for img, cap in [("638f06af38c21.jpg","AK Khan Power Plant"),("638f3672ddefb.jpg","Avesta Aluminium erection"),("638f0e217b6d9.jpg","Bangladesh Auto Industries")])
 LIGHTBOX = """
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
@@ -430,7 +430,7 @@ contact_body = hero(
     {office(ICO_F, "Factory 2", "Rabna Bypass, Shibpur, Tangail Sadar, Tangail-1900", "info@progatisteel.com", "+880 1958-123589", "Shibpur+Tangail")}
   </div>
   <div class="form-layout">
-    <div class="map-frame"><iframe title="EPEC head office map — Uttara, Dhaka" loading="lazy" src="https://www.google.com/maps?q=Uttara%20Sector%204%2C%20Dhaka%2C%20Bangladesh&output=embed"></iframe></div>
+    <div class="map-frame"><div class="map-facade" data-map-src="https://www.google.com/maps?q=Uttara%20Sector%204%2C%20Dhaka%2C%20Bangladesh&output=embed"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Head Office — Uttara, Dhaka</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
     <div class="form-card">
       <h3 style="font-family:var(--font-display);color:var(--navy);text-transform:uppercase;font-size:19px;margin-bottom:6px" class="form-h">Send us a message</h3>
       <p style="font-size:14px;margin-bottom:20px">We reply within 1 working day.</p>
@@ -859,7 +859,7 @@ def svc_cta(slug):
       <div class="side-actions"><a class="btn btn-cta" href="get-quotation.html?service={slug}">Get a Quotation →</a></div>
     </div>"""
 
-def svc_page(filename, label, h1, lead, img, alt, intro, included, steps, work):
+def svc_page(filename, label, h1, lead, img, alt, intro, included, steps, work, extra=""):
     slug = next(s for f, _, s in SVC_LINKS if f == filename)
     inc = "".join(f"<li>{CHECK}{i}</li>" for i in included)
     steps_html = "".join(
@@ -878,6 +878,7 @@ def svc_page(filename, label, h1, lead, img, alt, intro, included, steps, work):
     <ul>{inc}</ul>
     <h2>Our process</h2>
     {steps_html}
+    {extra}
     <h2>Recent work</h2>
     <div class="g-grid">{work_html}</div>
     <p style="font-size:12.5px;color:var(--muted);margin-top:18px">Service copy and photos are managed in the CMS (Services module) and migrated from the current database in the build phase.</p>
@@ -888,6 +889,8 @@ def svc_page(filename, label, h1, lead, img, alt, intro, included, steps, work):
   </div>
 </div></div></section>
 {CTA}"""
+
+EST_HTML = '<div class="estimator" id="estimator">\n      <h3>Steel Building Cost Estimator</h3>\n      <p class="form-note" style="margin-bottom:16px">Instant indicative budget for a steel building in Bangladesh — adjust the inputs and we will price it exactly from your drawings.</p>\n      <form id="estForm">\n        <div class="form-grid">\n          <div class="field"><label for="estArea">Building size (sqft)</label><input id="estArea" type="number" min="1000" step="1000" value="60000"></div>\n          <div class="field"><label for="estType">Building use</label><select id="estType"><option value="warehouse">Warehouse (PEB)</option><option value="factory">Industrial factory</option><option value="commercial">Commercial complex</option><option value="cold">Cold storage</option></select></div>\n          <div class="field"><label for="estHeight">Eave height</label><select id="estHeight"><option value="lt6">Up to 6 m</option><option value="6-9" selected>6–9 m</option><option value="9-12">9–12 m</option><option value="12+">Over 12 m</option></select></div>\n          <div class="field"><label for="estCladding">Wall cladding</label><select id="estCladding"><option value="metal" selected>Metal sheet</option><option value="sandwich">Sandwich panel</option><option value="rcc">RCC / brick wall</option></select></div>\n        </div>\n      </form>\n      <p style="margin-top:18px">Indicative range<br><span class="est-out" id="estOut">৳ –</span><br><span class="form-note" id="estOutSub">Enter your building size to see an indicative range.</span></p>\n      <a class="btn btn-cta" id="estQuoteBtn" href="get-quotation.html?service=steel-building" style="margin-top:16px">Get Exact Quotation →</a>\n      <p class="est-note">Indicative only, for budgeting. Your final price depends on the structural design, steel tonnage, foundations, location and current steel rates \\u2014 our engineers confirm it from your drawing or BOQ within 1 working day.</p>\n    </div>\n'
 
 svc_steel_body = svc_page(
     "service-steel-building.html", "EPEC Steel Building",
@@ -905,7 +908,7 @@ svc_steel_body = svc_page(
      ("Delivery &amp; Maintenance", "Documented handover, then ongoing maintenance support — the reason clients return.")],
     [("638f06af38c21.jpg", "AK Khan Power Plant · 15,000 sqft"),
      ("638f0e217b6d9.jpg", "Bangladesh Auto Industries · 323,000 sqft"),
-     ("638f3984434f8.jpg", "Aramit Thai Aluminium · 300,000 sqft")])
+     ("638f3984434f8.jpg", "Aramit Thai Aluminium · 300,000 sqft")], extra=EST_HTML)
 
 svc_cm_body = svc_page(
     "service-construction-management.html", "Construction Management",
@@ -1097,11 +1100,13 @@ HEAD = """<!DOCTYPE html>
 <title>{title} | EPEC — Steel Building & Construction, Bangladesh</title>
 <meta name="description" content="{desc}">
 <meta name="color-scheme" content="light dark">
+<meta name="analytics-id" content="">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"EPEC","legalName":"Environmental Protection Engineering & Consultants Ltd","url":"https://epec.com.bd/","email":"info@epec.com.bd","telephone":"+880-1713-009928","address":{{"@type":"PostalAddress","addressLocality":"Uttara, Dhaka","addressCountry":"BD"}}}}</script>
 {init}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=15">
+<link rel="stylesheet" href="assets/style.css?v=16">
 </head>
 <body>
 """
@@ -1110,7 +1115,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=15"></script>\n<script src="assets/inner.js?v=15"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=16"></script>\n<script src="assets/inner.js?v=16"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

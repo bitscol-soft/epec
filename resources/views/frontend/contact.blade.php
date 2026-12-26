@@ -41,9 +41,9 @@
 
         <div class="form-layout">
             @if(optional($locationMap)->value)
-                <div class="map-frame"><iframe title="EPEC head office map" loading="lazy" src="{{ $locationMap->value }}"></iframe></div>
+                <div class="map-frame"><div class="map-facade" data-map-src="{{ $locationMap->value }}"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Head Office</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
             @else
-                <div class="map-frame"><iframe title="EPEC head office map — Uttara, Dhaka" loading="lazy" src="https://www.google.com/maps?q=Uttara%20Sector%204%2C%20Dhaka%2C%20Bangladesh&output=embed"></iframe></div>
+                <div class="map-frame"><div class="map-facade" data-map-src="https://www.google.com/maps?q=Uttara%20Sector%204%2C%20Dhaka%2C%20Bangladesh&output=embed"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Head Office — Uttara, Dhaka</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
             @endif
 
             <div class="form-card">

@@ -267,3 +267,45 @@
   });
   document.addEventListener("click", function (e) { if (panel.hidden) return; if (!panel.contains(e.target) && sBtn && !sBtn.contains(e.target)) panel.hidden = true; });
 })();
+
+/* ---------- WhatsApp quick menu ---------- */
+(function () {
+  var m = document.getElementById("waMenu"), b = document.getElementById("waMenuBtn"), p = document.getElementById("waMenuPanel");
+  if (!m || !b || !p) return;
+  b.addEventListener("click", function (e) { e.stopPropagation(); p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden)); });
+  document.addEventListener("click", function (e) { if (!p.hidden && !m.contains(e.target)) { p.hidden = true; b.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) p.hidden = true; });
+})();
+
+/* ---------- analytics: dataLayer + optional GA4 (meta analytics-id) ---------- */
+window.trackEvent = window.trackEvent || function (name, params) {
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: name }, params || {}));
+    if (window.gtag) window.gtag("event", name, params || {});
+  } catch (e) {}
+};
+(function () {
+  var meta = document.querySelector('meta[name="analytics-id"]');
+  var id = meta && meta.content ? meta.content.trim() : "";
+  if (id) {
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date()); window.gtag("config", id);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null; if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("wa.me") > -1) trackEvent("whatsapp_click", { label: (a.textContent || "").trim().slice(0, 60) });
+    else if (href.indexOf(".pdf") > -1) trackEvent("brochure_download", { label: href.split("/").pop() });
+    else if (href.indexOf("tel:") === 0) trackEvent("phone_click", { label: href });
+  });
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f || !f.id) return;
+    if (f.id === "rfqForm") trackEvent("rfq_submit", { type: "quick" });
+    if (f.id === "rfqAdvForm") trackEvent("rfq_submit", { type: "guided" });
+  });
+})();

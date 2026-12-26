@@ -384,3 +384,62 @@
     </div>
 </section>
 @endsection
+
+@push('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a pre-engineered steel building cost per sq ft?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no honest single rate — cost depends on span, height, cladding, crane loads, foundations and location. Send your drawing or BOQ through Get a Quotation and our engineers will respond with itemised pricing within 1 working day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does fabrication and erection take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Timelines depend on size, design complexity and site access. Because fabrication runs in parallel with civil works at our Tangail factories, overall programmes are typically much shorter than conventional construction — your agreed programme is fixed before fabrication begins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PEB steel vs conventional RCC — which is right for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pre-engineered steel wins on speed, clear spans, future expansion and factory-controlled quality. Conventional construction can suit small or highly customised structures. We review both honestly during your consultation and recommend what fits your project."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What information do you need to give a quotation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A plan or sketch with dimensions, the project location, intended use and your timeline is enough to start. Attach drawings or a BOQ on the quotation page — files are kept confidential and used only to prepare your price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which areas of Bangladesh do you serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nationwide. Our head office is in Uttara, Dhaka, with two factories in Tangail handling fabrication and nationwide transportation and erection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you support the building after handover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every project closes with documented handover, and our maintenance support stays a phone call away — which is why most of our work comes from returning clients."
+      }
+    }
+  ]
+}
+</script>
+@endpush

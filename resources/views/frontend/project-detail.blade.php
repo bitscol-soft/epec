@@ -109,9 +109,7 @@
                 </div>
 
                 @if($project->location_map)
-                    <div class="map-frame" style="margin-top:34px;min-height:280px">
-                        <iframe title="Project location map" loading="lazy" src="{{ $project->location_map }}"></iframe>
-                    </div>
+                    <div class="map-frame" style="margin-top:34px"><div class="map-facade" data-map-src="{{ $project->location_map }}"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Project location</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
                 @endif
 
                 <div class="prevnext">

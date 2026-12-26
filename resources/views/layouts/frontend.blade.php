@@ -9,6 +9,8 @@
         (function(){try{var t=localStorage.getItem("epec-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
     </script>
     @stack('seo')
+    <meta name="analytics-id" content="{{ env('GA_MEASUREMENT_ID', '') }}">
+    @stack('schema')
     @php
         $faviconRow = \App\Models\Setting::where('option', 'favicon')->first()
             ?? \App\Models\Setting::where('option', 'header-logo')->first();
@@ -18,6 +20,8 @@
         $phoneRow = \App\Models\Setting::where('option', 'phone-1')->first();
         $callNumber = optional($phoneRow)->value ?: '';
     @endphp
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EPEC","legalName":"Environmental Protection Engineering & Consultants Ltd","url":"{{ url("/") }}","email":"info@epec.com.bd","telephone":"{{ $callNumber ?: '+880-1713-009928' }}","address":{"@type":"PostalAddress","addressLocality":"Uttara, Dhaka","addressCountry":"BD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EPEC — Steel Building & Construction, Bangladesh","url":"{{ url("/") }}","publisher":{"@type":"Organization","name":"EPEC"}}</script>
     <link rel="icon" href="{{ asset($faviconPath) }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

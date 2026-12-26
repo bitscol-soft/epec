@@ -307,6 +307,8 @@
     }
     function renderLb() {
       var it = lbList[lbIdx]; if (!it) return;
+      var vf = lb.querySelector(".video-frame"); if (vf) { vf.innerHTML = ""; vf.style.display = "none"; }
+      lbImg.style.display = "";
       lbImg.src = it.dataset.full || it.querySelector("img").src;
       lbCap.textContent = it.dataset.caption || "";
       lbCount.textContent = (lbIdx + 1) + " / " + lbList.length;
@@ -323,11 +325,21 @@
       if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
       if (e.key === "ArrowRight") document.getElementById("lbNext").click();
     });
-    /* video cards reuse lightbox shell with caption note */
+    /* video cards: play embedded video in lightbox (facade) */
     document.querySelectorAll(".v-card").forEach(function (vc) {
       vc.addEventListener("click", function () {
-        lbImg.src = vc.dataset.full || vc.querySelector("img").src;
-        lbCap.textContent = (vc.dataset.caption || "") + " — video footage to be embedded from project media in build.";
+        var vid = vc.dataset.video;
+        var frame = lb.querySelector(".video-frame");
+        if (vid) {
+          if (!frame) { frame = document.createElement("div"); frame.className = "video-frame"; lbImg.parentNode.insertBefore(frame, lbImg.nextSibling); }
+          frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" title="Project video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+          frame.style.display = "block"; lbImg.style.display = "none";
+          lbCap.textContent = vc.dataset.caption || "Project video";
+        } else {
+          if (frame) { frame.innerHTML = ""; frame.style.display = "none"; }
+          lbImg.style.display = ""; lbImg.src = vc.dataset.full || vc.querySelector("img").src;
+          lbCap.textContent = vc.dataset.caption || "";
+        }
         lbCount.textContent = "Video";
         lb.classList.add("open"); document.body.style.overflow = "hidden";
       });
@@ -581,3 +593,96 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) panel.hidden = true; });
   document.addEventListener("click", function (e) { if (panel.hidden) return; if (!panel.contains(e.target) && !sBtn.contains(e.target)) panel.hidden = true; });
 })();
+
+/* ---------- WhatsApp quick menu ---------- */
+(function () {
+  var m = document.getElementById("waMenu"), b = document.getElementById("waMenuBtn"), p = document.getElementById("waMenuPanel");
+  if (!m || !b || !p) return;
+  b.addEventListener("click", function (e) { e.stopPropagation(); p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden)); });
+  document.addEventListener("click", function (e) { if (!p.hidden && !m.contains(e.target)) { p.hidden = true; b.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) p.hidden = true; });
+})();
+
+/* ---------- analytics: dataLayer + optional GA4 (meta analytics-id) ---------- */
+window.trackEvent = window.trackEvent || function (name, params) {
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: name }, params || {}));
+    if (window.gtag) window.gtag("event", name, params || {});
+  } catch (e) {}
+};
+(function () {
+  var meta = document.querySelector('meta[name="analytics-id"]');
+  var id = meta && meta.content ? meta.content.trim() : "";
+  if (id) {
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date()); window.gtag("config", id);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null; if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("wa.me") > -1) trackEvent("whatsapp_click", { label: (a.textContent || "").trim().slice(0, 60) });
+    else if (href.indexOf(".pdf") > -1) trackEvent("brochure_download", { label: href.split("/").pop() });
+    else if (href.indexOf("tel:") === 0) trackEvent("phone_click", { label: href });
+  });
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f || !f.id) return;
+    if (f.id === "rfqForm") trackEvent("rfq_submit", { type: "quick" });
+    if (f.id === "rfqAdvForm") trackEvent("rfq_submit", { type: "guided" });
+  });
+})();
+
+/* ---------- cost estimator (steel building) ---------- */
+(function () {
+  var f = document.getElementById("estForm"); if (!f) return;
+  function v(id) { var e = document.getElementById(id); return e ? e.value : ""; }
+  function calc() {
+    var area = parseFloat(v("estArea")) || 0;
+    var bases = { warehouse: 3200, factory: 3800, commercial: 4500, cold: 5200 };
+    var base = bases[v("estType")] || 3200, mult = 1;
+    if (v("estHeight") === "9-12") mult *= 1.08;
+    if (v("estHeight") === "12+") mult *= 1.16;
+    if (v("estCladding") === "sandwich") mult *= 1.12;
+    if (v("estCladding") === "rcc") mult *= 0.95;
+    var rate = Math.round(base * mult / 10) * 10;
+    var lo = Math.round(area * rate * 0.85), hi = Math.round(area * rate * 1.15);
+    var fmt = function (n) { return "\u09f3" + n.toLocaleString("en-US"); };
+    var out = document.getElementById("estOut"), sub = document.getElementById("estOutSub");
+    if (out) out.textContent = area > 0 ? fmt(lo) + " \u2013 " + fmt(hi) : "\u09f3 \u2013";
+    if (sub) sub.textContent = area > 0 ? ("Approx. " + rate.toLocaleString("en-US") + " BDT/sqft \u00b7 " + area.toLocaleString("en-US") + " sqft") : "Enter your building size to see an indicative range.";
+    return { area: area, rate: rate, lo: lo, hi: hi };
+  }
+  f.addEventListener("input", calc); calc();
+  var btn = document.getElementById("estQuoteBtn");
+  if (btn) btn.addEventListener("click", function () {
+    var r = calc();
+    var t = "Cost estimator: " + v("estType") + " building, " + r.area.toLocaleString("en-US") + " sqft, height " + v("estHeight") + ", cladding " + v("estCladding") + " \u2014 indicative range BDT " + r.lo.toLocaleString("en-US") + " to " + r.hi.toLocaleString("en-US") + " (" + r.rate.toLocaleString("en-US") + " BDT/sqft). Please price accurately.";
+    try { localStorage.setItem("epec-estimator", t); } catch (e) {}
+    if (window.trackEvent) trackEvent("estimator_quote_click", {});
+  });
+})();
+
+/* ---------- RFQ: prefill from estimator ---------- */
+(function () {
+  try {
+    var t = localStorage.getItem("epec-estimator"); if (!t) return;
+    var m = document.getElementById("rfqMsg");
+    if (m && !m.value) { m.value = t; var n = document.getElementById("draftNote"); if (n) n.textContent = "Estimator result added \u2014 adjust or add details, then continue."; }
+  } catch (e) {}
+})();
+
+/* ---------- lazy map facades ---------- */
+document.querySelectorAll(".map-facade").forEach(function (fc) {
+  var b = fc.querySelector("button"); if (!b) return;
+  b.addEventListener("click", function () {
+    var ifr = document.createElement("iframe");
+    ifr.src = fc.getAttribute("data-map-src"); ifr.loading = "lazy"; ifr.title = "Map";
+    ifr.setAttribute("allowfullscreen", "");
+    fc.innerHTML = ""; fc.style.padding = "0"; fc.appendChild(ifr);
+    if (window.trackEvent) trackEvent("map_load", {});
+  });
+});
