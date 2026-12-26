@@ -25,7 +25,7 @@ Notes / confirm with client:
 
 ## Videos
 
-**None.** Media library `media_type=video` is empty; no YouTube/Vimeo/mp4 embeds found in page content scans. Their Facebook page is facebook.com/epecsteelbuilding — videos may live there (not scrapeable). Action: upload real EPEC project videos to YouTube and swap the demo ID (`aqz-KE-bpKQ`) in the gallery/lightbox.
+**None.** Media library `media_type=video` is empty; no YouTube/Vimeo/mp4 embeds found in page content scans. Their Facebook page is facebook.com/epecsteelbuilding — videos may live there (not scrapeable). Action: upload real EPEC project videos to YouTube and swap the demo ID (`DGSd37-FK5E`) in the gallery/lightbox.
 
 ## Other media worth migrating (Phase 0)
 

@@ -69,6 +69,10 @@
 <a href="{{ route('service.show', 'real-estate') }}">EPEC Real Estate Ltd</a>
 <a href="{{ route('service.show', 'design-studio') }}">EPEC Design Studio</a>
 <a href="{{ route('service.show', 'trading') }}">Trading & E-Commerce</a>
+<a href="{{ route('service.show', 'fabricated-steel-supply') }}">Fabricated Steel Supply</a>
+<a href="{{ route('service.show', 'construction-components-export') }}">Construction Components Export</a>
+<a href="{{ route('service.show', 'project-site-coordination') }}">Project & Site Coordination</a>
+<a href="{{ route('service.show', 'industrial-steel-solutions') }}">Industrial Steel Solutions</a>
                             <a href="{{ route('home') }}#services">All Services</a>
                     </div>
                 </li>
@@ -182,7 +186,7 @@
         <div class="m-acc">
             <button class="m-acc-head" type="button" aria-expanded="false">Services <span class="m-chev">▾</span></button>
             <div class="m-acc-body"><div class="m-acc-inner">
-                <a class="m-sub-link" href="{{ route('service.show', 'steel-building') }}">EPEC Steel Building</a><a class="m-sub-link" href="{{ route('service.show', 'construction-management') }}">Construction Management</a><a class="m-sub-link" href="{{ route('service.show', 'real-estate') }}">EPEC Real Estate Ltd</a><a class="m-sub-link" href="{{ route('service.show', 'design-studio') }}">EPEC Design Studio</a><a class="m-sub-link" href="{{ route('service.show', 'trading') }}">Trading & E-Commerce</a>
+                <a class="m-sub-link" href="{{ route('service.show', 'steel-building') }}">EPEC Steel Building</a><a class="m-sub-link" href="{{ route('service.show', 'construction-management') }}">Construction Management</a><a class="m-sub-link" href="{{ route('service.show', 'real-estate') }}">EPEC Real Estate Ltd</a><a class="m-sub-link" href="{{ route('service.show', 'design-studio') }}">EPEC Design Studio</a><a class="m-sub-link" href="{{ route('service.show', 'trading') }}">Trading & E-Commerce</a><a class="m-sub-link" href="{{ route('service.show', 'fabricated-steel-supply') }}">Fabricated Steel Supply</a><a class="m-sub-link" href="{{ route('service.show', 'construction-components-export') }}">Construction Components Export</a><a class="m-sub-link" href="{{ route('service.show', 'project-site-coordination') }}">Project & Site Coordination</a><a class="m-sub-link" href="{{ route('service.show', 'industrial-steel-solutions') }}">Industrial Steel Solutions</a>
             </div></div>
         </div>
         <div class="m-acc">

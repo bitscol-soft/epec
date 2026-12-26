@@ -24,7 +24,7 @@
     <div class="wrap">
         <div class="doc-layout">
             <div class="doc-body">
-                <div class="d-main-img" style="margin-bottom:28px"><img src="{{ asset($image) }}" alt="{{ $alt }}" loading="lazy"></div>
+                <div class="d-main-img" style="margin-bottom:28px"><img src="{{ str_starts_with($image, 'http') ? $image : asset($image) }}" alt="{{ $alt }}" loading="lazy"></div>
                 @if(!empty($introHtml))
                     <p>{!! $introHtml !!}</p>
                 @else

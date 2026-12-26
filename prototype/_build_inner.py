@@ -214,7 +214,7 @@ detail_body = hero(
         <a class="g-item" href="{UPL}638f029539cfa.jpg" target="_blank" rel="noopener"><img src="{UPL}638f029539cfa.jpg" alt="Erection progress"><span class="g-cap">Erection progress</span></a>
       </div>
       <h2 class="title" style="font-size:28px;margin:30px 0 16px">Project <span class="hl">Video</span></h2>
-      <button type="button" class="v-card" data-full="{UPL}638f06af38c21.jpg" data-caption="AK Khan Power Plant — project video" data-video="aqz-KE-bpKQ">
+      <button type="button" class="v-card" data-full="{UPL}638f06af38c21.jpg" data-caption="AK Khan Power Plant — project video" data-video="DGSd37-FK5E">
         <img src="{UPL}638f06af38c21.jpg" alt="Project video thumbnail"><span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
         <span class="v-meta"><b>Project Video</b><span>Embedded from project media in build</span></span>
       </button>
@@ -292,7 +292,7 @@ photo_items = "".join(
     f'<button type="button" class="g-item {w}" data-project="{pr}" data-caption="{cap}" data-full="{UPL}{img}"><img src="{UPL}{img}" alt="{cap}" loading="lazy"><span class="g-cap">{cap}</span></button>'
     for img, pr, cap, w in PHOTOS)
 video_items = "".join(
-    f'<button type="button" class="v-card" data-full="{UPL}{img}" data-caption="{cap}" data-video="aqz-KE-bpKQ"><img src="{UPL}{img}" alt="{cap} video" loading="lazy"><span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-meta"><b>{cap}</b><span>Project video · tap to play</span></span></button>'
+    f'<button type="button" class="v-card" data-full="{UPL}{img}" data-caption="{cap}" data-video="DGSd37-FK5E"><img src="{UPL}{img}" alt="{cap} video" loading="lazy"><span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-meta"><b>{cap}</b><span>Project video · tap to play</span></span></button>'
     for img, cap in [("638f06af38c21.jpg","AK Khan Power Plant"),("638f3672ddefb.jpg","Avesta Aluminium erection"),("638f0e217b6d9.jpg","Bangladesh Auto Industries")])
 LIGHTBOX = """
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
@@ -520,7 +520,7 @@ rfq_body = hero(
       </div>
       <div class="form-grid rfq-step" data-step="2" hidden>
         <div class="field"><label for="rfqService">Service needed</label>
-          <select id="rfqService" name="service"><option value="">Select a service…</option>{opt('steel-building','EPEC Steel Building')}{opt('construction-management','Construction Management')}{opt('real-estate','EPEC Real Estate Ltd')}{opt('design-studio','EPEC Design Studio')}{opt('trading','Trading & E-Commerce')}{opt('other','Other / Not sure')}</select></div>
+          <select id="rfqService" name="service"><option value="">Select a service…</option>{opt('steel-building','EPEC Steel Building')}{opt('construction-management','Construction Management')}{opt('real-estate','EPEC Real Estate Ltd')}{opt('design-studio','EPEC Design Studio')}{opt('trading','Trading & E-Commerce')}{opt('fabricated-steel-supply','Fabricated Steel Supply')}{opt('construction-components-export','Construction Components Export')}{opt('project-site-coordination','Project & Site Coordination')}{opt('industrial-steel-solutions','Industrial Steel Solutions')}{opt('other','Other / Not sure')}</select></div>
         <div class="field"><label for="rfqProject">Related project <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="rfqProject" name="project" placeholder="e.g. similar to AK Khan Power Plant"></div>
         <div class="field"><label for="rfqLoc">Project location</label><input id="rfqLoc" name="location" placeholder="District / area"></div>
         <div class="field"><label for="rfqSize">Approx. building size</label>
@@ -554,7 +554,7 @@ rfq_body = hero(
       </div>
       <div class="form-grid adv-step" data-astep="2" hidden>
         <div class="field"><label for="advService">Service needed <span class="req">*</span></label>
-          <select id="advService" name="service" required><option value="">Select a service…</option>{opt('steel-building','EPEC Steel Building')}{opt('construction-management','Construction Management')}{opt('real-estate','EPEC Real Estate Ltd')}{opt('design-studio','EPEC Design Studio')}{opt('trading','Trading & E-Commerce')}{opt('other','Other / Not sure')}</select></div>
+          <select id="advService" name="service" required><option value="">Select a service…</option>{opt('steel-building','EPEC Steel Building')}{opt('construction-management','Construction Management')}{opt('real-estate','EPEC Real Estate Ltd')}{opt('design-studio','EPEC Design Studio')}{opt('trading','Trading & E-Commerce')}{opt('fabricated-steel-supply','Fabricated Steel Supply')}{opt('construction-components-export','Construction Components Export')}{opt('project-site-coordination','Project & Site Coordination')}{opt('industrial-steel-solutions','Industrial Steel Solutions')}{opt('other','Other / Not sure')}</select></div>
         <div class="field"><label for="advProject">Project / company name</label><input id="advProject" name="project" placeholder="e.g. New garment factory, Gazipur"></div>
         <div class="field"><label for="advLoc">Project location</label><input id="advLoc" name="location" placeholder="District / area"></div>
         <div class="field"><label for="advTimeline">When do you need it?</label>
@@ -927,6 +927,10 @@ SVC_LINKS = [
     ("service-real-estate.html", "EPEC Real Estate Ltd", "real-estate"),
     ("service-design-studio.html", "EPEC Design Studio", "design-studio"),
     ("service-trading.html", "Trading &amp; E-Commerce", "trading"),
+    ("service-fabricated-steel-supply.html", "Fabricated Steel Supply", "fabricated-steel-supply"),
+    ("service-construction-components-export.html", "Construction Components Export", "construction-components-export"),
+    ("service-project-site-coordination.html", "Project &amp; Site Coordination", "project-site-coordination"),
+    ("service-industrial-steel-solutions.html", "Industrial Steel Solutions", "industrial-steel-solutions"),
 ]
 
 def svc_side(active):
@@ -1065,6 +1069,79 @@ svc_trading_body = svc_page(
     [("638f3672ddefb.jpg", "Avesta Aluminium supplied project"),
      ("638f06af38c21.jpg", "AK Khan Power Plant"),
      ("638f3984434f8.jpg", "Aramit Thai Aluminium")])
+
+svc_fab_body = svc_page(
+    "service-fabricated-steel-supply.html", "Fabricated Steel Supply",
+    'Fabricated Steel <span class="hl">Supply</span>',
+    'High-quality fabricated steel structures and components — fabricated in Bangladesh, supplied for projects at home and worldwide.',
+    "https://epecinc.com/wp-content/uploads/2026/05/factory-workers-handling-metal-parts-together-768x512.jpg", "EPEC factory workers handling fabricated steel parts",
+    "We supply high-quality fabricated steel structures and construction components from our Bangladesh factories to support commercial and industrial projects across Bangladesh — and, through EPEC Inc in New York, across the USA. Durability, precision and reliable delivery come standard with every shipment.",
+    ["Fabricated steel structures — beams, columns, trusses and built-up sections to drawing",
+     "Precision fabrication — dimensions, hole accuracy and surface finish checked before dispatch",
+     "Export packing &amp; documentation — seaworthy packing with complete shipping papers",
+     "Reliable delivery — planned around your erection programme, in Bangladesh or the USA"],
+    [("Enquiry &amp; Drawing Review", "Send drawings or a BOQ — we confirm sections, tonnage and pricing within 1 working day."),
+     ("Fabrication &amp; QC", "Members fabricated at our Tangail factories under dimensional and weld inspection."),
+     ("Packing &amp; Dispatch", "Seaworthy or economy packing, labelled by erection sequence, with full documentation."),
+     ("Delivery &amp; Support", "Delivered to site or port on programme, with erection guidance from our engineers.")],
+    [("638f06af38c21.jpg", "Fabricated structure — AK Khan Power Plant"),
+     ("638f3672ddefb.jpg", "Fabricated members — Avesta Aluminium"),
+     ("638f3984434f8.jpg", "Fabricated steel — Aramit Thai Aluminium")])
+
+svc_exp_body = svc_page(
+    "service-construction-components-export.html", "Construction Components Export",
+    'Construction Components <span class="hl">Export</span>',
+    'Reliable construction materials and components exported from Bangladesh — quality checked, export packed, delivered on programme.',
+    "https://epecinc.com/wp-content/uploads/2026/05/building-construction-768x531.jpg", "Construction components export by EPEC",
+    "We export and deliver reliable construction materials and components tailored to commercial and industrial projects — fabricated and sourced in Bangladesh, quality-checked by EPEC engineers, and delivered through EPEC Inc to projects in the USA and the region.",
+    ["Steel components &amp; fabricated parts — plates, sections, connections and assemblies",
+     "Sourcing &amp; consolidation — multiple items combined into one reliable shipment",
+     "Export packing — seaworthy packing, clear marking and complete documentation",
+     "Programme delivery — aligned to your construction schedule, not ours"],
+    [("Requirement &amp; Quotation", "Share your BOQ or item list — itemised pricing within 1 working day."),
+     ("Sourcing &amp; QC", "Materials sourced and inspected against specification before packing."),
+     ("Packing &amp; Export", "Seaworthy packing, labelling and complete export documentation."),
+     ("Delivery", "Shipped to port or site on programme, coordinated through EPEC Inc.")],
+    [("638f039b36495.jpg", "Components supplied — AK Khan Bamboo project"),
+     ("638f06af38c21.jpg", "Export-grade structure — AK Khan Power Plant"),
+     ("638f014d852d0.jpg", "Industrial facility components — AKK Pen-fabric")])
+
+svc_coord_body = svc_page(
+    "service-project-site-coordination.html", "Project &amp; Site Coordination",
+    'Project &amp; Site <span class="hl">Coordination</span>',
+    'End-to-end coordination, procurement support and site management — quality controlled, on programme, at every stage.',
+    "https://epecinc.com/wp-content/uploads/2026/05/architect-designing-new-project-768x513.jpg", "EPEC engineers coordinating a project",
+    "We provide end-to-end project coordination, procurement support and construction management services to ensure smooth, efficient execution from concept to commissioning. Our team focuses on quality control, timely delivery and operational excellence at every stage.",
+    ["Programme &amp; coordination — master schedule, milestones and transparent reporting",
+     "Procurement support — materials and subcontractors coordinated to programme",
+     "Site supervision — resident engineers controlling quality and safety daily",
+     "Handover management — documentation, snagging and smooth takeover"],
+    [("Mobilisation &amp; Plan", "Team, programme and communication plan established within days of award."),
+     ("Coordination &amp; Procurement", "Materials, drawings and subcontractors coordinated to the master programme."),
+     ("Site Execution Control", "Daily supervision of quality, safety and progress, reported transparently."),
+     ("Handover", "Documented handover with complete project records.")],
+    [("638f06af38c21.jpg", "Coordinated erection — AK Khan Power Plant"),
+     ("638f3672ddefb.jpg", "Site coordination — Avesta Aluminium"),
+     ("638f3984434f8.jpg", "Site delivery — Aramit Thai Aluminium")])
+
+svc_ind_body = svc_page(
+    "service-industrial-steel-solutions.html", "Industrial Steel Solutions",
+    'Industrial Steel <span class="hl">Solutions</span>',
+    'Customised steel fabrication for warehouses, factories and commercial infrastructure — engineered for strength and efficiency.',
+    "https://epecinc.com/wp-content/uploads/2026/05/interior-view-steel-factory-768x512.jpg", "Industrial steel fabrication solutions by EPEC",
+    "We provide customised steel fabrication solutions for warehouses, factories and commercial infrastructure projects — in Bangladesh and, through EPEC Inc, across the USA. Every structure is designed for strength, durability and efficient project performance.",
+    ["Custom fabrication — warehouses, factories, sheds and commercial structures",
+     "Structural design support — loads, spans and foundations engineered together",
+     "Plant &amp; machinery steel — platforms, mezzanines, gantries and supports",
+     "Erection supervision — safe, programmed installation by EPEC crews"],
+    [("Requirement Study", "Use, spans, loads and site conditions studied with your team."),
+     ("Design &amp; Estimate", "Structural scheme and itemised estimate within 1 working day."),
+     ("Fabrication", "Custom members fabricated at Tangail under QA inspection."),
+     ("Erection &amp; Handover", "Programmed erection and documented handover.")],
+    [("638f3984434f8.jpg", "Industrial steel — Aramit Thai Aluminium"),
+     ("638f06af38c21.jpg", "Industrial facility — AK Khan Power Plant"),
+     ("638f3672ddefb.jpg", "Factory steelwork — Avesta Aluminium")])
+
 
 
 tender_body = hero(
@@ -1245,6 +1322,10 @@ PAGES = {
  "service-real-estate.html": ("EPEC Real Estate Ltd", "EPEC Real Estate Ltd — acquisition, planning, construction and handover.", svc_re_body),
  "service-design-studio.html": ("EPEC Design Studio", "EPEC Design Studio — interior design, wooden and MS furniture, stairs, railings, grills and gates.", svc_ds_body),
  "service-trading.html": ("Trading & E-Commerce", "EPEC Trading and Steel Bazar — durable standard-quality products with safe delivery.", svc_trading_body),
+ "service-fabricated-steel-supply.html": ("Fabricated Steel Supply", "High-quality fabricated steel structures and components from Bangladesh, supplied worldwide by EPEC.", svc_fab_body),
+ "service-construction-components-export.html": ("Construction Components Export", "Reliable construction materials and components exported from Bangladesh by EPEC.", svc_exp_body),
+ "service-project-site-coordination.html": ("Project & Site Coordination", "End-to-end project coordination, procurement support and site management by EPEC.", svc_coord_body),
+ "service-industrial-steel-solutions.html": ("Industrial Steel Solutions", "Customised steel fabrication for warehouses, factories and commercial infrastructure by EPEC.", svc_ind_body),
  "projects.html": ("Our Projects", "EPEC steel building and construction projects across Bangladesh — completed, ongoing and upcoming.", projects_body),
  "project-detail.html": ("AK Khan Power Plant", "AK Khan Power Plant, Chittagong — 15,000 sqft pre-engineered steel building by EPEC.", detail_body),
  "gallery.html": ("Gallery", "Photographs and videos from EPEC construction sites across Bangladesh.", gallery_body),
@@ -1278,7 +1359,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=25">
+<link rel="stylesheet" href="assets/style.css?v=26">
 </head>
 <body>
 """
@@ -1307,7 +1388,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + GMODAL + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=25"></script>\n<script src="assets/inner.js?v=25"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=26"></script>\n<script src="assets/inner.js?v=26"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

@@ -22,9 +22,26 @@
     };
 @endphp
 
+@php $slideTotal = count($sliders ?? []) ? count($sliders) + 1 : 2; @endphp
+
 {{-- HERO --}}
 <section class="hero" id="top" aria-label="Featured">
     <div class="hero-track" id="heroTrack">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Featured video">
+            <div class="slide-bg slide-bg-video">
+                <img class="bg-poster" src="{{ asset('uploads/slider/slider-1.jpg') }}" alt="" aria-hidden="true">
+                <iframe class="bg-video-frame" title="EPEC company video" data-vsrc="https://www.youtube-nocookie.com/embed/DGSd37-FK5E?autoplay=1&mute=1&loop=1&playlist=DGSd37-FK5E&controls=0&showinfo=0&rel=0&playsinline=1" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="wrap"><div class="slide-in">
+                <span class="eyebrow">Welcome to EPEC</span>
+                <h1>Building excellence,<br><span class="hl">every day.</span></h1>
+                <p>Delivering safe, innovative, and reliable steel building solutions anytime, anywhere.</p>
+                <div class="hero-ctas">
+                    <a class="btn btn-cta" href="{{ route('quotation.index') }}">Get a Quotation &#8594;</a>
+                    <a class="btn btn-ghostlight" href="{{ route('frontend.projects') }}">View Projects</a>
+                </div>
+            </div></div>
+        </div>
         @forelse($sliders ?? [] as $slider)
             <div class="slide" role="group" aria-roledescription="slide">
                 <div class="slide-bg"><img src="{{ asset(optional($slider->image)->url) }}" alt="{{ $slider->title }}"></div>
@@ -62,13 +79,13 @@
             </div>
         @endforelse
     </div>
-    @if(count($sliders ?? []) > 1)
+    @if($slideTotal > 1)
         <div class="hero-controls">
             <div class="wrap">
                 <button class="h-arrow" id="heroPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
                 <button class="h-arrow" id="heroNext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
                 <div class="h-dots" id="heroDots" role="tablist" aria-label="Slides"></div>
-                <div class="h-count"><b id="hCur">01</b> / {{ str_pad(count($sliders), 2, '0', STR_PAD_LEFT) }}</div>
+                <div class="h-count"><b id="hCur">01</b> / {{ str_pad($slideTotal, 2, '0', STR_PAD_LEFT) }}</div>
             </div>
         </div>
     @endif

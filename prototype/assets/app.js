@@ -66,7 +66,7 @@
   var slides = track.children.length;
   var dotsWrap = document.getElementById("heroDots");
   var cur = document.getElementById("hCur");
-  var idx = 0, timer = null;
+  var idx = 0, timer = null, playing = !reduced;
   for (var i = 0; i < slides; i++) {
     var d = document.createElement("button");
     d.className = "h-dot" + (i === 0 ? " active" : "");
@@ -74,6 +74,14 @@
     d.setAttribute("aria-current", i === 0 ? "true" : "false");
     (function (n) { d.addEventListener("click", function () { go(n); restart(); }); })(i);
     dotsWrap.appendChild(d);
+  }
+  function syncVideo() {
+    track.querySelectorAll(".bg-video-frame").forEach(function (f) {
+      var slideEl = f.closest(".slide");
+      var isCur = slideEl && Array.prototype.indexOf.call(track.children, slideEl) === idx;
+      if (isCur && playing && !reduced) { if (!f.getAttribute("src")) f.setAttribute("src", f.dataset.vsrc); }
+      else if (f.getAttribute("src")) { f.removeAttribute("src"); }
+    });
   }
   function go(n) {
     idx = (n + slides) % slides;
@@ -83,20 +91,24 @@
       el.classList.toggle("active", k === idx);
       el.setAttribute("aria-current", k === idx ? "true" : "false");
     });
+    syncVideo();
   }
   function restart() {
     if (reduced) return;
+    playing = true;
     clearInterval(timer);
     timer = setInterval(function () { go(idx + 1); }, 6000);
+    syncVideo();
   }
+  function pauseVideo() { playing = false; syncVideo(); }
   document.getElementById("heroNext").addEventListener("click", function () { go(idx + 1); restart(); });
   document.getElementById("heroPrev").addEventListener("click", function () { go(idx - 1); restart(); });
   var hero = document.querySelector(".hero");
-  hero.addEventListener("mouseenter", function () { clearInterval(timer); });
+  hero.addEventListener("mouseenter", function () { clearInterval(timer); pauseVideo(); });
   hero.addEventListener("mouseleave", restart);
-  hero.addEventListener("focusin", function () { clearInterval(timer); });
+  hero.addEventListener("focusin", function () { clearInterval(timer); pauseVideo(); });
   hero.addEventListener("focusout", function () { setTimeout(function () { if (!hero.contains(document.activeElement)) restart(); }, 0); });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) clearInterval(timer); else restart(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { clearInterval(timer); pauseVideo(); } else restart(); });
   restart();
   }
 
@@ -194,6 +206,10 @@
     { t: "EPEC Real Estate Ltd", c: "Service · Acquisition to handover", u: "service-real-estate.html" },
     { t: "EPEC Design Studio", c: "Service · Interiors and metalwork", u: "service-design-studio.html" },
     { t: "Trading & E-Commerce", c: "Service · Steel Bazar store", u: "service-trading.html" },
+    { t: "Fabricated Steel Supply", c: "Service · Structures & components", u: "service-fabricated-steel-supply.html" },
+    { t: "Construction Components Export", c: "Service · Export from Bangladesh", u: "service-construction-components-export.html" },
+    { t: "Project & Site Coordination", c: "Service · Coordination & procurement", u: "service-project-site-coordination.html" },
+    { t: "Industrial Steel Solutions", c: "Service · Custom industrial steel", u: "service-industrial-steel-solutions.html" },
     { t: "Company Profile", c: "About EPEC", u: "company-profile.html" },
     { t: "Mission, Vision & Values", c: "About EPEC", u: "mission-vision-values.html" },
     { t: "Message from the MD", c: "About EPEC", u: "message-from-md.html" },
@@ -436,6 +452,10 @@ window.trackEvent = window.trackEvent || function (name, params) {
     "EPEC Real Estate Ltd applies the group's engineering discipline to development projects: sound acquisition advice, rigorous planning and construction management, and clean documented handover.": "EPEC Real Estate Ltd গ্রুপের ইঞ্জিনিয়ারিং শৃঙ্খলা ডেভেলপমেন্ট প্রকল্পে প্রয়োগ করে: সঠিক অ্যাকুইজিশন পরামর্শ, কঠোর পরিকল্পনা ও নির্মাণ ব্যবস্থাপনা এবং পরিষ্কার নথিভुক্ত হস্তান্তর।",
     "EPEC Design Studio brings the group's fabrication strength indoors: offices, homes, kitchens, commercial spaces and factories designed, visualised and fitted out by our own team.": "EPEC Design Studio গ্রুপের ফ্যাব্রিকেশন শক্তি ঘরের ভেতরে আনে: অফিস, বাসা, রান্নাঘর, বাণিজ্যিক স্থান ও কারখানা — আমাদের নিজস্ব দল দ্বারা ডিজাইন, ভিজ্যুয়ালাইজ ও ফিট-আউট করা।",
     "EPEC Trading supplies durable, standard-quality products for construction and industry, with easy ordering through our Steel Bazar online store and safe nationwide delivery.": "EPEC Trading নির্মাণ ও শিল্পের জন্য টেকসই, মানসম্মত পণ্য সরবরাহ করে — আমাদের Steel Bazar অনলাইন স্টোরের মাধ্যমে সহজ অর্ডার ও সারাদেশে নিরাপদ ডেলিভারি।",
+    "Industrial Steel Solutions":"\u0987\u09a8\u09cd\u09a1\u09be\u09b8\u09cd\u099f\u09cd\u09b0\u09bf\u09af\u09bc\u09be\u09b2 \u09b8\u09cd\u099f\u09bf\u09b2 \u09b8\u09b2\u09bf\u0989\u09b6\u09a8",
+    "Project & Site Coordination":"\u09aa\u09cd\u09b0\u099c\u09c7\u0995\u09cd\u099f \u0993 \u09b8\u09be\u0987\u099f \u09b8\u09ae\u09a8\u09cd\u09ac\u09af\u09bc",
+    "Construction Components Export":"\u0995\u09a8\u09b8\u09cd\u099f\u09cd\u09b0\u09be\u0995\u09b6\u09a8 \u0995\u09ae\u09cd\u09aa\u09cb\u09a8\u09c7\u09a8\u09cd\u099f \u09b0\u09aa\u09cd\u09a4\u09be\u09a8\u09bf",
+    "Fabricated Steel Supply":"\u09ab\u09cd\u09af\u09be\u09ac\u09cd\u09b0\u09bf\u0995\u09c7\u099f\u09c7\u09a1 \u09b8\u09cd\u099f\u09bf\u09b2 \u09b8\u09b0\u09ac\u09b0\u09be\u09b9",
     "To safely deliver any project, any time, in any environment for our customers, shareholders, employees, and the communities we serve. Our mission defines what we set out to do each day.": "আমাদের গ্রাহক, শেয়ারহোল্ডার, কর্মী ও সেবা প্রদানকারী সম্প্রদায়ের জন্য যেকোনো প্রকল্প, যেকোনো সময়, যেকোনো পরিবেশে নিরাপদে সরবরাহ করা। আমাদের মিশন প্রতিদিন আমরা কী করতে চাই তা নির্ধারণ করে।",
     "Designs engineered for performance and presence — not just drawn, but proven.": "পারফরম্যান্স ও উপস্থিতির জন্য ইঞ্জিনিয়ার করা ডিজাইন — শুধু আঁকানো নয়, প্রমাণিত।",
     "Quality, health, safety and environment — without exception, at every stage.": "মান, স্বাস্থ্য, নিরাপত্তা ও পরিবেশ — প্রতিটি ধাপে, ব্যতিক্রম ছাড়া।",
