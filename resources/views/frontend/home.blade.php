@@ -250,7 +250,13 @@
                 <p>No projects published yet.</p>
             @endforelse
         </div>
-        <div class="proj-more"><a class="btn btn-navy" href="{{ route('frontend.projects') }}">See All Projects →</a></div>
+        <div class="proj-more proj-more-cta">
+            <p>Browse the full portfolio — or tell us what you need and get a quotation.</p>
+            <div class="inline-btns">
+                <a class="btn btn-cta" href="{{ route('frontend.projects') }}">See All Projects →</a>
+                <a class="btn btn-outline" href="{{ route('quotation.index') }}">Get a Quotation →</a>
+            </div>
+        </div>
     </div>
 </section>
 

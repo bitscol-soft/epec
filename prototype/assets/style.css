@@ -949,3 +949,16 @@ html[data-theme="dark"] .adv-summary{background:rgba(255,255,255,.04)}
   .slide-in{padding:22px 20px 24px!important}
   .slide h1{font-size:clamp(28px,8.4vw,38px)}
 }
+
+/* ---- v7: portfolio header spacing + dual-CTA card ---- */
+.proj-head{margin-bottom:44px}
+.proj-card.proj-cta-card{background:linear-gradient(150deg,#0E2E50,#143A5E 55%,#1966B2);border:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.proj-cta-card .cta-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;margin-bottom:18px}
+.proj-cta-card .cta-icon svg{width:26px;height:26px;stroke:#FF8A5C}
+.proj-cta-card h3{font-family:var(--font-display);font-size:21px;text-transform:uppercase;color:#fff;margin-bottom:12px}
+.proj-cta-card p{color:#B9CCE2;font-size:15px;margin-bottom:22px}
+.proj-cta-actions{display:flex;flex-direction:column;gap:12px;width:100%}
+.proj-cta-actions .btn{justify-content:center;width:100%}
+.proj-more-cta{text-align:center;margin-top:44px}
+.proj-more-cta p{color:var(--muted);margin-bottom:18px}
+.proj-more-cta .inline-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
