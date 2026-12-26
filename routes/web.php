@@ -30,6 +30,7 @@ Route::get('/company-profile', [AboutController::class, 'profile'])->name('about
 Route::get('/mission-vision-values', [AboutController::class, 'mission'])->name('about.mission');
 Route::get('/message-from-md', [AboutController::class, 'md'])->name('about.md');
 Route::get('/leadership-team', [AboutController::class, 'leadership'])->name('about.leadership');
+Route::get('/board-of-directors', [AboutController::class, 'board'])->name('about.board');
 Route::get('/awards-certifications', [AboutController::class, 'awards'])->name('about.awards');
 Route::get('/services/{service}', [ServiceController::class, 'show'])->name('service.show');
 Route::get('/track-rfq', [TrackController::class, 'index'])->name('track.index');

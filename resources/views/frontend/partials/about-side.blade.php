@@ -4,6 +4,7 @@
         ['about.mission', 'Mission, Vision & Values'],
         ['about.md', 'Message from the MD'],
         ['about.leadership', 'Leadership & Team'],
+        ['about.board', 'Board of Directors'],
         ['about.awards', 'Awards & Certifications'],
     ];
 @endphp

@@ -38,6 +38,13 @@ class AboutController extends Controller
         return view('frontend.leadership-team', compact('teams'));
     }
 
+    public function board()
+    {
+        $teams = Team::with('image')->where('role_id', '!=', 2)->get();
+
+        return view('frontend.board-of-directors', compact('teams'));
+    }
+
     public function awards()
     {
         $awards = Award::latest()->get();

@@ -679,6 +679,7 @@ ABOUT_LINKS = [
     ("mission-vision-values.html", "Mission, Vision &amp; Values"),
     ("message-from-md.html", "Message from the MD"),
     ("leadership-team.html", "Leadership &amp; Team"),
+    ("board-of-directors.html", "Board of Directors"),
     ("awards-certifications.html", "Awards &amp; Certifications"),
 ]
 
@@ -811,7 +812,7 @@ md_body = hero(
 {CTA}"""
 
 TEAM = [
-    ("Mrs. Mahmuda Khatun Tamanna", "Chairman", "653f36552c10c.jpg"),
+    ("Mrs. Mahmuda Khatun Tamanna", "Chairman", "assets/team/chairman-mahmuda.jpg"),
     ("Engr. S. M. Shahjaman Shameem", "Managing Director", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0508-2048x1365-1.jpg"),
     ("Md Solaiman Akhter", "Director, Business Development &amp; Operations", "https://epecinc.com/wp-content/uploads/2026/04/IMG_0530-2048x1365-1.jpg"),
     ("Engr. Md. Mahmudul Alam", "Director", "65f524754ec57.jpg"),
@@ -824,7 +825,7 @@ TEAM = [
 ]
 
 def timg(img):
-    return img if img.startswith("http") else TEAMU + img
+    return img if img.startswith(("http", "assets/")) else TEAMU + img
 
 def person(name, role, img):
     return f'<article class="person"><img src="{timg(img)}" alt="{name}, {role}" loading="lazy"><div class="person-body"><b>{name}</b><span>{role}</span></div></article>'
@@ -860,6 +861,33 @@ leadership_body = hero(
       {about_side("leadership-team.html")}
       {ABOUT_CTA}
     </div>
+  </div>
+</div></div></section>
+{CTA}"""
+
+board_body = hero(
+    about_crumbs("Board of Directors"),
+    'Board of <span class="hl">Directors</span>',
+    'The governing body behind EPEC — oversight, strategy and accountability at the top of the company.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <div class="md-feature">
+      <img src="assets/team/chairman-mahmuda.jpg" alt="Mrs. Mahmuda Khatun Tamanna, Chairman" loading="lazy">
+      <div class="md-feature-info">
+        <span class="md-role">Chairman</span>
+        <h2>Mrs. Mahmuda Khatun Tamanna</h2>
+        <p>Chairman of the Board — strategic oversight and governance for EPEC's growth in Bangladesh and beyond.</p>
+        <div class="md-chips"><span class="md-chip">Board of Directors</span><span class="md-chip">Est. 2004</span></div>
+      </div>
+    </div>
+    <div class="team-grid">
+      {"".join(md_person(n, r, i) for n, r, i in TEAM[1:8])}
+    </div>
+    <p style="margin-top:22px">The Board sets EPEC's direction — quality, safety and compliance standards, financial discipline, and long-term value for clients, employees and shareholders. Day-to-day leadership is profiled on our <a href="leadership-team.html">Leadership &amp; Team</a> page.</p>
+  </div>
+  <div>
+    {about_side("board-of-directors.html")}
+    {ABOUT_CTA}
   </div>
 </div></div></section>
 {CTA}"""
@@ -1210,6 +1238,7 @@ PAGES = {
  "mission-vision-values.html": ("Mission, Vision & Values", "EPEC mission, vision and company values — quality, health, safety, environment, transparency and integrity.", mission_body),
  "message-from-md.html": ("Message from the MD", "Message from Engr. S. M. Shahjaman Shameem, Managing Director of EPEC.", md_body),
  "leadership-team.html": ("Leadership & Team", "EPEC leadership and engineering team — chairman, managing director, directors and resident engineers.", leadership_body),
+ "board-of-directors.html": ("Board of Directors", "Board of Directors of EPEC — Chairman Mrs. Mahmuda Khatun Tamanna, Managing Director Engr. S. M. Shahjaman Shameem and the directors behind the company.", board_body),
  "awards-certifications.html": ("Awards & Certifications", "EPEC awards and certifications recognising quality, safety and disciplined steel building delivery.", awards_body),
  "service-steel-building.html": ("EPEC Steel Building", "Planning, fabrication, transportation and erection of pre-engineered steel buildings by EPEC.", svc_steel_body),
  "service-construction-management.html": ("Construction Management", "EPEC construction management — planning, documentation, implementation, handover and maintenance.", svc_cm_body),
@@ -1249,7 +1278,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=22">
+<link rel="stylesheet" href="assets/style.css?v=23">
 </head>
 <body>
 """
@@ -1278,7 +1307,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + GMODAL + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=22"></script>\n<script src="assets/inner.js?v=22"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=23"></script>\n<script src="assets/inner.js?v=23"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")
