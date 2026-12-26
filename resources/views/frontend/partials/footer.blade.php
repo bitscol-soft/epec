@@ -10,6 +10,7 @@
     $fWhatsappRaw = optional($set->get('whatsapp-number'))->value ?? optional($set->get('whatsapp'))->value ?? '';
     $fWhatsapp = preg_replace('/\D/', '', (string) ($fWhatsappRaw ?: ''));
     $fLogo = optional($set->get('footer-logo'))->value ?: optional($set->get('header-logo'))->value;
+    $fLogoUrl = $fLogo ? (\Illuminate\Support\Str::startsWith($fLogo, ['http://', 'https://', '//']) ? $fLogo : asset($fLogo)) : null;
     $fCopyright = optional($set->get('copy-right-text'))->value;
     $fMap = optional($set->get('google-location'))->value;
 @endphp
@@ -19,7 +20,7 @@
             <div>
                 <a class="logo" href="{{ route('home') }}" aria-label="EPEC home">
                     @if($fLogo)
-                        <img src="{{ asset($fLogo) }}" alt="EPEC logo" style="height:46px;width:auto">
+                        <img class="logo-img" src="{{ $fLogoUrl }}" alt="EPEC Steel Buildings logo">
                     @else
                         <span class="logo-mark">E</span>
                         <span><span class="logo-name">EPEC</span><span class="logo-sub" style="display:block;color:#7E97B5">We Deliver · Since 2004</span></span>

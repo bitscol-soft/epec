@@ -8,6 +8,7 @@
     $whatsapp = preg_replace('/\D/', '', (string) ($whatsappRaw ?: ''));
     $ecomUrl = optional($set->get('ecommerce-url'))->value ?? 'https://steel-bazar.com/';
     $logoPath = optional($set->get('header-logo'))->value ?: 'assets/frontend/img/logo.png';
+    $logoUrl = \Illuminate\Support\Str::startsWith($logoPath, ['http://', 'https://', '//']) ? $logoPath : asset($logoPath);
     $featuredProject = \App\Models\Project::with(['phase', 'location'])
         ->whereHas('phase', function ($q) { $q->where('name', 'like', '%complete%'); })
         ->latest()->first()
@@ -36,7 +37,7 @@
     <div class="wrap header-in">
         <a class="logo" href="{{ route('home') }}" aria-label="EPEC home">
             @if(optional($set->get('header-logo'))->value)
-                <img src="{{ asset($logoPath) }}" alt="EPEC logo" style="height:46px;width:auto">
+                <img class="logo-img" src="{{ $logoUrl }}" alt="EPEC Steel Buildings logo">
             @else
                 <span class="logo-mark">E</span>
                 <span><span class="logo-name">EPEC</span><span class="logo-sub" style="display:block">We Deliver · Since 2004</span></span>
@@ -136,7 +137,7 @@
     <div class="m-drawer-head">
         <a class="logo" href="{{ route('home') }}" aria-label="EPEC home">
             @if(optional($set->get('header-logo'))->value)
-                <img src="{{ asset($logoPath) }}" alt="EPEC logo" style="height:40px;width:auto">
+                <img class="logo-img" src="{{ $logoUrl }}" alt="EPEC Steel Buildings logo">
             @else
                 <span class="logo-mark">E</span>
                 <span><span class="logo-name">EPEC</span><span class="logo-sub" style="display:block">We Deliver · Since 2004</span></span>
