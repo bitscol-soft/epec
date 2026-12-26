@@ -49,7 +49,7 @@
             </div>
         @empty
             <div class="slide">
-                <div class="slide-bg"><img src="{{ asset('assets/frontend/img/header.jpg') }}" alt="EPEC steel building"></div>
+                <div class="slide-bg"><img src="{{ asset('uploads/slider/slider-1.jpg') }}" alt="EPEC steel building"></div>
                 <div class="wrap"><div class="slide-in">
                     <span class="eyebrow">Since 2004 · Steel Building &amp; Construction</span>
                     <h1>Steel buildings.<br><span class="hl">Delivered</span> as promised.</h1>
@@ -148,9 +148,7 @@
             <span class="eyebrow">Why EPEC</span>
             <h2 class="title">{!! optional($strengthSection)->title ?? 'Why EPEC' !!}</h2>
             @if(optional($strengthSection)->description)<div class="lead">{!! strip_tags($strengthSection->description) !!}</div>@endif
-            @if(optional($strengthSection)->image)
-                <div class="why-img"><img src="{{ asset($strengthSection->image) }}" alt="EPEC project site" loading="lazy"></div>
-            @endif
+            <div class="why-img"><img src="{{ asset(optional($strengthSection)->image ?? 'uploads/section/why-epec.jpg') }}" alt="Completed EPEC steel building with engineers in front" loading="lazy"></div>
         </div>
         <div class="why-cards">
             @forelse($whyEpecs ?? [] as $why)
