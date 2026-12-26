@@ -43,7 +43,16 @@
             </div>
             <div>
                 @include('frontend.partials.about-side', ['active' => 'about.profile'])
-                <div class="side-card">
+                                <div class="side-card">
+                    <h3>Downloads</h3>
+                    <p style="font-size:14px">Company documents for consultants, contractors and clients.</p>
+                    <div class="side-actions" style="flex-direction:column;align-items:stretch">
+                        <a class="btn btn-outline btn-sm" href="{{ asset('downloads/epec-company-profile.pdf') }}" download>⬇ Company Profile (PDF)</a>
+                        <a class="btn btn-outline btn-sm" href="{{ asset('downloads/peb-specifications.pdf') }}" download>⬇ PEB Specifications</a>
+                        <a class="btn btn-outline btn-sm" href="{{ asset('downloads/qc-hse-statement.pdf') }}" download>⬇ QC &amp; HSE Statement</a>
+                    </div>
+                </div>
+<div class="side-card">
                     <h3>EPEC at a glance</h3>
                     <table class="spec-table" style="border:0;box-shadow:none;background:none">
                         <tr><th>Founded</th><td>2004</td></tr>

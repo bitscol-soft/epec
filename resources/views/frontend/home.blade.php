@@ -26,7 +26,7 @@
 <section class="hero" id="top" aria-label="Featured">
     <div class="hero-track" id="heroTrack">
         @forelse($sliders ?? [] as $slider)
-            <div class="slide">
+            <div class="slide" role="group" aria-roledescription="slide">
                 <div class="slide-bg"><img src="{{ asset(optional($slider->image)->url) }}" alt="{{ $slider->title }}"></div>
                 <div class="wrap"><div class="slide-in">
                     @if($slider->sub_title)<span class="eyebrow">{{ $slider->sub_title }}</span>@endif
@@ -48,7 +48,7 @@
                 </div></div>
             </div>
         @empty
-            <div class="slide">
+            <div class="slide" role="group" aria-roledescription="slide">
                 <div class="slide-bg"><picture><source srcset="{{ asset('uploads/slider/slider-1.webp') }}" type="image/webp"><img src="{{ asset('uploads/slider/slider-1.jpg') }}" alt="EPEC steel building" width="1920" height="1080" fetchpriority="high"></picture></div>
                 <div class="wrap"><div class="slide-in">
                     <span class="eyebrow">Since 2004 · Steel Building &amp; Construction</span>

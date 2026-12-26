@@ -219,7 +219,12 @@ detail_body = hero(
         <span class="v-meta"><b>Project Video</b><span>Embedded from project media in build</span></span>
       </button>
     </div>
-    <div class="map-frame" style="margin-top:34px"><div class="map-facade" data-map-src="https://www.google.com/maps?q=Chittagong%2C%20Bangladesh&output=embed"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Project location — Chittagong</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
+        <h2 style="margin-top:36px">Construction Progress</h2>
+    <div class="prog-item"><img src="{UPL}638f06af38c21.jpg" alt="Steel fabrication at Tangail factory" loading="lazy"><div><span class="prog-when">Mar 2026 · Completed</span><br><b>Fabrication — Tangail Factory</b><p style="font-size:14.5px">Primary steel members fabricated, blast-cleaned, painted and QA-inspected before dispatch.</p><div class="prog-bar"><span style="width:100%"></span></div></div></div>
+    <div class="prog-item"><img src="{UPL}638f0e217b6d9.jpg" alt="Steel erection on site" loading="lazy"><div><span class="prog-when">Apr 2026 · Completed</span><br><b>Steel Erection</b><p style="font-size:14.5px">Main frames erected and bolted to programme by EPEC site crews under resident-engineer supervision.</p><div class="prog-bar"><span style="width:100%"></span></div></div></div>
+    <div class="prog-item"><img src="{UPL}638f3984434f8.jpg" alt="Cladding and roofing works" loading="lazy"><div><span class="prog-when">May 2026 · Completed</span><br><b>Cladding & Roofing</b><p style="font-size:14.5px">Wall cladding, roofing and openings installed; building weather-tight ahead of fit-out.</p><div class="prog-bar"><span style="width:100%"></span></div></div></div>
+    <div class="prog-item"><div><span class="prog-when">Jun 2026 · Completed</span><br><b>Handover</b><p style="font-size:14.5px">Documented handover with as-built drawings, test certificates and maintenance support activated.</p><div class="prog-bar"><span style="width:100%"></span></div></div></div>
+<div class="map-frame" style="margin-top:34px"><div class="map-facade" data-map-src="https://www.google.com/maps?q=Chittagong%2C%20Bangladesh&output=embed"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Project location — Chittagong</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
     <div class="prevnext">
       <a class="btn btn-outline btn-sm" href="projects.html">← All Projects</a>
       <a class="btn btn-outline btn-sm" href="project-detail.html">Next Project →</a>
@@ -717,6 +722,13 @@ company_body = hero(
         <tr><th>Motto</th><td>“We Deliver”</td></tr>
       </table>
     </div>
+        <h2 style="margin-top:36px">Downloads</h2>
+    <p style="margin-bottom:18px">Company documents for consultants, contractors and clients.</p>
+    <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:30px">
+      <div class="side-card"><h3>Company Profile</h3><p style="font-size:14px">Who we are, what we do, factories and contact details (PDF, 2 pages).</p><div class="side-actions"><a class="btn btn-navy btn-sm" href="assets/epec-company-profile.pdf" download>⬇ Download PDF</a></div></div>
+      <div class="side-card"><h3>PEB Specifications</h3><p style="font-size:14px">Typical design parameters, materials and standards for our pre-engineered buildings (PDF).</p><div class="side-actions"><a class="btn btn-outline btn-sm" href="assets/peb-specifications.pdf" download>⬇ Download PDF</a></div></div>
+      <div class="side-card"><h3>QC &amp; HSE Statement</h3><p style="font-size:14px">Quality control and health, safety &amp; environment commitments (PDF).</p><div class="side-actions"><a class="btn btn-outline btn-sm" href="assets/qc-hse-statement.pdf" download>⬇ Download PDF</a></div></div>
+    </div>
     {ABOUT_CTA}
   </div>
 </div></div></section>
@@ -1129,13 +1141,16 @@ HEAD = """<!DOCTYPE html>
 <title>{title} | EPEC — Steel Building & Construction, Bangladesh</title>
 <meta name="description" content="{desc}">
 <meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0E2E50">
 <meta name="analytics-id" content="">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"EPEC","legalName":"Environmental Protection Engineering & Consultants Ltd","url":"https://epec.com.bd/","email":"info@epec.com.bd","telephone":"+880-1713-009928","address":{{"@type":"PostalAddress","addressLocality":"Uttara, Dhaka","addressCountry":"BD"}}}}</script>
 {init}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=17">
+<link rel="stylesheet" href="assets/style.css?v=18">
 </head>
 <body>
 """
@@ -1144,7 +1159,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=17"></script>\n<script src="assets/inner.js?v=17"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=18"></script>\n<script src="assets/inner.js?v=18"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

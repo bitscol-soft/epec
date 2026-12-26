@@ -108,6 +108,16 @@
                     @endif
                 </div>
 
+                @if(($sliders ?? collect())->count())
+                    <h2 style="margin-top:36px">Construction Progress</h2>
+                    @foreach($sliders->take(4) as $i => $slider)
+                        <div class="prog-item">
+                            <img src="{{ asset($slider->url) }}" alt="{{ $project->title }} progress {{ $i + 1 }}" loading="lazy">
+                            <div><span class="prog-when">Stage {{ $i + 1 }}</span><br><b>Site progress {{ $i + 1 }}</b><p style="font-size:14.5px">Photograph from the EPEC project gallery for {{ $project->title }}.</p><div class="prog-bar"><span style="width: {{ [100, 85, 60, 30][$i] ?? 30 }}%"></span></div></div>
+                        </div>
+                    @endforeach
+                @endif
+
                 @if($project->location_map)
                     <div class="map-frame" style="margin-top:34px"><div class="map-facade" data-map-src="{{ $project->location_map }}"><div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Project location</b></p><p class="form-note" style="margin:6px 0 14px">The map loads on demand to keep this page fast.</p><button type="button" class="btn btn-navy btn-sm">Load Map</button></div></div></div>
                 @endif
