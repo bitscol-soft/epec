@@ -182,6 +182,50 @@
                 @endforeach
             </div>
         </div>
+        @php
+            $spotProject = null;
+            foreach (($phaseBaseProject ?? []) as $group) {
+                foreach ($group as $proj) {
+                    if (str_contains(strtolower(optional($proj->phase)->name ?? ''), 'ongoing')) { $spotProject = $proj; break 2; }
+                }
+            }
+            if (!$spotProject) {
+                foreach (($phaseBaseProject ?? []) as $group) {
+                    foreach ($group as $proj) {
+                        if (str_contains(strtolower(optional($proj->phase)->name ?? ''), 'complete')) { $spotProject = $proj; break 2; }
+                    }
+                }
+            }
+            $spotOngoing = $spotProject && str_contains(strtolower(optional($spotProject->phase)->name ?? ''), 'ongoing');
+        @endphp
+        @if($spotProject)
+            <div class="spotlight reveal">
+                <div class="spot-media"><img src="{{ asset($spotProject->banner) }}" alt="{{ $spotProject->title }}" loading="lazy"></div>
+                <div>
+                    <span class="eyebrow dark">Featured Project · {{ optional($spotProject->phase)->name }}</span>
+                    <h3>{{ $spotProject->title }}</h3>
+                    <p class="proj-loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ optional($spotProject->location)->name }}</p>
+                    <div class="proj-meta">
+                        @if(optional($spotProject->type)->name)<span class="pchip">{{ $spotProject->type->name }}</span>@endif
+                        @if($spotProject->building_size)<span class="pchip"><b>{{ $spotProject->building_size }}</b> sqft</span>@endif
+                    </div>
+                    @if($spotOngoing)
+                        <div class="progress-row"><span>Steel erection progress</span><span>65%</span></div>
+                        <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
+                        <p style="font-size:13.5px;margin-top:10px;color:var(--muted)">Expected handover as per agreement · progress illustrative — confirmed per project plan.</p>
+                    @endif
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+                        <a class="btn btn-navy btn-sm" href="{{ route('frontend.project.showBySlug', $spotProject) }}">View Project →</a>
+                        <a class="btn btn-cta btn-sm" href="{{ route('quotation.index', ['project' => $spotProject->slug]) }}">Get Quote for Similar Work</a>
+                    </div>
+                </div>
+            </div>
+            <div class="case-grid reveal d1">
+                <article class="case-card"><h4>The Challenge</h4><p>A very large industrial building had to be designed, fabricated and erected to a fixed schedule — with no room for material or programme slippage.</p></article>
+                <article class="case-card"><h4>Our Solution</h4><p>EPEC handled design, Tangail fabrication and on-site erection in-house, engineered around the client's equipment loads and future expansion.</p></article>
+                <article class="case-card"><h4>The Result</h4><p>Steel erection progressing to programme — the same disciplined delivery behind our repeat-client record.</p></article>
+            </div>
+        @endif
         <div class="proj-grid" id="projGrid">
             @forelse($homeProjects as $project)
                 <article class="proj-card reveal" data-phase="{{ \Illuminate\Support\Str::slug(optional($project->phase)->name) }}">
@@ -302,6 +346,25 @@
 </section>
 
 {{-- CTA --}}
+<!-- FAQ -->
+<section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+        <div class="section-head center reveal">
+            <span class="eyebrow dark">FAQ</span>
+            <h2 class="title">Questions, <span class="hl">answered</span></h2>
+            <p class="lead">Straight answers before you talk to our engineers.</p>
+        </div>
+        <div class="faq-list reveal d1">
+            <details class="faq-item" open><summary>What does a pre-engineered steel building cost per sq ft?</summary><div class="faq-a"><p>There is no honest single rate — cost depends on span, height, cladding, crane loads, foundations and location. Send your drawing or BOQ through <a href="{{ route('quotation.index') }}">Get a Quotation</a> and our engineers will respond with itemised pricing within 1 working day.</p></div></details>
+            <details class="faq-item"><summary>How long does fabrication and erection take?</summary><div class="faq-a"><p>Timelines depend on size, design complexity and site access. Because fabrication runs in parallel with civil works at our Tangail factories, overall programmes are typically much shorter than conventional construction — your agreed programme is fixed before fabrication begins.</p></div></details>
+            <details class="faq-item"><summary>PEB steel vs conventional RCC — which is right for me?</summary><div class="faq-a"><p>Pre-engineered steel wins on speed, clear spans, future expansion and factory-controlled quality. Conventional construction can suit small or highly customised structures. We review both honestly during your consultation.</p></div></details>
+            <details class="faq-item"><summary>What information do you need to give a quotation?</summary><div class="faq-a"><p>A plan or sketch with dimensions, the project location, intended use and your timeline is enough to start. Attach drawings or a BOQ on the quotation page — files are kept confidential.</p></div></details>
+            <details class="faq-item"><summary>Which areas of Bangladesh do you serve?</summary><div class="faq-a"><p>Nationwide. Our head office is in Uttara, Dhaka, with two factories in Tangail handling fabrication and nationwide transportation and erection.</p></div></details>
+            <details class="faq-item"><summary>Do you support the building after handover?</summary><div class="faq-a"><p>Yes. Every project closes with documented handover, and our maintenance support stays a phone call away — which is why most of our work comes from returning clients.</p></div></details>
+        </div>
+    </div>
+</section>
+
 <section class="cta-band" id="cta">
     <div class="wrap">
         <div class="reveal">

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <div class="topbar">
@@ -51,8 +51,8 @@
         <li class="has-menu">
           <a class="nav-link" href="index.html#services">Services <span class="chev">▾</span></a>
           <div class="dropdown">
-            <a href="page.html">EPEC Steel Building</a><a href="page.html">Construction Management</a>
-            <a href="page.html">EPEC Real Estate Ltd</a><a href="page.html">EPEC Design Studio</a><a href="page.html">Trading &amp; E-Commerce</a>
+            <a href="service-steel-building.html">EPEC Steel Building</a><a href="service-construction-management.html">Construction Management</a>
+            <a href="service-real-estate.html">EPEC Real Estate Ltd</a><a href="service-design-studio.html">EPEC Design Studio</a><a href="service-trading.html">Trading &amp; E-Commerce</a>
           </div>
         </li>
         <li class="has-menu has-mega">
@@ -126,11 +126,11 @@
     <div class="m-acc">
       <button class="m-acc-head" type="button" aria-expanded="false">Services <span class="m-chev">▾</span></button>
       <div class="m-acc-body"><div class="m-acc-inner">
-        <a class="m-sub-link" href="page.html">EPEC Steel Building</a>
-        <a class="m-sub-link" href="page.html">Construction Management</a>
-        <a class="m-sub-link" href="page.html">EPEC Real Estate Ltd</a>
-        <a class="m-sub-link" href="page.html">EPEC Design Studio</a>
-        <a class="m-sub-link" href="page.html">Trading &amp; E-Commerce</a>
+        <a class="m-sub-link" href="service-steel-building.html">EPEC Steel Building</a>
+        <a class="m-sub-link" href="service-construction-management.html">Construction Management</a>
+        <a class="m-sub-link" href="service-real-estate.html">EPEC Real Estate Ltd</a>
+        <a class="m-sub-link" href="service-design-studio.html">EPEC Design Studio</a>
+        <a class="m-sub-link" href="service-trading.html">Trading &amp; E-Commerce</a>
       </div></div>
     </div>
     <div class="m-acc">
@@ -191,9 +191,36 @@
     <div class="field" style="width:190px"><label for="fSort" style="margin-bottom:4px">Sort</label>
       <select id="fSort" style="padding:9px 12px"><option value="newest">Newest first</option><option value="size-desc">Size: largest</option><option value="size-asc">Size: smallest</option></select></div>
     <div class="view-toggles" role="group" aria-label="View mode">
-      <button type="button" id="viewGrid" class="on">▦ Grid</button><button type="button" id="viewList">☰ List</button>
+      <button type="button" id="viewGrid" class="on">▦ Grid</button><button type="button" id="viewList">☰ List</button><button type="button" id="viewMap">◎ Map</button>
     </div>
   </div>
+  
+  <div class="map-wrap" id="mapView" style="display:none">
+    <div>
+      <svg class="bd-map" viewBox="0 0 400 520" role="img" aria-label="Map of EPEC project locations in Bangladesh">
+        <path class="bd-land" d="M150,42 L212,24 L252,46 L236,82 L272,98 L262,142 L288,178 L302,232 L332,282 L306,332 L322,382 L286,432 L250,472 L214,456 L204,420 L168,398 L150,350 L120,300 L104,240 L116,180 L96,130 L122,88 Z"/>
+        <text x="368" y="36" class="pin-lab">N ↑</text>
+        <circle cx="152" cy="178" r="4.5" fill="#8FA6C2"/><text x="142" y="174" text-anchor="end" class="pin-lab">Tangail factories</text>
+        <circle cx="194" cy="230" r="4.5" fill="#8FA6C2"/><text x="184" y="226" text-anchor="end" class="pin-lab">Dhaka</text>
+        <a href="project-detail.html"><circle class="pin" cx="188" cy="198" r="7" fill="#1F94D2"/><text x="200" y="194" class="pin-lab">Aramit · Gazipur</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="210" cy="254" r="7" fill="#F15A25"/><text x="222" y="250" class="pin-lab">Avesta · Narayanganj</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="296" cy="310" r="7" fill="#F15A25"/><text x="284" y="306" text-anchor="end" class="pin-lab">Bangladesh Auto 01</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="272" cy="334" r="7" fill="#F15A25"/><text x="260" y="330" text-anchor="end" class="pin-lab">Bangladesh Auto 02</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="244" cy="352" r="7" fill="#1E9E6A"/><text x="232" y="348" text-anchor="end" class="pin-lab">AKK Pen-Fabric 01</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="270" cy="372" r="7" fill="#1E9E6A"/><text x="258" y="368" text-anchor="end" class="pin-lab">AK Khan Power Plant</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="294" cy="396" r="7" fill="#1E9E6A"/><text x="282" y="392" text-anchor="end" class="pin-lab">AKK Pen-Fabric 02</text></a>
+      </svg>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Schematic map — indicative project locations. Click a pin to open the project.</p>
+    </div>
+    <div class="map-list">
+      <p style="font-weight:700;color:var(--navy);margin-bottom:4px">Projects by location</p>
+      <a class="map-item" href="project-detail.html"><span class="map-dot" style="background:#F15A25"></span><span><b>Mirsharai Economic Zone, Chittagong</b><span>Bangladesh Auto Industries (Unit 01 &amp; 02) · On Going</span></span></a>
+      <a class="map-item" href="project-detail.html"><span class="map-dot" style="background:#1E9E6A"></span><span><b>Chittagong</b><span>AK Khan Power Plant · AKK Pen-Fabric Unit 01 &amp; 02 · Completed</span></span></a>
+      <a class="map-item" href="project-detail.html"><span class="map-dot" style="background:#F15A25"></span><span><b>Narayanganj</b><span>Avesta Aluminium Ltd · 65,000 sqft · On Going</span></span></a>
+      <a class="map-item" href="project-detail.html"><span class="map-dot" style="background:#1F94D2"></span><span><b>Gazipur</b><span>Aramit Thai Aluminium Industries · 300,000 sqft · Upcoming</span></span></a>
+    </div>
+  </div>
+
   <div class="proj-grid" id="projGrid">
     <article class="proj-card" data-phase="completed" data-category="commercial" data-type="peb" data-location="chittagong" data-size="15000" data-search="ak khan power plant chittagong, bangladesh completed commercial pre-engineered building">
         <div class="proj-media"><span class="badge b-completed">Completed</span><img src="https://epec.appvaley.com/uploads/project/638f06af38c21.jpg" alt="AK Khan Power Plant" loading="lazy"></div>
@@ -283,8 +310,8 @@
         </div>
       </div>
       <nav aria-label="Services"><h4>Services</h4><ul>
-        <li><a href="page.html">EPEC Steel Building</a></li><li><a href="page.html">Construction Management</a></li>
-        <li><a href="page.html">EPEC Real Estate Ltd</a></li><li><a href="page.html">EPEC Design Studio</a></li>
+        <li><a href="service-steel-building.html">EPEC Steel Building</a></li><li><a href="service-construction-management.html">Construction Management</a></li>
+        <li><a href="service-real-estate.html">EPEC Real Estate Ltd</a></li><li><a href="service-design-studio.html">EPEC Design Studio</a></li>
         <li><a href="https://steel-bazar.com/" target="_blank" rel="noopener">Trading &amp; E-Commerce ↗</a></li>
       </ul></nav>
       <nav aria-label="Quick links"><h4>Quick Links</h4><ul>
@@ -335,7 +362,7 @@
   sync();
 })();
 </script>
-<script src="assets/app.js?v=8"></script>
-<script src="assets/inner.js?v=8"></script>
+<script src="assets/app.js?v=9"></script>
+<script src="assets/inner.js?v=9"></script>
 </body>
 </html>

@@ -233,9 +233,18 @@
     if (reset) reset.addEventListener("click", function () {
       [fKw, fPhase, fCat, fType, fLoc].forEach(function (el) { el.value = ""; }); apply();
     });
-    var gBtn = document.getElementById("viewGrid"), lBtn = document.getElementById("viewList");
-    if (gBtn) gBtn.addEventListener("click", function () { grid.classList.remove("list-view"); gBtn.classList.add("on"); lBtn.classList.remove("on"); });
-    if (lBtn) lBtn.addEventListener("click", function () { grid.classList.add("list-view"); lBtn.classList.add("on"); gBtn.classList.remove("on"); });
+    var gBtn = document.getElementById("viewGrid"), lBtn = document.getElementById("viewList"), mBtn = document.getElementById("viewMap"), mapView = document.getElementById("mapView");
+    function setView(mode) {
+      if (lBtn) lBtn.classList.toggle("on", mode === "list");
+      if (gBtn) gBtn.classList.toggle("on", mode === "grid");
+      if (mBtn) mBtn.classList.toggle("on", mode === "map");
+      if (mode === "list") grid.classList.add("list-view"); else grid.classList.remove("list-view");
+      grid.style.display = mode === "map" ? "none" : "";
+      if (mapView) mapView.style.display = mode === "map" ? "" : "none";
+    }
+    if (gBtn) gBtn.addEventListener("click", function () { setView("grid"); });
+    if (lBtn) lBtn.addEventListener("click", function () { setView("list"); });
+    if (mBtn) mBtn.addEventListener("click", function () { setView("map"); });
     apply();
   }
 

@@ -67,10 +67,57 @@
                 <input type="hidden" name="sort" id="sortMirror">
             </form>
             <div class="view-toggles" role="group" aria-label="View mode">
-                <button type="button" id="viewGrid" class="on">▦ Grid</button><button type="button" id="viewList">☰ List</button>
+                <button type="button" id="viewGrid" class="on">▦ Grid</button><button type="button" id="viewList">☰ List</button><button type="button" id="viewMap">◎ Map</button>
             </div>
         </div>
 
+        @php
+            $pinCoords = [
+                'mirsharai' => [290, 318],
+                'chittagong' => [268, 372],
+                'gazipur' => [188, 198],
+                'narayanganj' => [210, 254],
+                'dhaka' => [196, 232],
+                'tangail' => [152, 178],
+            ];
+        @endphp
+        <div class="map-wrap" id="mapView" style="display:none">
+            <div>
+                <svg class="bd-map" viewBox="0 0 400 520" role="img" aria-label="Map of EPEC project locations in Bangladesh">
+                    <path class="bd-land" d="M150,42 L212,24 L252,46 L236,82 L272,98 L262,142 L288,178 L302,232 L332,282 L306,332 L322,382 L286,432 L250,472 L214,456 L204,420 L168,398 L150,350 L120,300 L104,240 L116,180 L96,130 L122,88 Z"/>
+                    <text x="368" y="36" class="pin-lab">N ↑</text>
+                    <circle cx="152" cy="178" r="4.5" fill="#8FA6C2"/><text x="142" y="174" text-anchor="end" class="pin-lab">Tangail factories</text>
+                    <circle cx="196" cy="232" r="4.5" fill="#8FA6C2"/><text x="186" y="228" text-anchor="end" class="pin-lab">Dhaka</text>
+                    @foreach($projects as $mProject)
+                        @php
+                            $locName = strtolower(optional($mProject->location)->name ?? '');
+                            $coord = null;
+                            foreach ($pinCoords as $key => $xy) { if (str_contains($locName, $key)) { $coord = $xy; break; } }
+                            $phaseName = strtolower(optional($mProject->phase)->name ?? '');
+                            $mFill = str_contains($phaseName, 'complete') ? '#1E9E6A' : (str_contains($phaseName, 'upcoming') ? '#1F94D2' : '#F15A25');
+                            $anchorTxt = ($coord && $coord[0] > 240) ? 'end' : 'start';
+                            $labX = $coord ? ($coord[0] > 240 ? $coord[0] - 12 : $coord[0] + 12) : 0;
+                        @endphp
+                        @if($coord)
+                            <a href="{{ route('frontend.project.showBySlug', $mProject) }}"><circle class="pin" cx="{{ $coord[0] }}" cy="{{ $coord[1] }}" r="7" fill="{{ $mFill }}"/><text x="{{ $labX }}" y="{{ $coord[1] - 4 }}" text-anchor="{{ $anchorTxt }}" class="pin-lab">{{ \Illuminate\Support\Str::limit($mProject->title, 24) }}</text></a>
+                        @endif
+                    @endforeach
+                </svg>
+                <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Schematic map — indicative project locations. Click a pin to open the project.</p>
+            </div>
+            <div class="map-list">
+                <p style="font-weight:700;color:var(--navy);margin-bottom:4px">Projects by location</p>
+                @forelse($projects as $mProject)
+                    @php
+                        $ph = strtolower(optional($mProject->phase)->name ?? '');
+                        $mFill = str_contains($ph, 'complete') ? '#1E9E6A' : (str_contains($ph, 'upcoming') ? '#1F94D2' : '#F15A25');
+                    @endphp
+                    <a class="map-item" href="{{ route('frontend.project.showBySlug', $mProject) }}"><span class="map-dot" style="background:{{ $mFill }}"></span><span><b>{{ $mProject->title }}</b><span>{{ optional($mProject->location)->name }} · {{ optional($mProject->phase)->name }}</span></span></a>
+                @empty
+                    <p>No projects to show on the map yet.</p>
+                @endforelse
+            </div>
+        </div>
         <div class="proj-grid" id="projGrid">
             @forelse($projects as $project)
                 <article class="proj-card" data-phase="{{ $project->phase_id }}" data-category="{{ $project->category_id }}" data-type="{{ $project->type_id }}" data-location="{{ $project->location_id }}" data-size="{{ preg_replace('/[^0-9]/', '', $project->building_size) }}" data-search="{{ strtolower($project->title . ' ' . $project->address) }}">

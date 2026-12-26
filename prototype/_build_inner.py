@@ -94,6 +94,35 @@ def card(p):
           <div class="proj-foot"><a class="proj-quote" href="get-quotation.html?project={p['title'].lower().replace(' ','-')}">Get Quote for Similar Work</a><span class="proj-arrow">{ARROW}</span></div></div>
       </article>"""
 
+
+BD_MAP = """
+  <div class="map-wrap" id="mapView" style="display:none">
+    <div>
+      <svg class="bd-map" viewBox="0 0 400 520" role="img" aria-label="Map of EPEC project locations in Bangladesh">
+        <path class="bd-land" d="M150,42 L212,24 L252,46 L236,82 L272,98 L262,142 L288,178 L302,232 L332,282 L306,332 L322,382 L286,432 L250,472 L214,456 L204,420 L168,398 L150,350 L120,300 L104,240 L116,180 L96,130 L122,88 Z"/>
+        <text x="368" y="36" class="pin-lab">N ↑</text>
+        <circle cx="152" cy="178" r="4.5" fill="#8FA6C2"/><text x="142" y="174" text-anchor="end" class="pin-lab">Tangail factories</text>
+        <circle cx="194" cy="230" r="4.5" fill="#8FA6C2"/><text x="184" y="226" text-anchor="end" class="pin-lab">Dhaka</text>
+        <a href="project-detail.html"><circle class="pin" cx="188" cy="198" r="7" fill="#1F94D2"/><text x="200" y="194" class="pin-lab">Aramit · Gazipur</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="210" cy="254" r="7" fill="#F15A25"/><text x="222" y="250" class="pin-lab">Avesta · Narayanganj</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="296" cy="310" r="7" fill="#F15A25"/><text x="284" y="306" text-anchor="end" class="pin-lab">Bangladesh Auto 01</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="272" cy="334" r="7" fill="#F15A25"/><text x="260" y="330" text-anchor="end" class="pin-lab">Bangladesh Auto 02</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="244" cy="352" r="7" fill="#1E9E6A"/><text x="232" y="348" text-anchor="end" class="pin-lab">AKK Pen-Fabric 01</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="270" cy="372" r="7" fill="#1E9E6A"/><text x="258" y="368" text-anchor="end" class="pin-lab">AK Khan Power Plant</text></a>
+        <a href="project-detail.html"><circle class="pin" cx="294" cy="396" r="7" fill="#1E9E6A"/><text x="282" y="392" text-anchor="end" class="pin-lab">AKK Pen-Fabric 02</text></a>
+      </svg>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Schematic map — indicative project locations. Click a pin to open the project.</p>
+    </div>
+    <div class="map-list">
+      <p style="font-weight:700;color:var(--navy);margin-bottom:4px">Projects by location</p>
+      <a class="map-item" href="project-detail.html"><span class="map-dot" style="background:#F15A25"></span><span><b>Mirsharai Economic Zone, Chittagong</b><span>Bangladesh Auto Industries (Unit 01 &amp; 02) · On Going</span></span></a>
+      <a class="map-item" href="project-detail.html"><span class="map-dot" style="background:#1E9E6A"></span><span><b>Chittagong</b><span>AK Khan Power Plant · AKK Pen-Fabric Unit 01 &amp; 02 · Completed</span></span></a>
+      <a class="map-item" href="project-detail.html"><span class="map-dot" style="background:#F15A25"></span><span><b>Narayanganj</b><span>Avesta Aluminium Ltd · 65,000 sqft · On Going</span></span></a>
+      <a class="map-item" href="project-detail.html"><span class="map-dot" style="background:#1F94D2"></span><span><b>Gazipur</b><span>Aramit Thai Aluminium Industries · 300,000 sqft · Upcoming</span></span></a>
+    </div>
+  </div>
+"""
+
 # ---------- PAGE: projects listing ----------
 opt = lambda v, t: f'<option value="{v}">{t}</option>'
 projects_body = hero(
@@ -119,9 +148,10 @@ projects_body = hero(
     <div class="field" style="width:190px"><label for="fSort" style="margin-bottom:4px">Sort</label>
       <select id="fSort" style="padding:9px 12px">{opt('newest','Newest first')}{opt('size-desc','Size: largest')}{opt('size-asc','Size: smallest')}</select></div>
     <div class="view-toggles" role="group" aria-label="View mode">
-      <button type="button" id="viewGrid" class="on">▦ Grid</button><button type="button" id="viewList">☰ List</button>
+      <button type="button" id="viewGrid" class="on">▦ Grid</button><button type="button" id="viewList">☰ List</button><button type="button" id="viewMap">◎ Map</button>
     </div>
   </div>
+  {BD_MAP}
   <div class="proj-grid" id="projGrid">
     {''.join(card(p) for p in PROJECTS)}
   </div>
@@ -651,12 +681,160 @@ awards_body = hero(
 </div></div></section>
 {CTA}"""
 
+# ---------- PAGES: Services (separate pages) ----------
+SVC_LINKS = [
+    ("service-steel-building.html", "EPEC Steel Building", "steel-building"),
+    ("service-construction-management.html", "Construction Management", "construction-management"),
+    ("service-real-estate.html", "EPEC Real Estate Ltd", "real-estate"),
+    ("service-design-studio.html", "EPEC Design Studio", "design-studio"),
+    ("service-trading.html", "Trading &amp; E-Commerce", "trading"),
+]
+
+def svc_side(active):
+    links = "".join(
+        f'<a class="doc-side-link{" on" if href == active else ""}" href="{href}">{label} <span>→</span></a>'
+        for href, label, _ in SVC_LINKS)
+    return f'<div class="side-card"><h3>Our Services</h3>{links}</div>'
+
+def svc_cta(slug):
+    return f"""
+    <div class="side-card" style="background:linear-gradient(150deg,#0E2E50,#143A5E);color:#D5E2F0">
+      <h3 style="color:#fff">Discuss your building</h3>
+      <p style="font-size:14.5px;color:#B9CCE2">Send drawings or a BOQ — our engineers respond with pricing within 1 working day.</p>
+      <div class="side-actions"><a class="btn btn-cta" href="get-quotation.html?service={slug}">Get a Quotation →</a></div>
+    </div>"""
+
+def svc_page(filename, label, h1, lead, img, alt, intro, included, steps, work):
+    slug = next(s for f, _, s in SVC_LINKS if f == filename)
+    inc = "".join(f"<li>{CHECK}{i}</li>" for i in included)
+    steps_html = "".join(
+        f'<div class="step-row"><span class="n">{i:02d}</span><div><h4>{t}</h4><p>{d}</p></div></div>'
+        for i, (t, d) in enumerate(steps, 1))
+    work_html = "".join(
+        f'<a class="g-item" href="{UPL}{im}" target="_blank" rel="noopener"><img src="{UPL}{im}" alt="{cap}" loading="lazy"><span class="g-cap">{cap}</span></a>'
+        for im, cap in work)
+    crumbs = f'<a href="index.html">Home</a><span class="sep">›</span><span>Services</span><span class="sep">›</span><span>{label}</span>'
+    return hero(crumbs, h1, lead) + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <div class="d-main-img" style="margin-bottom:28px"><img src="{img}" alt="{alt}" loading="lazy"></div>
+    <p>{intro}</p>
+    <h2>What's included</h2>
+    <ul>{inc}</ul>
+    <h2>Our process</h2>
+    {steps_html}
+    <h2>Recent work</h2>
+    <div class="g-grid">{work_html}</div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:18px">Service copy and photos are managed in the CMS (Services module) and migrated from the current database in the build phase.</p>
+  </div>
+  <div>
+    {svc_side(filename)}
+    {svc_cta(slug)}
+  </div>
+</div></div></section>
+{CTA}"""
+
+svc_steel_body = svc_page(
+    "service-steel-building.html", "EPEC Steel Building",
+    'EPEC <span class="hl">Steel Building</span>',
+    'Planning, fabrication, transportation and erection of pre-engineered steel buildings — executed in-house, on time, without compromising quality.',
+    "assets/slider-1.jpg", "Steel building erection at dusk by EPEC",
+    "From the first structural drawing to the final bolt, EPEC Steel Building delivers complete pre-engineered buildings for factories, warehouses, power plants and commercial facilities across Bangladesh.",
+    ["Planning &amp; Design — structural engineering and shop drawings in-house",
+     "Fabrication — precision fabrication at our Tangail factories under QA inspection",
+     "Transportation &amp; Erection — safe logistics and fast on-site erection by EPEC crews",
+     "Delivery &amp; Maintenance — documented handover with ongoing support"],
+    [("Planning &amp; Design", "Site study, loads and codes, structural design, shop drawings and documentation — reviewed with you before a single plate is cut."),
+     ("Fabrication", "Steel members fabricated, blast-cleaned, painted and inspected at our Tangail factories."),
+     ("Transportation &amp; Erection", "Members transported to site and erected safely to programme by experienced EPEC crews."),
+     ("Delivery &amp; Maintenance", "Documented handover, then ongoing maintenance support — the reason clients return.")],
+    [("638f06af38c21.jpg", "AK Khan Power Plant · 15,000 sqft"),
+     ("638f0e217b6d9.jpg", "Bangladesh Auto Industries · 323,000 sqft"),
+     ("638f3984434f8.jpg", "Aramit Thai Aluminium · 300,000 sqft")])
+
+svc_cm_body = svc_page(
+    "service-construction-management.html", "Construction Management",
+    'Construction <span class="hl">Management</span>',
+    'End-to-end project management — planning, documentation, implementation and handover handled by EPEC.',
+    "assets/slider-3.jpg", "Large-scale construction managed by EPEC",
+    "EPEC's construction management arm runs your project the way we run our own steel buildings: planned backwards from the handover date, documented at every stage, and supervised on site by our resident engineers.",
+    ["Planning &amp; Designing — programme, budget and risk planning before work starts",
+     "Drawings &amp; Project Documentation — complete, controlled project records",
+     "Construction &amp; Implementation — supervised execution to specification and schedule",
+     "Handover &amp; Maintenance — documented handover with aftercare support"],
+    [("Consultation &amp; Planning", "We study your site, scope and deadline, then build the programme and budget around them."),
+     ("Drawings &amp; Documentation", "Designs, drawings and approvals are coordinated and documented before mobilisation."),
+     ("Implementation", "Resident engineers supervise execution daily — quality, safety and progress reported transparently."),
+     ("Handover &amp; Maintenance", "Snag-free documented handover, followed by responsive maintenance support.")],
+    [("638f0e217b6d9.jpg", "Bangladesh Auto Industries · Mirsharai EZ"),
+     ("638f3672ddefb.jpg", "Avesta Aluminium · Narayanganj"),
+     ("638f06af38c21.jpg", "AK Khan Power Plant · Chittagong")])
+
+svc_re_body = svc_page(
+    "service-real-estate.html", "EPEC Real Estate Ltd",
+    'EPEC <span class="hl">Real Estate Ltd</span>',
+    'Acquisition, planning, construction and handover — one accountable partner for your development.',
+    "assets/slider-2.jpg", "Completed industrial building by EPEC Real Estate",
+    "EPEC Real Estate Ltd applies the group's engineering discipline to development projects: sound acquisition advice, rigorous planning and construction management, and clean documented handover.",
+    ["Acquisition — site and asset assessment with engineering due diligence",
+     "Planning &amp; Designing — feasibility, drawings and approvals coordination",
+     "Construction &amp; Implementation — managed build to programme and specification",
+     "Handover &amp; Maintenance — documented transfer with aftercare support"],
+    [("Acquisition", "Sites and assets assessed for structural, logistical and commercial suitability."),
+     ("Planning &amp; Design", "Feasibility, design development and documentation handled end-to-end."),
+     ("Construction", "Managed construction with EPEC resident-engineer supervision."),
+     ("Handover", "Documented handover and maintenance support after completion.")],
+    [("638f029539cfa.jpg", "AKK Pen-Fabric Unit 02 · 120,000 sqft"),
+     ("638f014d852d0.jpg", "AKK Pen-Fabric Unit 01 · 115,000 sqft"),
+     ("638f039b36495.jpg", "AK Khan Bamboo Furniture · 60,000 sqft")])
+
+svc_ds_body = svc_page(
+    "service-design-studio.html", "EPEC Design Studio",
+    'EPEC <span class="hl">Design Studio</span>',
+    'Interior design, custom furniture and metalwork — designed and fabricated in-house.',
+    f"{UPL}638f039b36495.jpg", "EPEC Design Studio project work",
+    "EPEC Design Studio brings the group's fabrication strength indoors: offices, homes, kitchens, commercial spaces and factories designed, visualised and fitted out by our own team.",
+    ["Interior Design — office, home &amp; kitchen, commercial &amp; factory decoration",
+     "Wooden &amp; MS furniture, stair, railing, grill and main gate fabrication",
+     "Drawings &amp; 3D animations — see your space before we build it",
+     "Turnkey fit-out — supplied, installed and handed over by EPEC"],
+    [("Brief &amp; Concept", "We study how you use the space, then develop the design direction with you."),
+     ("Design &amp; Visualisation", "Drawings and 3D animations let you approve every detail before fabrication."),
+     ("Fabrication &amp; Fit-out", "Furniture and metalwork fabricated in-house, then installed by our crews."),
+     ("Handover", "Clean documented handover with aftercare support.")],
+    [("638f039b36495.jpg", "AK Khan Bamboo Furniture Project"),
+     ("638f06af38c21.jpg", "AK Khan Power Plant"),
+     ("638f3672ddefb.jpg", "Avesta Aluminium Ltd")])
+
+svc_trading_body = svc_page(
+    "service-trading.html", "Trading &amp; E-Commerce",
+    'Trading &amp; <span class="hl">E-Commerce</span>',
+    'Durable, standard-quality products with easy transfer and safe delivery — via our Steel Bazar online store.',
+    f"{UPL}638f3672ddefb.jpg", "Steel products supplied by EPEC Trading",
+    "EPEC Trading supplies durable, standard-quality products for construction and industry, with easy ordering through our Steel Bazar online store and safe nationwide delivery.",
+    ["Durable products — standard quality, sourced and checked by EPEC",
+     "Easy transfer — simple ordering and payment through Steel Bazar",
+     "Safe delivery — carefully packed, tracked transport to your site or door",
+     "After-sales support from the EPEC team"],
+    [("Browse Steel Bazar", "Visit steel-bazar.com to see current products and pricing."),
+     ("Enquire or Order Online", "Place your order online or talk to our team for bulk requirements."),
+     ("Safe Delivery", "Products packed and transported safely to your site anywhere in Bangladesh."),
+     ("Support", "EPEC after-sales support whenever you need it.")],
+    [("638f3672ddefb.jpg", "Avesta Aluminium supplied project"),
+     ("638f06af38c21.jpg", "AK Khan Power Plant"),
+     ("638f3984434f8.jpg", "Aramit Thai Aluminium")])
+
 PAGES = {
  "company-profile.html": ("Company Profile", "About EPEC — Environmental Protection Engineering & Consultants Ltd, steel building and construction management since 2004, Uttara Dhaka.", company_body),
  "mission-vision-values.html": ("Mission, Vision & Values", "EPEC mission, vision and company values — quality, health, safety, environment, transparency and integrity.", mission_body),
  "message-from-md.html": ("Message from the MD", "Message from Engr. S. M. Shahjaman Shameem, Managing Director of EPEC.", md_body),
  "leadership-team.html": ("Leadership & Team", "EPEC leadership and engineering team — chairman, managing director, directors and resident engineers.", leadership_body),
  "awards-certifications.html": ("Awards & Certifications", "EPEC awards and certifications recognising quality, safety and disciplined steel building delivery.", awards_body),
+ "service-steel-building.html": ("EPEC Steel Building", "Planning, fabrication, transportation and erection of pre-engineered steel buildings by EPEC.", svc_steel_body),
+ "service-construction-management.html": ("Construction Management", "EPEC construction management — planning, documentation, implementation, handover and maintenance.", svc_cm_body),
+ "service-real-estate.html": ("EPEC Real Estate Ltd", "EPEC Real Estate Ltd — acquisition, planning, construction and handover.", svc_re_body),
+ "service-design-studio.html": ("EPEC Design Studio", "EPEC Design Studio — interior design, wooden and MS furniture, stairs, railings, grills and gates.", svc_ds_body),
+ "service-trading.html": ("Trading & E-Commerce", "EPEC Trading and Steel Bazar — durable standard-quality products with safe delivery.", svc_trading_body),
  "projects.html": ("Our Projects", "EPEC steel building and construction projects across Bangladesh — completed, ongoing and upcoming.", projects_body),
  "project-detail.html": ("AK Khan Power Plant", "AK Khan Power Plant, Chittagong — 15,000 sqft pre-engineered steel building by EPEC.", detail_body),
  "gallery.html": ("Gallery", "Photographs and videos from EPEC construction sites across Bangladesh.", gallery_body),
@@ -679,7 +857,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 """
@@ -688,7 +866,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=8"></script>\n<script src="assets/inner.js?v=8"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=9"></script>\n<script src="assets/inner.js?v=9"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")
