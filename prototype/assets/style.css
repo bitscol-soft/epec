@@ -818,12 +818,13 @@ html[data-theme="dark"] .next-step b{color:#F2F7FC}
 
 
 /* ---------- actual EPEC logo image sizing ---------- */
-.logo-img{display:block;height:56px;width:auto;max-width:190px;object-fit:contain}
-.footer .logo-img{height:60px}
+.logo-img{display:block;height:50px;width:auto;max-width:245px;object-fit:contain}
+.footer .logo-img{height:58px;max-width:285px}
 @media(max-width:640px){
-  .logo-img{height:48px;max-width:155px}
-  .footer .logo-img{height:54px}
+  .logo-img{height:42px;max-width:205px}
+  .footer .logo-img{height:50px;max-width:245px}
 }
 @media(max-width:420px){
-  .logo-img{height:44px;max-width:140px}
+  .logo-img{height:36px;max-width:175px}
+  .footer .logo-img{height:44px;max-width:215px}
 }

@@ -7,7 +7,7 @@
     $whatsappRaw = optional($set->get('whatsapp-number'))->value ?? optional($set->get('whatsapp'))->value ?? '';
     $whatsapp = preg_replace('/\D/', '', (string) ($whatsappRaw ?: ''));
     $ecomUrl = optional($set->get('ecommerce-url'))->value ?? 'https://steel-bazar.com/';
-    $logoPath = optional($set->get('header-logo'))->value ?: 'assets/frontend/img/logo.png';
+    $logoPath = optional($set->get('header-logo'))->value ?: 'uploads/setting/logo.png';
     $logoUrl = \Illuminate\Support\Str::startsWith($logoPath, ['http://', 'https://', '//']) ? $logoPath : asset($logoPath);
     $featuredProject = \App\Models\Project::with(['phase', 'location'])
         ->whereHas('phase', function ($q) { $q->where('name', 'like', '%complete%'); })
