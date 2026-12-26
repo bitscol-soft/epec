@@ -51,6 +51,8 @@
                     @endforeach
                     <li><a href="{{ route('frontend.projects') }}">Projects</a></li>
                     <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
+                    <li><a href="{{ route('news.index') }}">News</a></li>
+                    <li><a href="{{ route('careers.index') }}">Careers</a></li>
                     <li><a href="{{ route('quotation.index') }}">Get a Quotation</a></li>
                     <li><a href="{{ route('contact.index') }}">Contact</a></li>
                 </ul>

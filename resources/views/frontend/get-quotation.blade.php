@@ -38,8 +38,10 @@
                     </div>
                 @else
                     <form id="rfqForm" method="POST" action="{{ route('quotation.store') }}" enctype="multipart/form-data">
+                        <div class="rfq-progress" id="rfqProgress"><span class="on"></span><span></span><span></span></div>
+                        <p class="rfq-step-label" id="rfqStepLabel">Step 1 of 3 — Your details</p>
                         @csrf
-                        <div class="form-grid">
+                        <div class="form-grid rfq-step" data-step="1">
                             <div class="field"><label for="rfqName">Full name <span class="req">*</span></label>
                                 <input id="rfqName" name="name" required minlength="2" value="{{ old('name') }}" placeholder="Your full name">
                                 @error('name')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
@@ -51,6 +53,8 @@
                             <div class="field"><label for="rfqPhone">Phone / WhatsApp <span class="req">*</span></label>
                                 <input id="rfqPhone" name="phone" required value="{{ old('phone') }}" placeholder="+880 …">
                                 @error('phone')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                            </div>
+                        <div class="form-grid rfq-step" data-step="2" hidden>
                             <div class="field"><label for="rfqService">Service needed</label>
                                 <select id="rfqService" name="service">
                                     <option value="">Select a service…</option>
@@ -73,14 +77,22 @@
                             <div class="field full"><label for="rfqMsg">Requirement details <span class="req">*</span></label>
                                 <textarea id="rfqMsg" name="message" rows="4" required minlength="10" placeholder="Building type, span, height, cladding, timeline — anything you know so far.">{{ old('message') }}</textarea>
                                 @error('message')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror</div>
+                            </div>
+                        <div class="form-grid rfq-step" data-step="3" hidden>
                             <div class="field full"><label for="rfqFile">Attach drawings / BOQ / specs <span style="text-transform:none;letter-spacing:0">(PDF, JPG, DWG, ZIP — max 10 MB)</span></label>
-                                <input id="rfqFile" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.dwg,.zip">
+                                <div class="dropzone" id="rfqDrop">Drag &amp; drop your drawings here — or click to browse
+                                    <input id="rfqFile" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.dwg,.zip" style="display:block;margin:12px auto 0"></div>
                                 <div id="rfqFileList"></div>
                                 @error('attachment')<p class="form-note" style="color:#d33">{{ $message }}</p>@enderror
                                 <p class="form-note">Files are kept confidential and used only to prepare your quotation.</p></div>
                             <div class="field full"><label class="consent"><input type="checkbox" required id="rfqConsent"><span>I agree to be contacted about this enquiry by phone, email or WhatsApp. <span class="req">*</span></span></label></div>
                         </div>
-                        <button class="btn btn-cta" type="submit" style="width:100%;justify-content:center;margin-top:20px;padding:16px">Request Quotation →</button>
+                        <div class="rfq-nav">
+                            <button type="button" class="btn btn-outline" id="rfqBack" hidden>← Back</button>
+                            <button type="button" class="btn btn-cta" id="rfqNext">Continue →</button>
+                            <button class="btn btn-cta" type="submit" id="rfqSubmit" hidden>Request Quotation →</button>
+                            <a class="btn btn-outline" id="rfqWhatsapp" href="https://wa.me/8801713009928" target="_blank" rel="noopener">Continue on WhatsApp</a>
+                        </div>
                         <p class="form-note" id="draftNote" style="text-align:center;margin-top:12px">Your draft is saved automatically on this device.</p>
                     </form>
                 @endif

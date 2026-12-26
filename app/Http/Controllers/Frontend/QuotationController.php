@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Mail\QuotationMail;
+use App\Mail\QuotationAutoReplyMail;
 use App\Models\Quotation;
 use App\Models\Setting;
 use Illuminate\Http\Request;
@@ -60,6 +61,12 @@ class QuotationController extends Controller
             } catch (\Throwable $e) {
                 Log::warning('Quotation mail failed: ' . $e->getMessage(), ['quotation_id' => $quotation->id]);
             }
+        // Auto-reply to the customer with their reference number (never loses the enquiry if it fails).
+        try {
+            Mail::to($quotation->email)->send(new QuotationAutoReplyMail($quotation));
+        } catch (\Throwable $e) {
+            Log::warning('Quotation auto-reply mail failed: ' . $e->getMessage(), ['quotation_id' => $quotation->id]);
+        }
         }
 
         return redirect()->route('quotation.index')

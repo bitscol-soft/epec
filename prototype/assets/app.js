@@ -92,6 +92,9 @@
   var hero = document.querySelector(".hero");
   hero.addEventListener("mouseenter", function () { clearInterval(timer); });
   hero.addEventListener("mouseleave", restart);
+  hero.addEventListener("focusin", function () { clearInterval(timer); });
+  hero.addEventListener("focusout", function () { setTimeout(function () { if (!hero.contains(document.activeElement)) restart(); }, 0); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) clearInterval(timer); else restart(); });
   restart();
   }
 
@@ -172,4 +175,85 @@
     });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(function (el) { rObs.observe(el); });
+})();
+
+/* ---------- site search + EN/BN toggle ---------- */
+(function () {
+  var SEARCH_INDEX = [
+    { t: "AK Khan Power Plant", c: "Project · Completed · Chittagong · 15,000 sqft", u: "project-detail.html" },
+    { t: "Bangladesh Auto Industries — Mirsharai", c: "Project · On Going · Mirsharai Economic Zone · 323,000 sqft", u: "project-detail.html" },
+    { t: "Avesta Aluminium Ltd", c: "Project · On Going · Narayanganj · 65,000 sqft", u: "project-detail.html" },
+    { t: "Aramit Thai Aluminium Industries", c: "Project · Upcoming · Gazipur · 300,000 sqft", u: "project-detail.html" },
+    { t: "AKK Pen-Fabric Co Ltd Unit 01", c: "Project · Completed · Chittagong · 115,000 sqft", u: "project-detail.html" },
+    { t: "AKK Pen-Fabric Co Ltd Unit 02", c: "Project · Completed · Chittagong · 120,000 sqft", u: "project-detail.html" },
+    { t: "AK Khan Bamboo Furniture Project", c: "Project · Completed · Chittagong · 60,000 sqft", u: "project-detail.html" },
+    { t: "EPEC Steel Building", c: "Service · Design, fabrication, erection", u: "service-steel-building.html" },
+    { t: "Construction Management", c: "Service · Planning to handover", u: "service-construction-management.html" },
+    { t: "EPEC Real Estate Ltd", c: "Service · Acquisition to handover", u: "service-real-estate.html" },
+    { t: "EPEC Design Studio", c: "Service · Interiors and metalwork", u: "service-design-studio.html" },
+    { t: "Trading & E-Commerce", c: "Service · Steel Bazar store", u: "service-trading.html" },
+    { t: "Company Profile", c: "About EPEC", u: "company-profile.html" },
+    { t: "Mission, Vision & Values", c: "About EPEC", u: "mission-vision-values.html" },
+    { t: "Message from the MD", c: "About EPEC", u: "message-from-md.html" },
+    { t: "Leadership & Team", c: "About EPEC", u: "leadership-team.html" },
+    { t: "Awards & Certifications", c: "About EPEC", u: "awards-certifications.html" },
+    { t: "Gallery", c: "Photos and videos", u: "gallery.html" },
+    { t: "Get a Quotation", c: "RFQ with drawing upload", u: "get-quotation.html" },
+    { t: "Contact Us", c: "Offices, factories, map", u: "contact.html" },
+    { t: "News & Updates", c: "Journal", u: "news.html" },
+    { t: "Careers", c: "Work with EPEC", u: "careers.html" }
+  ];
+  var sBtn = document.getElementById("searchBtn"), panel = document.getElementById("siteSearch"),
+      input = document.getElementById("siteSearchInput"), results = document.getElementById("siteSearchResults"),
+      closeBtn = document.getElementById("siteSearchClose");
+  function render(q) {
+    if (!results) return;
+    q = (q || "").trim().toLowerCase();
+    var hits = q ? SEARCH_INDEX.filter(function (x) { return (x.t + " " + x.c).toLowerCase().indexOf(q) > -1; }) : SEARCH_INDEX.slice(0, 6);
+    results.innerHTML = hits.length
+      ? hits.map(function (x) { return '<a class="search-item" href="' + x.u + '"><b>' + x.t + "</b><span>" + x.c + "</span></a>"; }).join("")
+      : '<p style="color:var(--muted)">No matches — try “Mirsharai” or “steel building”.</p>';
+  }
+  if (sBtn && panel) {
+    sBtn.addEventListener("click", function () { panel.hidden = !panel.hidden; if (!panel.hidden) { render(input.value); input.focus(); } });
+    closeBtn.addEventListener("click", function () { panel.hidden = true; sBtn.focus(); });
+    input.addEventListener("input", function () { render(input.value); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) panel.hidden = true; });
+  }
+
+  var I18N = {
+    en: {
+      "nav.home": "Home", "nav.about": 'About <span class="chev">▾</span>', "nav.services": 'Services <span class="chev">▾</span>',
+      "nav.projects": 'Projects <span class="chev">▾</span>', "nav.gallery": "Gallery", "nav.news": "News", "nav.contact": "Contact",
+      "hero1.h1": 'Steel buildings.<br><span class="hl">Delivered</span> as promised.',
+      "hero2.h1": 'Industrial landmarks,<br><span class="hl">engineered</span> to last.',
+      "hero3.h1": 'Now building<br>across <span class="hl">Bangladesh.</span>'
+    },
+    bn: {
+      "nav.home": "হোম", "nav.about": 'আমাদের সম্পর্কে <span class="chev">▾</span>', "nav.services": 'সেবাসমূহ <span class="chev">▾</span>',
+      "nav.projects": 'প্রকল্পসমূহ <span class="chev">▾</span>', "nav.gallery": "গ্যালারি", "nav.news": "খবর", "nav.contact": "যোগাযোগ",
+      "hero1.h1": 'ইস্পাত ভবন।<br><span class="hl">প্রতিশ্রুতি</span> অনুযায়ী বিতরণ।',
+      "hero2.h1": 'শিল্পের <span class="hl">ল্যান্ডমার্ক</span>,<br>দীর্ঘস্থায়ীভাবে নির্মিত।',
+      "hero3.h1": 'এখন সারা <span class="hl">বাংলাদেশে</span> নির্মাণ চলছে।'
+    }
+  };
+  var langBtn = document.getElementById("langToggle");
+  function applyLang(lang) {
+    var dict = I18N[lang] || I18N.en;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+    document.documentElement.lang = lang === "bn" ? "bn" : "en";
+    try { localStorage.setItem("epec-lang", lang); } catch (e) {}
+  }
+  if (langBtn) {
+    var saved = "en";
+    try { saved = localStorage.getItem("epec-lang") || "en"; } catch (e) {}
+    applyLang(saved === "bn" ? "bn" : "en");
+    langBtn.addEventListener("click", function () {
+      var cur = document.documentElement.lang === "bn" ? "bn" : "en";
+      applyLang(cur === "bn" ? "en" : "bn");
+    });
+  }
 })();

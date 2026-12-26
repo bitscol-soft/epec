@@ -134,6 +134,26 @@
                         <a href="https://wa.me/?text={{ urlencode($project->title . ' — EPEC project') }}">WhatsApp</a>
                     </div>
                 </div>
+                @if(file_exists(public_path('uploads/brochures/' . $project->slug . '.pdf')))
+                    <div class="side-card">
+                        <h3>Project Brochure</h3>
+                        <p style="font-size:14.5px">Download the one-page project summary (PDF) — specs, scope and key facts.</p>
+                        <div class="side-actions"><a class="btn btn-outline" href="{{ asset('uploads/brochures/' . $project->slug . '.pdf') }}" download>⬇ Download Brochure (PDF)</a></div>
+                    </div>
+                @endif
+                <div class="side-card">
+                    <h3>Register Your Interest</h3>
+                    <p style="font-size:14.5px">Planning something similar? Register to receive project updates and launch information.</p>
+                    @if(session('success'))<p style="font-weight:700;color:var(--good);margin-bottom:12px">✓ {{ session('success') }}</p>@endif
+                    <form class="mini-form" method="POST" action="{{ route('project.register-interest') }}">
+                        @csrf
+                        <div class="field"><label>Your name <span class="req">*</span></label><input name="name" required minlength="2" value="{{ old('name') }}" placeholder="Full name"></div>
+                        <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="email" required value="{{ old('email') }}" placeholder="you@company.com"></div>
+                        <div class="field"><label>Phone / WhatsApp</label><input name="phone" value="{{ old('phone') }}" placeholder="+880 …"></div>
+                        <input type="hidden" name="project" value="{{ $project->title }}">
+                        <button class="btn btn-cta btn-sm" type="submit">Register Interest →</button>
+                    </form>
+                </div>
                 <div class="side-card">
                     <h3>Key Facts</h3>
                     <table class="spec-table" style="border:0;box-shadow:none;background:none">

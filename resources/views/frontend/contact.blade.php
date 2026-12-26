@@ -77,6 +77,37 @@
                 </form>
             </div>
         </div>
+        <div class="dual-forms">
+            <div class="form-card">
+                <h3 style="font-family:var(--font-display);color:var(--navy);text-transform:uppercase;font-size:19px;margin-bottom:6px">Book a Factory Visit</h3>
+                <p style="font-size:14px;margin-bottom:18px">See fabrication in Tangail or meet us in Uttara — pick a date and we will confirm.</p>
+                <form method="POST" action="{{ route('contact.visit') }}">@csrf
+                    <div class="form-grid">
+                        <div class="field"><label>Your name <span class="req">*</span></label><input name="name" required minlength="2" value="{{ old('name') }}" placeholder="Full name"></div>
+                        <div class="field"><label>Phone <span class="req">*</span></label><input name="phone" required value="{{ old('phone') }}" placeholder="+880 …"></div>
+                        <div class="field"><label>Email <span class="req">*</span></label><input name="email" type="email" required value="{{ old('email') }}" placeholder="you@company.com"></div>
+                        <div class="field"><label>Preferred date <span class="req">*</span></label><input name="date" type="date" required value="{{ old('date') }}"></div>
+                        <div class="field full"><label>Visit location</label><select name="factory"><option>Factory 1 — Karatia, Tangail</option><option>Factory 2 — Rabna Bypass, Tangail</option><option>Head Office — Uttara, Dhaka</option></select></div>
+                        <div class="field full"><label>What would you like to see?</label><textarea name="message" rows="3" placeholder="e.g. PEB fabrication line…">{{ old('message') }}</textarea></div>
+                    </div>
+                    <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center;margin-top:18px">Request Visit →</button>
+                </form>
+            </div>
+            <div class="form-card">
+                <h3 style="font-family:var(--font-display);color:var(--navy);text-transform:uppercase;font-size:19px;margin-bottom:6px">Request a Callback</h3>
+                <p style="font-size:14px;margin-bottom:18px">Prefer we call you? Leave a number and a good time.</p>
+                <form method="POST" action="{{ route('contact.callback') }}">@csrf
+                    <div class="form-grid">
+                        <div class="field"><label>Your name <span class="req">*</span></label><input name="name" required minlength="2" value="{{ old('name') }}" placeholder="Full name"></div>
+                        <div class="field"><label>Phone <span class="req">*</span></label><input name="phone" required value="{{ old('phone') }}" placeholder="+880 …"></div>
+                        <div class="field"><label>Email <span class="req">*</span></label><input name="email" type="email" required value="{{ old('email') }}" placeholder="you@company.com"></div>
+                        <div class="field"><label>Best time</label><select name="time"><option>Morning (9am–12pm)</option><option>Afternoon (12–4pm)</option><option>Evening (4–7pm)</option></select></div>
+                        <div class="field full"><label>Topic <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input name="topic" value="{{ old('topic') }}" placeholder="e.g. Steel building for a garment factory"></div>
+                    </div>
+                    <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center;margin-top:18px">Request Callback →</button>
+                </form>
+            </div>
+        </div>
     </div>
 </section>
 @endsection

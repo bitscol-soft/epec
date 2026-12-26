@@ -241,6 +241,23 @@ detail_body = hero(
       </div>
     </div>
     <div class="side-card">
+      <h3>Project Brochure</h3>
+      <p style="font-size:14.5px">Download the one-page project summary (PDF) — specs, scope and key facts.</p>
+      <div class="side-actions"><a class="btn btn-outline" href="assets/ak-khan-brochure.pdf" download>⬇ Download Brochure (PDF)</a></div>
+    </div>
+    <div class="side-card">
+      <h3>Register Your Interest</h3>
+      <p style="font-size:14.5px">Planning something similar? Register to receive project updates and launch information.</p>
+      <form class="mini-form interest-form">
+        <div class="field"><label>Your name <span class="req">*</span></label><input name="name" required minlength="2" placeholder="Full name"></div>
+        <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="email" required placeholder="you@company.com"></div>
+        <div class="field"><label>Phone / WhatsApp</label><input name="phone" placeholder="+880 …"></div>
+        <input type="hidden" name="project" value="AK Khan Power Plant">
+        <button class="btn btn-cta btn-sm" type="submit">Register Interest →</button>
+      </form>
+      <div class="success-panel mini-success" hidden><p style="font-weight:700;color:var(--good)">✓ Thank you — we will keep you updated.</p></div>
+    </div>
+    <div class="side-card">
       <h3>Key Facts</h3>
       <table class="spec-table" style="border:0;box-shadow:none;background:none">
         <tr><th>Size</th><td>15,000 sqft</td></tr>
@@ -432,6 +449,35 @@ contact_body = hero(
       </form>
     </div>
   </div>
+  <div class="dual-forms">
+    <div class="form-card">
+      <h3 style="font-family:var(--font-display);color:var(--navy);text-transform:uppercase;font-size:19px;margin-bottom:6px">Book a Factory Visit</h3>
+      <p style="font-size:14px;margin-bottom:18px">See fabrication in Tangail or meet us in Uttara — pick a date and we will confirm.</p>
+      <form class="visit-form"><div class="form-grid">
+        <div class="field"><label>Your name <span class="req">*</span></label><input name="name" required minlength="2" placeholder="Full name"></div>
+        <div class="field"><label>Phone <span class="req">*</span></label><input name="phone" required placeholder="+880 …"></div>
+        <div class="field"><label>Email <span class="req">*</span></label><input name="email" type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label>Preferred date <span class="req">*</span></label><input name="date" type="date" required></div>
+        <div class="field full"><label>Visit location</label><select name="factory"><option>Factory 1 — Karatia, Tangail</option><option>Factory 2 — Rabna Bypass, Tangail</option><option>Head Office — Uttara, Dhaka</option></select></div>
+        <div class="field full"><label>What would you like to see?</label><textarea name="message" rows="3" placeholder="e.g. PEB fabrication line, ongoing project samples…"></textarea></div>
+      </div>
+      <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center;margin-top:18px">Request Visit →</button></form>
+      <div class="success-panel mini-success" hidden><p style="font-weight:700;color:var(--good)">✓ Visit requested — we will call to confirm your date.</p></div>
+    </div>
+    <div class="form-card">
+      <h3 style="font-family:var(--font-display);color:var(--navy);text-transform:uppercase;font-size:19px;margin-bottom:6px">Request a Callback</h3>
+      <p style="font-size:14px;margin-bottom:18px">Prefer we call you? Leave a number and a good time.</p>
+      <form class="callback-form"><div class="form-grid">
+        <div class="field"><label>Your name <span class="req">*</span></label><input name="name" required minlength="2" placeholder="Full name"></div>
+        <div class="field"><label>Phone <span class="req">*</span></label><input name="phone" required placeholder="+880 …"></div>
+        <div class="field"><label>Email <span class="req">*</span></label><input name="email" type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label>Best time</label><select name="time"><option>Morning (9am–12pm)</option><option>Afternoon (12–4pm)</option><option>Evening (4–7pm)</option></select></div>
+        <div class="field full"><label>Topic <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input name="topic" placeholder="e.g. Steel building for a garment factory"></div>
+      </div>
+      <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center;margin-top:18px">Request Callback →</button></form>
+      <div class="success-panel mini-success" hidden><p style="font-weight:700;color:var(--good)">✓ Callback requested — our team will call at your preferred time.</p></div>
+    </div>
+  </div>
 </div></section>"""
 
 # ---------- PAGE: get quotation (RFQ) ----------
@@ -448,12 +494,16 @@ rfq_body = hero(
       <p>Thank you — our engineering team will respond within 1 working day.<br>Your reference: <b id="rfqRef" style="color:var(--cta-dark)">EPEC-RFQ-2026-0000</b></p>
       <p style="margin-top:16px"><a class="btn btn-navy btn-sm" href="projects.html">Browse Projects</a> <a class="btn btn-outline btn-sm" href="index.html">Back Home</a></p>
     </div>
-    <form id="rfqForm" novalidate>
-      <div class="form-grid">
+    <form id="rfqForm">
+      <div class="rfq-progress" id="rfqProgress"><span class="on"></span><span></span><span></span></div>
+      <p class="rfq-step-label" id="rfqStepLabel">Step 1 of 3 — Your details</p>
+      <div class="form-grid rfq-step" data-step="1">
         <div class="field"><label for="rfqName">Full name <span class="req">*</span></label><input id="rfqName" name="name" required minlength="2" placeholder="Your full name"></div>
         <div class="field"><label for="rfqCompany">Company</label><input id="rfqCompany" name="company" placeholder="Company / organization"></div>
         <div class="field"><label for="rfqEmail">Email <span class="req">*</span></label><input id="rfqEmail" name="email" type="email" required placeholder="you@company.com"></div>
         <div class="field"><label for="rfqPhone">Phone / WhatsApp <span class="req">*</span></label><input id="rfqPhone" name="phone" required placeholder="+880 …"></div>
+      </div>
+      <div class="form-grid rfq-step" data-step="2" hidden>
         <div class="field"><label for="rfqService">Service needed</label>
           <select id="rfqService" name="service"><option value="">Select a service…</option>{opt('steel-building','EPEC Steel Building')}{opt('construction-management','Construction Management')}{opt('real-estate','EPEC Real Estate Ltd')}{opt('design-studio','EPEC Design Studio')}{opt('trading','Trading & E-Commerce')}{opt('other','Other / Not sure')}</select></div>
         <div class="field"><label for="rfqProject">Related project <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="rfqProject" name="project" placeholder="e.g. similar to AK Khan Power Plant"></div>
@@ -461,13 +511,21 @@ rfq_body = hero(
         <div class="field"><label for="rfqSize">Approx. building size</label>
           <select id="rfqSize" name="size"><option value="">Select range…</option>{opt('s','Under 10,000 sqft')}{opt('m','10,000 – 50,000 sqft')}{opt('l','50,000 – 150,000 sqft')}{opt('xl','150,000 sqft +')}{opt('unknown','Not sure yet')}</select></div>
         <div class="field full"><label for="rfqMsg">Requirement details <span class="req">*</span></label><textarea id="rfqMsg" name="message" rows="4" required minlength="10" placeholder="Building type, span, height, cladding, timeline — anything you know so far."></textarea></div>
+        </div>
+      <div class="form-grid rfq-step" data-step="3" hidden>
         <div class="field full"><label for="rfqFile">Attach drawings / BOQ / specs <span style="text-transform:none;letter-spacing:0">(PDF, JPG, DWG, ZIP)</span></label>
-          <input id="rfqFile" name="attachment" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg,.zip">
+          <div class="dropzone" id="rfqDrop">Drag &amp; drop your drawings here — or click to browse
+          <input id="rfqFile" name="attachment" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg,.zip" style="display:block;margin:12px auto 0"></div>
           <div id="rfqFileList"></div>
           <p class="form-note">Files are kept confidential and used only to prepare your quotation.</p></div>
         <div class="field full"><label class="consent"><input type="checkbox" required id="rfqConsent"><span>I agree to be contacted about this enquiry by phone, email or WhatsApp. <span class="req">*</span></span></label></div>
       </div>
-      <button class="btn btn-cta" type="submit" style="width:100%;justify-content:center;margin-top:20px;padding:16px">Request Quotation →</button>
+      <div class="rfq-nav">
+        <button type="button" class="btn btn-outline" id="rfqBack" hidden>← Back</button>
+        <button type="button" class="btn btn-cta" id="rfqNext">Continue →</button>
+        <button class="btn btn-cta" type="submit" id="rfqSubmit" hidden>Request Quotation →</button>
+        <a class="btn btn-outline" id="rfqWhatsapp" href="https://wa.me/8801713009928" target="_blank" rel="noopener">Continue on WhatsApp</a>
+      </div>
       <p class="form-note" id="draftNote" style="text-align:center;margin-top:12px">Your draft is saved automatically on this device.</p>
     </form>
   </div>
@@ -824,6 +882,90 @@ svc_trading_body = svc_page(
      ("638f06af38c21.jpg", "AK Khan Power Plant"),
      ("638f3984434f8.jpg", "Aramit Thai Aluminium")])
 
+
+# ---------- PAGES: News/Journal + Careers ----------
+def news_card(img, date, title, excerpt):
+    return f"""<article class="proj-card">
+        <div class="proj-media"><span class="badge b-ongoing">{date}</span><img src="{img}" alt="{title}" loading="lazy"></div>
+        <div class="proj-body"><h3><a href="news-article.html">{title}</a></h3>
+          <p style="font-size:14.5px">{excerpt}</p>
+          <div class="proj-foot"><a class="proj-quote" href="news-article.html">Read Article</a><span class="proj-arrow">{ARROW}</span></div></div>
+      </article>"""
+
+news_body = hero(
+    '<a href="index.html">Home</a><span class="sep">›</span><span>News</span>',
+    'News &amp; <span class="hl">Updates</span>',
+    'Project milestones, company news and steel-building insights from EPEC.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap">
+  <div class="proj-grid">
+    {news_card("assets/slider-3.jpg", "December 2026", "Bangladesh Auto Industries reaches new erection milestone in Mirsharai EZ", "Frame-by-frame steel erection continues to programme on the 323,000 sqft Unit 01 building, keeping the client's plant launch on track.")}
+    {news_card("assets/slider-2.jpg", "November 2026", "EPEC launches redesigned website with online quotation requests", "Clients can now send drawings and BOQs through our new Get a Quotation flow and receive itemised pricing from our engineers.")}
+    {news_card("{UPL}638f3672ddefb.jpg", "October 2026", "Avesta Aluminium building progressing in Narayanganj", "The 65,000 sqft pre-engineered building for Avesta Aluminium is advancing through fabrication and site erection phases.")}
+  </div>
+  <p style="font-size:12.5px;color:var(--muted)">News articles are managed in the CMS (Pages → News) and published here from the migrated database.</p>
+</div></div></section>
+{CTA}"""
+
+article_body = hero(
+    '<a href="index.html">Home</a><span class="sep">›</span><a href="news.html">News</a><span class="sep">›</span><span>Article</span>',
+    'Bangladesh Auto Industries reaches new <span class="hl">erection milestone</span>',
+    'Mirsharai Economic Zone · December 2026 · EPEC Projects Team') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <div class="d-main-img" style="margin-bottom:28px"><img src="assets/slider-3.jpg" alt="Steel construction panorama at Mirsharai" loading="lazy"></div>
+    <p>Steel erection on the Bangladesh Auto Industries Unit 01 building in Mirsharai Economic Zone has reached its latest programme milestone, with large-span frames rising bay by bay across the 323,000 sqft footprint.</p>
+    <p>Because fabrication at our Tangail factories runs ahead of erection, members arrive on site in sequence — keeping cranes productive and the client's plant-launch schedule intact. Our resident engineers supervise every lift, with documented QA at each stage.</p>
+    <h2>What happens next</h2>
+    <ul>
+      <li>{CHECK}Remaining frames erected to programme</li>
+      <li>{CHECK}Cladding and roofing follow behind erection</li>
+      <li>{CHECK}Documented handover as per agreement</li>
+    </ul>
+    <p>Planning a factory or warehouse? <a href="get-quotation.html" style="color:var(--steel);font-weight:700">Send us your drawing or BOQ</a> for itemised pricing.</p>
+  </div>
+  <div>
+    <div class="side-card"><h3>Recent News</h3>
+      <a class="doc-side-link on" href="news-article.html">Bangladesh Auto erection milestone <span>→</span></a>
+      <a class="doc-side-link" href="news.html">EPEC launches redesigned website <span>→</span></a>
+      <a class="doc-side-link" href="news.html">Avesta Aluminium progressing <span>→</span></a>
+      <a class="doc-side-link" href="news.html">All News <span>→</span></a>
+    </div>
+    {ABOUT_CTA}
+  </div>
+</div></div></section>
+{CTA}"""
+
+careers_body = hero(
+    '<a href="index.html">Home</a><span class="sep">›</span><span>Careers</span>',
+    'Work with <span class="hl">EPEC</span>',
+    'Engineers, fabrication specialists and site teams — build what is next with us.') + f"""
+<section class="section" style="padding-top:44px"><div class="wrap"><div class="doc-layout">
+  <div class="doc-body">
+    <h2 style="margin-top:0">Open positions</h2>
+    <table class="spec-table">
+      <tr><th>Site Engineer</th><td>Mirsharai Economic Zone project site · Full-time</td></tr>
+      <tr><th>Fabrication Supervisor</th><td>Factory 1 — Karatia, Tangail · Full-time</td></tr>
+      <tr><th>Sales Engineer (Steel Buildings)</th><td>Head Office — Uttara, Dhaka · Full-time</td></tr>
+    </table>
+    <h2>How to apply</h2>
+    <p>Email your CV with the position title in the subject line to <a href="mailto:info@epec.com.bd" style="color:var(--steel);font-weight:700">info@epec.com.bd</a>. We review every application and contact shortlisted candidates.</p>
+    <h2>Life at EPEC</h2>
+    <ul>
+      <li>{CHECK}Work on landmark industrial projects across Bangladesh</li>
+      <li>{CHECK}In-house design, fabrication and erection — learn the full chain</li>
+      <li>{CHECK}Safety-first sites with resident-engineer supervision</li>
+    </ul>
+  </div>
+  <div>
+    <div class="side-card"><h3>Don't see your role?</h3>
+      <p style="font-size:14.5px">Send your CV anyway — we keep strong candidates in mind for upcoming projects.</p>
+      <div class="side-actions"><a class="btn btn-cta" href="mailto:info@epec.com.bd?subject=CV%20-%20EPEC%20Careers">Send CV →</a></div>
+    </div>
+    {ABOUT_CTA}
+  </div>
+</div></div></section>
+{CTA}"""
+
 PAGES = {
  "company-profile.html": ("Company Profile", "About EPEC — Environmental Protection Engineering & Consultants Ltd, steel building and construction management since 2004, Uttara Dhaka.", company_body),
  "mission-vision-values.html": ("Mission, Vision & Values", "EPEC mission, vision and company values — quality, health, safety, environment, transparency and integrity.", mission_body),
@@ -842,6 +984,9 @@ PAGES = {
  "sister-concern.html": ("Progati Steel", "Progati Steel — EPEC sister concern for steel supply and fabrication, Tangail.", sister_body),
  "contact.html": ("Contact Us", "Head office Uttara Dhaka and factories in Tangail — phones, emails, map and contact form.", contact_body),
  "get-quotation.html": ("Get a Quotation", "Request a quotation for your steel building project — attach drawings or BOQ, response within 1 working day.", rfq_body),
+ "news.html": ("News & Updates", "EPEC news — project milestones and company updates.", news_body),
+ "news-article.html": ("Bangladesh Auto Industries Milestone", "Bangladesh Auto Industries steel erection reaches a new milestone in Mirsharai Economic Zone.", article_body),
+ "careers.html": ("Careers", "Work with EPEC — current openings for engineers and fabrication specialists.", careers_body),
  "404.html": ("Page Not Found", "The page you are looking for may have moved.", nf_body),
 }
 
@@ -857,7 +1002,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 """
@@ -866,7 +1011,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=9"></script>\n<script src="assets/inner.js?v=9"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=10"></script>\n<script src="assets/inner.js?v=10"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

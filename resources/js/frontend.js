@@ -368,3 +368,49 @@
   }
   /* contact submit: real POST to ContactController */
 })();
+/* ---------- RFQ multi-step wizard + drag & drop + WhatsApp continuation ---------- */
+(function () {
+  var form = document.getElementById("rfqForm");
+  if (!form) return;
+  var steps = form.querySelectorAll(".rfq-step"),
+      bars = document.querySelectorAll("#rfqProgress span"),
+      label = document.getElementById("rfqStepLabel"),
+      back = document.getElementById("rfqBack"),
+      next = document.getElementById("rfqNext"),
+      submit = document.getElementById("rfqSubmit"),
+      wa = document.getElementById("rfqWhatsapp");
+  if (!steps.length) return;
+  var labels = { 1: "Step 1 of 3 — Your details", 2: "Step 2 of 3 — Project details", 3: "Step 3 of 3 — Attachments & confirmation" };
+  var cur = 1;
+  function show(n) {
+    cur = n;
+    steps.forEach(function (s) { s.hidden = parseInt(s.getAttribute("data-step"), 10) !== n; });
+    bars.forEach(function (b, i) { b.classList.toggle("on", i < n); });
+    if (label) label.textContent = labels[n];
+    if (back) back.hidden = n === 1;
+    if (next) next.hidden = n === 3;
+    if (submit) submit.hidden = n !== 3;
+  }
+  function validStep(n) {
+    var fields = steps[n - 1].querySelectorAll("input,select,textarea");
+    for (var i = 0; i < fields.length; i++) {
+      if (!fields[i].checkValidity()) { fields[i].reportValidity(); fields[i].focus(); return false; }
+    }
+    return true;
+  }
+  if (next) next.addEventListener("click", function () { if (validStep(cur)) show(Math.min(3, cur + 1)); });
+  if (back) back.addEventListener("click", function () { show(Math.max(1, cur - 1)); });
+  if (wa) wa.addEventListener("click", function () {
+    var g = function (id) { var e = document.getElementById(id); return e ? e.value : ""; };
+    var txt = "Hello EPEC, I would like a quotation.\n" + (g("rfqName") ? "Name: " + g("rfqName") + "\n" : "") + (g("rfqService") ? "Service: " + g("rfqService") + "\n" : "") + (g("rfqLoc") ? "Location: " + g("rfqLoc") + "\n" : "") + (g("rfqMsg") ? "Requirement: " + g("rfqMsg") : "");
+    wa.href = "https://wa.me/8801713009928?text=" + encodeURIComponent(txt);
+  });
+  var drop = document.getElementById("rfqDrop"), file = document.getElementById("rfqFile");
+  if (drop && file) {
+    drop.addEventListener("click", function (e) { if (e.target !== file) file.click(); });
+    ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("drag"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("drag"); }); });
+    drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files) { file.files = e.dataTransfer.files; file.dispatchEvent(new Event("change", { bubbles: true })); } });
+  }
+  show(1);
+})();
