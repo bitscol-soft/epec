@@ -49,11 +49,24 @@
 
         <div id="gVideos" class="g-grid" style="display:none">
             @forelse($videos ?? [] as $video)
-                <a class="v-card" href="{{ str_starts_with($video->url, 'http') ? $video->url : asset($video->url) }}" target="_blank" rel="noopener">
-                    <img src="{{ asset(optional($video->project)->banner) }}" alt="{{ optional($video->project)->title }} video" loading="lazy">
-                    <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
-                    <span class="v-meta"><b>{{ optional($video->project)->title ?? 'Project Video' }}</b><span>Watch video</span></span>
-                </a>
+                @php
+                    $vid = null;
+                    if (preg_match('~(?:youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)([A-Za-z0-9_-]{6,})~', (string) $video->url, $m)) { $vid = $m[1]; }
+                    elseif (preg_match('~^[A-Za-z0-9_-]{11}$~', trim((string) $video->url))) { $vid = trim((string) $video->url); }
+                @endphp
+                @if($vid)
+                    <button type="button" class="v-card" data-video="{{ $vid }}" data-caption="{{ optional($video->project)->title ?? 'Project Video' }} — project video" data-full="{{ asset(optional($video->project)->banner) }}">
+                        <img src="{{ asset(optional($video->project)->banner) }}" alt="{{ optional($video->project)->title }} video" loading="lazy">
+                        <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+                        <span class="v-meta"><b>{{ optional($video->project)->title ?? 'Project Video' }}</b><span>Project video · tap to play</span></span>
+                    </button>
+                @else
+                    <a class="v-card" href="{{ str_starts_with($video->url, 'http') ? $video->url : asset($video->url) }}" target="_blank" rel="noopener">
+                        <img src="{{ asset(optional($video->project)->banner) }}" alt="{{ optional($video->project)->title }} video" loading="lazy">
+                        <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+                        <span class="v-meta"><b>{{ optional($video->project)->title ?? 'Project Video' }}</b><span>Watch video</span></span>
+                    </a>
+                @endif
             @empty
                 <p>Videos coming soon.</p>
             @endforelse

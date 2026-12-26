@@ -98,11 +98,24 @@
                         <h2 class="title" style="font-size:28px;margin:30px 0 16px">Project <span class="hl">Video</span></h2>
                         <div class="g-grid">
                             @foreach($videos as $video)
-                                <a class="v-card" href="{{ str_starts_with($video->url, 'http') ? $video->url : asset($video->url) }}" target="_blank" rel="noopener">
-                                    <img src="{{ asset($project->banner) }}" alt="{{ $project->title }} video" loading="lazy">
-                                    <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
-                                    <span class="v-meta"><b>{{ $project->title }} — Video</b><span>Watch project video</span></span>
-                                </a>
+                                @php
+                                    $vid = null;
+                                    if (preg_match('~(?:youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)([A-Za-z0-9_-]{6,})~', (string) $video->url, $m)) { $vid = $m[1]; }
+                                    elseif (preg_match('~^[A-Za-z0-9_-]{11}$~', trim((string) $video->url))) { $vid = trim((string) $video->url); }
+                                @endphp
+                                @if($vid)
+                                    <button type="button" class="v-card" data-video="{{ $vid }}" data-caption="{{ $project->title }} — project video" data-full="{{ asset($project->banner) }}">
+                                        <img src="{{ asset($project->banner) }}" alt="{{ $project->title }} video" loading="lazy">
+                                        <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+                                        <span class="v-meta"><b>{{ $project->title }} — Video</b><span>Project video · tap to play</span></span>
+                                    </button>
+                                @else
+                                    <a class="v-card" href="{{ str_starts_with($video->url, 'http') ? $video->url : asset($video->url) }}" target="_blank" rel="noopener">
+                                        <img src="{{ asset($project->banner) }}" alt="{{ $project->title }} video" loading="lazy">
+                                        <span class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+                                        <span class="v-meta"><b>{{ $project->title }} — Video</b><span>Watch project video</span></span>
+                                    </a>
+                                @endif
                             @endforeach
                         </div>
                     @endif
@@ -201,4 +214,15 @@
         @endif
     </div>
 </section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+    <button class="lb-btn" id="lbClose" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="lb-btn" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="lb-box">
+        <img id="lbImg" src="" alt="Gallery image">
+        <p class="lb-cap" id="lbCaption"></p>
+        <p class="lb-count" id="lbCount"></p>
+    </div>
+    <button class="lb-btn" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M9 5l7 7 7 7"/></svg></button>
+</div>
 @endsection

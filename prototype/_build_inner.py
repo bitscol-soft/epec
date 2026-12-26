@@ -301,6 +301,7 @@ LIGHTBOX = """
   <div class="lb-box"><img id="lbImg" src="" alt="Gallery image"><p class="lb-cap" id="lbCaption"></p><p class="lb-count" id="lbCount"></p></div>
   <button class="lb-btn" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>"""
+detail_body = detail_body + LIGHTBOX
 gallery_body = hero(
     '<a href="index.html">Home</a><span class="sep">›</span><span>Gallery</span>',
     'Project <span class="hl">Gallery</span>',
@@ -1198,13 +1199,14 @@ HEAD = """<!DOCTYPE html>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0E2E50">
+<script>if('serviceWorker' in navigator){{window.addEventListener('load',function(){{navigator.serviceWorker.register('sw.js').catch(function(){{}});}});}}</script>
 <meta name="analytics-id" content="">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"EPEC","legalName":"Environmental Protection Engineering & Consultants Ltd","url":"https://epec.com.bd/","email":"info@epec.com.bd","telephone":"+880-1713-009928","address":{{"@type":"PostalAddress","addressLocality":"Uttara, Dhaka","addressCountry":"BD"}}}}</script>
 {init}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=19">
+<link rel="stylesheet" href="assets/style.css?v=20">
 </head>
 <body>
 """
@@ -1213,7 +1215,7 @@ for fname, (title, desc, body) in PAGES.items():
     html = (HEAD.format(title=title, desc=desc, init=THEME_INIT)
             + header + "\n<main id=\"main\">\n" + body + "\n</main>\n"
             + footer + "\n" + THEME_SCRIPT.replace('<script>', '<script>', 1)
-            + '\n<script src="assets/app.js?v=19"></script>\n<script src="assets/inner.js?v=19"></script>\n</body>\n</html>\n')
+            + '\n<script src="assets/app.js?v=20"></script>\n<script src="assets/inner.js?v=20"></script>\n</body>\n</html>\n')
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(html)
     print("built", fname, len(html))
 print("done")

@@ -135,7 +135,7 @@
       lbCap.textContent = it.dataset.caption || "";
       lbCount.textContent = (lbIdx + 1) + " / " + lbList.length;
     }
-    function closeLb() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+    function closeLb() { var vf = lb.querySelector(".video-frame"); if (vf) { vf.innerHTML = ""; vf.style.display = "none"; } lb.classList.remove("open"); document.body.style.overflow = ""; }
     photos.forEach(function (it) { it.addEventListener("click", function () { openLb(it); }); });
     document.getElementById("lbClose").addEventListener("click", closeLb);
     document.getElementById("lbPrev").addEventListener("click", function () { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; renderLb(); });
@@ -148,7 +148,7 @@
       if (e.key === "ArrowRight") document.getElementById("lbNext").click();
     });
     /* video cards: play embedded video in lightbox (facade) */
-    document.querySelectorAll(".v-card").forEach(function (vc) {
+    document.querySelectorAll("button.v-card").forEach(function (vc) {
       vc.addEventListener("click", function () {
         var vid = vc.dataset.video;
         var frame = lb.querySelector(".video-frame");
@@ -531,4 +531,48 @@ document.querySelectorAll(".map-facade").forEach(function (fc) {
       var b = document.getElementById("modeAdv"); if (b) b.click();
     }
   } catch (e) {}
+})();
+
+/* ---------- standalone video lightbox for pages without #galleryWrap (e.g. project detail) ---------- */
+(function () {
+  if (document.getElementById("galleryWrap")) return; /* gallery page has its own handler */
+  var lb = document.getElementById("lightbox"); if (!lb) return;
+  var lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCaption"), lbCount = document.getElementById("lbCount");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("button.v-card[data-video]"));
+  if (!cards.length) return;
+  var idx = 0;
+  function frame() {
+    var f = lb.querySelector(".video-frame");
+    if (!f) { f = document.createElement("div"); f.className = "video-frame"; lbImg.parentNode.insertBefore(f, lbImg.nextSibling); }
+    return f;
+  }
+  function render() {
+    var c = cards[idx]; if (!c) return;
+    var f = frame();
+    f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + c.dataset.video + '?autoplay=1&rel=0" title="Project video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    f.style.display = "block"; lbImg.style.display = "none";
+    lbCap.textContent = c.dataset.caption || "Project video";
+    lbCount.textContent = cards.length > 1 ? (idx + 1) + " / " + cards.length : "Video";
+  }
+  function openLb(i) {
+    idx = i; render();
+    lb.classList.add("open"); document.body.style.overflow = "hidden";
+    var cl = document.getElementById("lbClose"); if (cl) cl.focus();
+  }
+  function closeLb() {
+    var f = frame(); f.innerHTML = ""; f.style.display = "none";
+    lb.classList.remove("open"); document.body.style.overflow = "";
+  }
+  cards.forEach(function (c, i) { c.addEventListener("click", function () { openLb(i); }); });
+  var cl = document.getElementById("lbClose"), pv = document.getElementById("lbPrev"), nx = document.getElementById("lbNext");
+  if (cl) cl.addEventListener("click", closeLb);
+  if (pv) pv.addEventListener("click", function () { idx = (idx - 1 + cards.length) % cards.length; render(); });
+  if (nx) nx.addEventListener("click", function () { idx = (idx + 1) % cards.length; render(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft" && pv) pv.click();
+    else if (e.key === "ArrowRight" && nx) nx.click();
+  });
 })();

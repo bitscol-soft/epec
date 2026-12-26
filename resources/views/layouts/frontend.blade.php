@@ -31,6 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/frontend.css', 'resources/js/frontend.js'])
     @stack('css')
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('{{ asset('sw.js') }}').catch(function(){});});}</script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
